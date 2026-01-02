@@ -1,0 +1,884 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sleep & Relaxation Exercises | Ease & Breathe</title>
+    
+    <style>
+        /* CSS Custom Properties */
+        :root {
+            --deep-blue-50: #eff6ff;
+            --deep-blue-100: #dbeafe;
+            --deep-blue-200: #bfdbfe;
+            --deep-blue-300: #93c5fd;
+            --deep-blue-400: #60a5fa;
+            --deep-blue-500: #3b82f6;
+            --deep-blue-600: #2563eb;
+            --deep-blue-700: #1d4ed8;
+            --deep-blue-800: #1e40af;
+            --deep-blue-900: #1e3a8a;
+
+            --purple-50: #faf5ff;
+            --purple-100: #f3e8ff;
+            --purple-200: #e9d5ff;
+            --purple-300: #d8b4fe;
+            --purple-400: #c084fc;
+            --purple-500: #a855f7;
+            --purple-600: #9333ea;
+            --purple-700: #7c3aed;
+            --purple-800: #6d28d9;
+            --purple-900: #581c87;
+
+            --gray-50: #fafafa;
+            --gray-100: #f5f5f5;
+            --gray-200: #e5e5e5;
+            --gray-300: #d4d4d4;
+            --gray-400: #a3a3a3;
+            --gray-500: #737373;
+            --gray-600: #525252;
+            --gray-700: #404040;
+            --gray-800: #262626;
+            --gray-900: #171717;
+
+            --font-primary: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            --font-secondary: 'Poppins', sans-serif;
+            --container-max-width: 1200px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-primary);
+            line-height: 1.6;
+            color: var(--gray-700);
+            background: linear-gradient(135deg, 
+                var(--deep-blue-50) 0%, 
+                var(--purple-50) 25%, 
+                var(--deep-blue-50) 50%, 
+                var(--purple-50) 75%, 
+                var(--deep-blue-50) 100%);
+            min-height: 100vh;
+        }
+
+        /* Navigation */
+        .nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--deep-blue-200);
+            z-index: 1000;
+            padding: 1rem 0;
+        }
+
+        .nav-container {
+            max-width: var(--container-max-width);
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .nav-logo {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .nav-logo h1 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--deep-blue-700);
+            font-family: var(--font-secondary);
+        }
+
+        .nav-logo p {
+            font-size: 0.9rem;
+            color: var(--gray-500);
+        }
+
+        .nav-actions {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .nav-btn {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.75rem 1.5rem;
+            background: var(--deep-blue-600);
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            font-family: inherit;
+        }
+
+        .nav-btn:hover {
+            background: var(--deep-blue-700);
+            transform: translateY(-2px);
+        }
+
+        .nav-btn.secondary {
+            background: var(--gray-200);
+            color: var(--gray-700);
+        }
+
+        .nav-btn.secondary:hover {
+            background: var(--gray-300);
+        }
+
+        /* Hero Section */
+        .sleep-hero {
+            background: linear-gradient(135deg, 
+                rgba(59, 130, 246, 0.1) 0%,
+                rgba(168, 85, 247, 0.1) 25%,
+                rgba(139, 92, 246, 0.1) 50%,
+                rgba(99, 102, 241, 0.1) 75%,
+                rgba(79, 70, 229, 0.1) 100%);
+            padding: 8rem 2rem 4rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            margin-top: 70px;
+        }
+        
+        .sleep-hero::before {
+            content: '✨ 🌙 ✨ 🌙 ✨';
+            position: absolute;
+            top: 20%;
+            left: -10%;
+            font-size: 2rem;
+            opacity: 0.3;
+            animation: floatStars 8s ease-in-out infinite;
+        }
+
+        .sleep-hero::after {
+            content: '💤 ⭐ 💤 ⭐ 💤';
+            position: absolute;
+            bottom: 20%;
+            right: -10%;
+            font-size: 2rem;
+            opacity: 0.3;
+            animation: floatStars 8s ease-in-out infinite reverse;
+        }
+        
+        @keyframes floatStars {
+            0%, 100% { transform: translateY(0px) rotate(0deg); opacity: 0.3; }
+            50% { transform: translateY(-15px) rotate(5deg); opacity: 0.6; }
+        }
+        
+        .sleep-title {
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            font-weight: 800;
+            background: linear-gradient(135deg, #3b82f6, #8b5cf6, #6366f1, #4f46e5);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 1rem;
+            position: relative;
+            z-index: 2;
+            font-family: var(--font-secondary);
+        }
+        
+        .sleep-subtitle {
+            font-size: 1.25rem;
+            color: var(--gray-600);
+            max-width: 600px;
+            margin: 0 auto 2rem;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .sleep-stats {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-top: 2rem;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .sleep-stat {
+            text-align: center;
+            padding: 1.5rem;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 1rem;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(59, 130, 246, 0.2);
+            min-width: 120px;
+        }
+        
+        .sleep-stat-number {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--deep-blue-600);
+            font-family: var(--font-secondary);
+        }
+        
+        .sleep-stat-label {
+            font-size: 0.9rem;
+            color: var(--gray-600);
+            margin-top: 0.5rem;
+        }
+
+        /* Main Content */
+        .main-content {
+            max-width: var(--container-max-width);
+            margin: 0 auto;
+            padding: 4rem 2rem;
+        }
+
+        .intro-section {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .intro-title {
+            font-size: 2.5rem;
+            color: var(--gray-800);
+            margin-bottom: 1rem;
+            font-family: var(--font-secondary);
+            font-weight: 700;
+        }
+
+        .intro-description {
+            max-width: 700px;
+            margin: 0 auto;
+            color: var(--gray-600);
+            line-height: 1.8;
+            font-size: 1.1rem;
+        }
+        
+        .exercise-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+            gap: 2rem;
+            margin: 4rem 0;
+        }
+        
+        .exercise-card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 1.5rem;
+            padding: 2rem;
+            border: 2px solid rgba(59, 130, 246, 0.3);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+        }
+        
+        .exercise-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(59, 130, 246, 0.1), transparent);
+            transition: left 0.6s ease;
+        }
+        
+        .exercise-card:hover {
+            transform: translateY(-8px);
+            border-color: rgba(139, 92, 246, 0.5);
+            box-shadow: 0 12px 40px rgba(59, 130, 246, 0.15);
+        }
+        
+        .exercise-card:hover::before {
+            left: 100%;
+        }
+        
+        .exercise-type {
+            display: inline-block;
+            background: linear-gradient(135deg, #8b5cf6, #6366f1);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 2rem;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .exercise-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--gray-800);
+            margin-bottom: 1rem;
+            font-family: var(--font-secondary);
+        }
+        
+        .exercise-description {
+            color: var(--gray-600);
+            line-height: 1.7;
+            margin-bottom: 1.5rem;
+            font-size: 1rem;
+        }
+        
+        .exercise-details {
+            display: flex;
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .exercise-detail {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.9rem;
+            color: var(--gray-500);
+            background: var(--gray-50);
+            padding: 0.5rem 1rem;
+            border-radius: 1rem;
+        }
+        
+        .start-exercise-btn {
+            width: 100%;
+            background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+            color: white;
+            border: none;
+            padding: 1rem;
+            border-radius: 1rem;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: inherit;
+        }
+        
+        .start-exercise-btn:hover {
+            background: linear-gradient(135deg, #2563eb, #7c3aed);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 25px rgba(59, 130, 246, 0.4);
+        }
+        
+        .tips-section {
+            background: linear-gradient(135deg, rgba(59, 130, 246, 0.05), rgba(168, 85, 247, 0.05));
+            padding: 4rem 2rem;
+            border-radius: 2rem;
+            margin: 4rem 0;
+            border: 1px solid rgba(59, 130, 246, 0.15);
+        }
+        
+        .tips-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--deep-blue-700);
+            text-align: center;
+            margin-bottom: 3rem;
+            font-family: var(--font-secondary);
+        }
+        
+        .tips-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        
+        .tip-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 1rem;
+            border-left: 4px solid var(--deep-blue-500);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease;
+        }
+
+        .tip-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .tip-icon {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            display: block;
+        }
+        
+        .tip-title {
+            font-weight: 700;
+            color: var(--gray-800);
+            margin-bottom: 0.75rem;
+            font-size: 1.1rem;
+            font-family: var(--font-secondary);
+        }
+        
+        .tip-text {
+            color: var(--gray-600);
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        /* Footer */
+        .footer {
+            background: linear-gradient(135deg, var(--deep-blue-800), var(--purple-900));
+            color: white;
+            padding: 3rem 2rem 2rem;
+            margin-top: 4rem;
+        }
+
+        .footer-container {
+            max-width: var(--container-max-width);
+            margin: 0 auto;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h4 {
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+            color: var(--deep-blue-100);
+            font-family: var(--font-secondary);
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-links a {
+            color: var(--deep-blue-200);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: white;
+        }
+
+        .footer-description {
+            color: var(--deep-blue-200);
+            margin: 1rem 0;
+            line-height: 1.6;
+        }
+
+        .newsletter-form {
+            display: flex;
+            gap: 0.5rem;
+            margin-top: 1rem;
+        }
+
+        .newsletter-input {
+            flex: 1;
+            padding: 0.75rem;
+            border: none;
+            border-radius: 0.5rem;
+            font-size: 0.9rem;
+        }
+
+        .newsletter-btn {
+            background: var(--deep-blue-600);
+            color: white;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 0.5rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+
+        .newsletter-btn:hover {
+            background: var(--deep-blue-500);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .sleep-title {
+                font-size: 2.5rem;
+            }
+            
+            .sleep-stats {
+                flex-direction: column;
+                align-items: center;
+                gap: 1rem;
+            }
+            
+            .exercise-grid {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+            
+            .exercise-details {
+                flex-direction: column;
+                gap: 0.75rem;
+            }
+
+            .nav-container {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .tips-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .newsletter-form {
+                flex-direction: column;
+            }
+        }
+
+        /* Animation for page load */
+        .animate-in {
+            opacity: 0;
+            transform: translateY(20px);
+            animation: slideInUp 0.8s ease forwards;
+        }
+
+        @keyframes slideInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="nav">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <div>
+                    <h1>🌙 Sleep & Relaxation</h1>
+                    <p>Calming Chair Exercises</p>
+                </div>
+            </div>
+            <div class="nav-actions">
+                <a href="index.html" class="nav-btn secondary">← Back</a>
+                <a href="index.html" class="nav-btn">🏠 Home</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Sleep Hero Section -->
+    <section class="sleep-hero">
+        <h1 class="sleep-title">🌙 Sleep & Relaxation</h1>
+        <p class="sleep-subtitle">
+            Gentle exercises to calm your mind, release tension, and prepare your body for peaceful, restorative sleep.
+        </p>
+        
+        <div class="sleep-stats">
+            <div class="sleep-stat">
+                <div class="sleep-stat-number">8</div>
+                <div class="sleep-stat-label">Calming Exercises</div>
+            </div>
+            <div class="sleep-stat">
+                <div class="sleep-stat-number">10-20</div>
+                <div class="sleep-stat-label">Minutes Each</div>
+            </div>
+            <div class="sleep-stat">
+                <div class="sleep-stat-number">Better</div>
+                <div class="sleep-stat-label">Sleep Quality</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Introduction -->
+        <div class="intro-section animate-in">
+            <h2 class="intro-title">Why Sleep Exercises Work</h2>
+            <p class="intro-description">
+                These gentle movements and breathing techniques activate your parasympathetic nervous system, 
+                reduce cortisol levels, and release physical tension. They signal to your body that it's time to unwind 
+                and prepare for deep, restorative sleep.
+            </p>
+        </div>
+
+        <!-- Exercise Grid -->
+        <div class="exercise-grid">
+            <!-- Breathing Exercises -->
+            <div class="exercise-card animate-in" style="animation-delay: 0.1s;">
+                <span class="exercise-type">Breathing</span>
+                <h3 class="exercise-title">4-7-8 Sleep Breathing</h3>
+                <p class="exercise-description">
+                    A powerful breathing technique that naturally calms your nervous system. Inhale for 4, hold for 7, exhale for 8 counts to trigger your body's relaxation response.
+                </p>
+                <div class="exercise-details">
+                    <div class="exercise-detail">
+                        <span>⏱️</span>
+                        <span>5-10 minutes</span>
+                    </div>
+                    <div class="exercise-detail">
+                        <span>🧘‍♀️</span>
+                        <span>Deep relaxation</span>
+                    </div>
+                </div>
+                <button class="start-exercise-btn" onclick="startExercise('4-7-8 Sleep Breathing')">Start Exercise</button>
+            </div>
+
+            <div class="exercise-card animate-in" style="animation-delay: 0.2s;">
+                <span class="exercise-type">Breathing</span>
+                <h3 class="exercise-title">Progressive Relaxation Breathing</h3>
+                <p class="exercise-description">
+                    Combine gentle breathing with progressive muscle relaxation. Breathe deeply while systematically releasing tension from your entire body.
+                </p>
+                <div class="exercise-details">
+                    <div class="exercise-detail">
+                        <span>⏱️</span>
+                        <span>10-15 minutes</span>
+                    </div>
+                    <div class="exercise-detail">
+                        <span>🌊</span>
+                        <span>Full body release</span>
+                    </div>
+                </div>
+                <button class="start-exercise-btn" onclick="startExercise('Progressive Relaxation Breathing')">Start Exercise</button>
+            </div>
+
+            <!-- Gentle Stretches -->
+            <div class="exercise-card animate-in" style="animation-delay: 0.3s;">
+                <span class="exercise-type">Gentle Stretch</span>
+                <h3 class="exercise-title">Evening Neck & Shoulder Release</h3>
+                <p class="exercise-description">
+                    Slow, mindful stretches to release the day's tension from your neck and shoulders. Perfect for unwinding before bedtime.
+                </p>
+                <div class="exercise-details">
+                    <div class="exercise-detail">
+                        <span>⏱️</span>
+                        <span>8-12 minutes</span>
+                    </div>
+                    <div class="exercise-detail">
+                        <span>💆‍♀️</span>
+                        <span>Tension relief</span>
+                    </div>
+                </div>
+                <button class="start-exercise-btn" onclick="startExercise('Evening Neck & Shoulder Release')">Start Exercise</button>
+            </div>
+
+            <div class="exercise-card animate-in" style="animation-delay: 0.4s;">
+                <span class="exercise-type">Gentle Stretch</span>
+                <h3 class="exercise-title">Seated Bedtime Yoga Flow</h3>
+                <p class="exercise-description">
+                    A slow, flowing sequence of gentle seated poses designed to quiet your mind and prepare your body for sleep.
+                </p>
+                <div class="exercise-details">
+                    <div class="exercise-detail">
+                        <span>⏱️</span>
+                        <span>15-20 minutes</span>
+                    </div>
+                    <div class="exercise-detail">
+                        <span>🧘‍♀️</span>
+                        <span>Mind-body calm</span>
+                    </div>
+                </div>
+                <button class="start-exercise-btn" onclick="startExercise('Seated Bedtime Yoga Flow')">Start Exercise</button>
+            </div>
+
+            <!-- Meditation -->
+            <div class="exercise-card animate-in" style="animation-delay: 0.5s;">
+                <span class="exercise-type">Meditation</span>
+                <h3 class="exercise-title">Body Scan Meditation</h3>
+                <p class="exercise-description">
+                    A guided meditation that systematically relaxes each part of your body, releasing physical tension and mental stress.
+                </p>
+                <div class="exercise-details">
+                    <div class="exercise-detail">
+                        <span>⏱️</span>
+                        <span>12-18 minutes</span>
+                    </div>
+                    <div class="exercise-detail">
+                        <span>🧠</span>
+                        <span>Mental clarity</span>
+                    </div>
+                </div>
+                <button class="start-exercise-btn" onclick="startExercise('Body Scan Meditation')">Start Exercise</button>
+            </div>
+
+            <div class="exercise-card animate-in" style="animation-delay: 0.6s;">
+                <span class="exercise-type">Meditation</span>
+                <h3 class="exercise-title">Gratitude & Sleep Visualization</h3>
+                <p class="exercise-description">
+                    Combine gratitude practice with peaceful visualizations to shift your mind from day's worries to restful thoughts.
+                </p>
+                <div class="exercise-details">
+                    <div class="exercise-detail">
+                        <span>⏱️</span>
+                        <span>10-15 minutes</span>
+                    </div>
+                    <div class="exercise-detail">
+                        <span>💭</span>
+                        <span>Positive mindset</span>
+                    </div>
+                </div>
+                <button class="start-exercise-btn" onclick="startExercise('Gratitude & Sleep Visualization')">Start Exercise</button>
+            </div>
+
+            <!-- Gentle Movement -->
+            <div class="exercise-card animate-in" style="animation-delay: 0.7s;">
+                <span class="exercise-type">Gentle Movement</span>
+                <h3 class="exercise-title">Gentle Spinal Waves</h3>
+                <p class="exercise-description">
+                    Slow, wavelike movements through your spine to release tension and create a sense of fluid relaxation throughout your torso.
+                </p>
+                <div class="exercise-details">
+                    <div class="exercise-detail">
+                        <span>⏱️</span>
+                        <span>6-10 minutes</span>
+                    </div>
+                    <div class="exercise-detail">
+                        <span>🌊</span>
+                        <span>Fluid movement</span>
+                    </div>
+                </div>
+                <button class="start-exercise-btn" onclick="startExercise('Gentle Spinal Waves')">Start Exercise</button>
+            </div>
+
+            <div class="exercise-card animate-in" style="animation-delay: 0.8s;">
+                <span class="exercise-type">Complete Routine</span>
+                <h3 class="exercise-title">Ultimate Sleep Preparation</h3>
+                <p class="exercise-description">
+                    A comprehensive 20-minute routine combining breathing, gentle stretches, and meditation for the ultimate bedtime preparation.
+                </p>
+                <div class="exercise-details">
+                    <div class="exercise-detail">
+                        <span>⏱️</span>
+                        <span>20 minutes</span>
+                    </div>
+                    <div class="exercise-detail">
+                        <span>⭐</span>
+                        <span>Complete routine</span>
+                    </div>
+                </div>
+                <button class="start-exercise-btn" onclick="startExercise('Ultimate Sleep Preparation')">Start Exercise</button>
+            </div>
+        </div>
+
+        <!-- Tips Section -->
+        <div class="tips-section animate-in" style="animation-delay: 0.9s;">
+            <h2 class="tips-title">😴 Better Sleep Tips</h2>
+            <div class="tips-grid">
+                <div class="tip-card">
+                    <div class="tip-icon">🕘</div>
+                    <div class="tip-title">Best Time to Practice</div>
+                    <div class="tip-text">Practice 30-60 minutes before your desired bedtime to allow your body to transition into sleep mode.</div>
+                </div>
+                <div class="tip-card">
+                    <div class="tip-icon">🌙</div>
+                    <div class="tip-title">Create a Sleep Environment</div>
+                    <div class="tip-text">Dim the lights, reduce noise, and keep your room cool (65-68°F) for optimal sleep conditions.</div>
+                </div>
+                <div class="tip-card">
+                    <div class="tip-icon">📱</div>
+                    <div class="tip-title">Digital Sunset</div>
+                    <div class="tip-text">Avoid screens 1 hour before bed. Blue light can interfere with your natural sleep hormones.</div>
+                </div>
+                <div class="tip-card">
+                    <div class="tip-icon">🫖</div>
+                    <div class="tip-title">Herbal Support</div>
+                    <div class="tip-text">Chamomile tea, lavender aromatherapy, or magnesium supplements can enhance your relaxation routine.</div>
+                </div>
+                <div class="tip-card">
+                    <div class="tip-icon">📝</div>
+                    <div class="tip-title">Mind Dump</div>
+                    <div class="tip-text">Write down tomorrow's tasks or worries before your routine to clear your mind for rest.</div>
+                </div>
+                <div class="tip-card">
+                    <div class="tip-icon">🔄</div>
+                    <div class="tip-title">Consistency is Key</div>
+                    <div class="tip-text">Practice regularly to train your body's sleep response. Even 5-10 minutes nightly helps.</div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>Sleep Better Tonight</h4>
+                    <p class="footer-description">
+                        Discover the power of gentle movement and mindful breathing for deeper, more restorative sleep.
+                    </p>
+                </div>
+                <div class="footer-section">
+                    <h4>More Exercises</h4>
+                    <ul class="footer-links">
+                        <li><a href="index.html#exercises">All Categories</a></li>
+                        <li><a href="energy-boosters.html">Energy Boosters</a></li>
+                        <li><a href="#">Pain Relief</a></li>
+                        <li><a href="#">Stress Relief</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Sleep Resources</h4>
+                    <ul class="footer-links">
+                        <li><a href="sleep-hygiene-guide.html">Sleep Hygiene Guide</a></li>
+                        <li><a href="relaxation-techniques.html">Relaxation Techniques</a></li>
+                        <li><a href="evening-routines.html">Evening Routines</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Sweet Dreams</h4>
+                    <p>Join our community for nightly sleep tips and relaxation exercises.</p>
+                    <div class="newsletter-form">
+                        <input type="email" placeholder="Enter your email" class="newsletter-input">
+                        <button class="newsletter-btn">Subscribe</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Exercise interaction - Navigate to individual exercise pages in same tab
+        function startExercise(exerciseName) {
+            // Create URL-friendly exercise name
+            const exerciseUrl = exerciseName.toLowerCase()
+                .replace(/&/g, 'and')
+                .replace(/[^a-z0-9]+/g, '-')
+                .replace(/-+/g, '-')
+                .replace(/^-|-$/g, '');
+            
+            // Navigate to exercise page in same tab
+            window.location.href = `sleep-exercise-${exerciseUrl}.html`;
+        }
+        
+        // Smooth animations on load
+        document.addEventListener('DOMContentLoaded', function() {
+            // Add staggered animation classes
+            const animateElements = document.querySelectorAll('.animate-in');
+            animateElements.forEach((element, index) => {
+                element.style.animationDelay = `${index * 0.1}s`;
+            });
+        });
+
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html> 

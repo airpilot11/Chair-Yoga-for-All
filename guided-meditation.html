@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guided Mindfulness Meditation - Practice Now | Ease & Breathe</title>
+    <link rel="stylesheet" href="app/globals.css">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        body {
+            background: linear-gradient(135deg, var(--sage-50) 0%, var(--lavender-50) 100%);
+            min-height: 100vh;
+        }
+
+        /* Hero Section */
+        .guided-hero {
+            background: linear-gradient(
+                135deg,
+                var(--sage-500) 0%,
+                var(--sage-400) 20%,
+                var(--lavender-500) 40%,
+                var(--lavender-400) 60%,
+                var(--sage-300) 80%,
+                var(--sage-200) 90%,
+                var(--sage-50) 100%
+            );
+            color: white;
+            padding: 10rem 2rem 4rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .guided-hero h1 {
+            font-size: clamp(2.5rem, 5vw, 3.5rem);
+            font-weight: 700;
+            margin-bottom: 1rem;
+            font-family: var(--font-secondary);
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .guided-hero p {
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin: 0 auto;
+            opacity: 0.95;
+        }
+
+        /* Main Container */
+        .guided-container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 3rem 2rem;
+        }
+
+        /* Preparation Section */
+        .preparation-section {
+            background: white;
+            border-radius: 1.5rem;
+            padding: 2.5rem;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            margin-bottom: 2rem;
+        }
+
+        .preparation-section h2 {
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: var(--gray-800);
+            margin-bottom: 1.5rem;
+            font-family: var(--font-secondary);
+            text-align: center;
+        }
+
+        .prep-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .prep-list li {
+            padding: 1rem;
+            margin-bottom: 0.75rem;
+            background: var(--sage-50);
+            border-radius: 0.75rem;
+            border-left: 4px solid var(--sage-500);
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .prep-list li::before {
+            content: '✓';
+            font-size: 1.5rem;
+            color: var(--sage-500);
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+
+        /* Meditation Timer Section */
+        .timer-section {
+            background: white;
+            border-radius: 1.5rem;
+            padding: 3rem;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .timer-display {
+            font-size: 4rem;
+            font-weight: 700;
+            color: var(--sage-600);
+            font-family: var(--font-secondary);
+            margin: 2rem 0;
+            min-height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .timer-controls {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 2rem;
+        }
+
+        .timer-btn {
+            padding: 0.75rem 2rem;
+            border: none;
+            border-radius: 1rem;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: inherit;
+        }
+
+        .timer-btn.primary {
+            background: linear-gradient(135deg, var(--sage-500), var(--lavender-500));
+            color: white;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .timer-btn.primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .timer-btn.secondary {
+            background: var(--gray-100);
+            color: var(--gray-700);
+        }
+
+        .timer-btn.secondary:hover {
+            background: var(--gray-200);
+        }
+
+        .timer-btn.danger {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        .timer-btn.danger:hover {
+            background: #fecaca;
+        }
+
+        /* Guided Instructions */
+        .instructions-section {
+            background: white;
+            border-radius: 1.5rem;
+            padding: 3rem;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            margin-bottom: 2rem;
+        }
+
+        .instructions-section h2 {
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: var(--gray-800);
+            margin-bottom: 2rem;
+            font-family: var(--font-secondary);
+            text-align: center;
+        }
+
+        .instruction-step {
+            background: var(--sage-50);
+            border-radius: 1rem;
+            padding: 2rem;
+            margin-bottom: 1.5rem;
+            border-left: 4px solid var(--sage-500);
+            transition: all 0.3s ease;
+        }
+
+        .instruction-step.active {
+            background: linear-gradient(135deg, var(--sage-100), var(--lavender-100));
+            border-left-color: var(--lavender-500);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            transform: translateX(5px);
+        }
+
+        .instruction-step h3 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--gray-800);
+            margin-bottom: 1rem;
+            font-family: var(--font-secondary);
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .instruction-step p {
+            color: var(--gray-700);
+            line-height: 1.8;
+            font-size: 1.05rem;
+            margin: 0;
+        }
+
+        .step-number {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--sage-500), var(--lavender-500));
+            color: white;
+            border-radius: 50%;
+            font-weight: 700;
+            font-size: 1.25rem;
+        }
+
+        /* Breathing Circle Animation */
+        .breathing-circle-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 3rem 0;
+            min-height: 300px;
+        }
+
+        .breathing-circle {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--sage-400), var(--lavender-400));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            font-weight: 600;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+            transition: all 4s ease-in-out;
+        }
+
+        .breathing-circle.inhale {
+            transform: scale(1.3);
+            background: linear-gradient(135deg, var(--sage-500), var(--lavender-500));
+        }
+
+        .breathing-circle.exhale {
+            transform: scale(1);
+            background: linear-gradient(135deg, var(--sage-300), var(--lavender-300));
+        }
+
+        /* Back Button */
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.75rem 1.5rem;
+            background: white;
+            color: var(--sage-700);
+            text-decoration: none;
+            border-radius: 1rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: 2px solid var(--sage-300);
+            margin-bottom: 2rem;
+        }
+
+        .back-btn:hover {
+            background: var(--sage-50);
+            border-color: var(--sage-500);
+            transform: translateY(-2px);
+        }
+
+        /* Status Message */
+        .status-message {
+            text-align: center;
+            padding: 1.5rem;
+            background: var(--sage-100);
+            border-radius: 1rem;
+            margin: 2rem 0;
+            font-size: 1.1rem;
+            color: var(--sage-700);
+            font-weight: 500;
+        }
+
+        @media (max-width: 768px) {
+            .timer-display {
+                font-size: 3rem;
+            }
+
+            .breathing-circle {
+                width: 150px;
+                height: 150px;
+            }
+
+            .guided-container {
+                padding: 2rem 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="nav">
+        <div class="nav-container">
+            <div class="nav-content">
+                <div class="nav-logo">
+                    <img src="Images/CYLogo.png" alt="Ease & Breathe" class="nav-logo-image">
+                    <div class="nav-logo-text">
+                        <h1>Ease & Breathe</h1>
+                        <p>Gentle Chair Yoga</p>
+                    </div>
+                </div>
+                <div class="nav-actions">
+                    <a href="mindfulness-meditation.html" class="back-btn">
+                        <span>←</span>
+                        <span>Back</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="guided-hero">
+        <h1>🧘 Guided Mindfulness Practice</h1>
+        <p>Follow along with this step-by-step guided meditation session</p>
+    </section>
+
+    <!-- Main Container -->
+    <div class="guided-container">
+        <!-- Preparation Section -->
+        <div class="preparation-section">
+            <h2>✨ Before You Begin</h2>
+            <ul class="prep-list">
+                <li>Find a quiet, comfortable space where you won't be disturbed</li>
+                <li>Sit in a comfortable position with your back straight but relaxed</li>
+                <li>Set your phone to silent or do not disturb mode</li>
+                <li>Have a timer ready or use the one below (optional)</li>
+                <li>Take a moment to set your intention for this practice</li>
+            </ul>
+        </div>
+
+        <!-- Timer Section -->
+        <div class="timer-section">
+            <h2 style="font-size: 1.75rem; font-weight: 700; color: var(--gray-800); margin-bottom: 1rem; font-family: var(--font-secondary);">⏱️ Meditation Timer</h2>
+            <div class="timer-display" id="timerDisplay">00:00</div>
+            <div class="timer-controls">
+                <button class="timer-btn primary" onclick="startTimer(5)">5 min</button>
+                <button class="timer-btn primary" onclick="startTimer(10)">10 min</button>
+                <button class="timer-btn primary" onclick="startTimer(15)">15 min</button>
+                <button class="timer-btn primary" onclick="startTimer(20)">20 min</button>
+                <button class="timer-btn secondary" onclick="pauseTimer()" id="pauseBtn" style="display: none;">Pause</button>
+                <button class="timer-btn danger" onclick="stopTimer()" id="stopBtn" style="display: none;">Stop</button>
+            </div>
+        </div>
+
+        <!-- Breathing Guide -->
+        <div class="breathing-circle-container" id="breathingContainer" style="display: none;">
+            <div class="breathing-circle" id="breathingCircle">
+                <div id="breathingText">Breathe</div>
+            </div>
+        </div>
+
+        <!-- Status Message -->
+        <div class="status-message" id="statusMessage">
+            Ready to begin? Read through the instructions below, then start your timer when you're ready.
+        </div>
+
+        <!-- Guided Instructions -->
+        <div class="instructions-section">
+            <h2>📖 Guided Instructions</h2>
+            
+            <div class="instruction-step active" id="step1">
+                <h3>
+                    <span class="step-number">1</span>
+                    Settling In
+                </h3>
+                <p>Take a comfortable seated position. Close your eyes gently or maintain a soft, downward gaze. Allow your body to settle into stillness. Take three deep breaths - inhaling slowly through your nose, and exhaling slowly through your mouth. With each breath, feel yourself becoming more relaxed and present.</p>
+            </div>
+
+            <div class="instruction-step" id="step2">
+                <h3>
+                    <span class="step-number">2</span>
+                    Finding Your Breath
+                </h3>
+                <p>Now, let your breathing return to its natural rhythm. Bring your attention to the sensation of your breath. You might notice it at your nostrils, in your chest, or in your abdomen. There's no need to change your breathing - simply observe it as it is. Notice the cool air on the inhale, the warm air on the exhale.</p>
+            </div>
+
+            <div class="instruction-step" id="step3">
+                <h3>
+                    <span class="step-number">3</span>
+                    Anchoring Your Attention
+                </h3>
+                <p>Use your breath as an anchor for your attention. Each time you breathe in, know that you're breathing in. Each time you breathe out, know that you're breathing out. This simple awareness is the foundation of mindfulness. Your breath is always here, always available as a place to return to.</p>
+            </div>
+
+            <div class="instruction-step" id="step4">
+                <h3>
+                    <span class="step-number">4</span>
+                    Noticing Wandering Thoughts
+                </h3>
+                <p>It's natural for your mind to wander. You might find yourself thinking about your day, planning, or remembering. When you notice this has happened, simply acknowledge it. You might say to yourself, "thinking" or "wandering." There's no need to judge yourself - this is part of the practice. Gently return your attention to your breath.</p>
+            </div>
+
+            <div class="instruction-step" id="step5">
+                <h3>
+                    <span class="step-number">5</span>
+                    The Practice of Returning
+                </h3>
+                <p>This act of noticing and returning is the heart of mindfulness meditation. Each time you notice your mind has wandered and bring it back to your breath, you're strengthening your ability to be present. This is like doing a bicep curl for your attention. Be patient and kind with yourself as you practice.</p>
+            </div>
+
+            <div class="instruction-step" id="step6">
+                <h3>
+                    <span class="step-number">6</span>
+                    Expanding Awareness
+                </h3>
+                <p>As you continue, you might expand your awareness beyond just the breath. Notice sounds around you - both near and far. Feel the sensations in your body. Observe any emotions that arise. All of this is part of your present-moment experience. You can always return to the breath whenever you need an anchor.</p>
+            </div>
+
+            <div class="instruction-step" id="step7">
+                <h3>
+                    <span class="step-number">7</span>
+                    Deepening Your Practice
+                </h3>
+                <p>Continue this practice for the duration of your session. Remember, there's no goal to achieve, no state to reach. Simply be present with whatever arises - whether it's calm, restlessness, peace, or distraction. Each moment is an opportunity to practice mindfulness.</p>
+            </div>
+
+            <div class="instruction-step" id="step8">
+                <h3>
+                    <span class="step-number">8</span>
+                    Coming to a Close
+                </h3>
+                <p>As your practice comes to an end, take a few deeper breaths. Gently begin to move your fingers and toes. Slowly open your eyes if they were closed. Take a moment to notice how you feel. Carry this sense of presence and awareness with you as you move into the rest of your day.</p>
+            </div>
+        </div>
+
+        <!-- Practice Tips -->
+        <div class="preparation-section">
+            <h2>💡 Practice Tips</h2>
+            <ul class="prep-list">
+                <li>Start with shorter sessions (5-10 minutes) and gradually increase</li>
+                <li>It's normal for your mind to wander - this is part of the practice</li>
+                <li>Be patient and kind with yourself - there's no "perfect" meditation</li>
+                <li>Consistency is more important than duration - daily practice is ideal</li>
+                <li>Notice how you feel after each session - this builds motivation</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Ease & Breathe</h3>
+                <p>Making wellness accessible to everyone through gentle chair yoga and mindful practices.</p>
+            </div>
+            <div class="footer-section">
+                <h4>Quick Links</h4>
+                <a href="index.html">Home</a>
+                <a href="wellness-hub.html">Wellness Hub</a>
+                <a href="mindfulness-meditation.html">Mindfulness Guide</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Ease & Breathe. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        let timerInterval = null;
+        let timeRemaining = 0;
+        let isPaused = false;
+        let currentStep = 1;
+        let stepInterval = null;
+        let breathingInterval = null;
+        let isBreathingActive = false;
+
+        function startTimer(minutes) {
+            if (timerInterval) {
+                clearInterval(timerInterval);
+            }
+            
+            timeRemaining = minutes * 60;
+            isPaused = false;
+            
+            document.getElementById('pauseBtn').style.display = 'inline-block';
+            document.getElementById('stopBtn').style.display = 'inline-block';
+            document.getElementById('statusMessage').textContent = 'Meditation in progress. Follow the guided instructions below.';
+            
+            // Start step progression
+            startStepProgression();
+            
+            // Start breathing guide
+            startBreathingGuide();
+            
+            updateTimerDisplay();
+            
+            timerInterval = setInterval(() => {
+                if (!isPaused) {
+                    timeRemaining--;
+                    updateTimerDisplay();
+                    
+                    if (timeRemaining <= 0) {
+                        stopTimer();
+                        document.getElementById('statusMessage').textContent = '✨ Meditation complete! Take a moment to notice how you feel.';
+                        document.getElementById('statusMessage').style.background = 'linear-gradient(135deg, var(--sage-200), var(--lavender-200))';
+                    }
+                }
+            }, 1000);
+        }
+
+        function pauseTimer() {
+            isPaused = !isPaused;
+            const btn = document.getElementById('pauseBtn');
+            btn.textContent = isPaused ? 'Resume' : 'Pause';
+            
+            if (isPaused) {
+                pauseBreathingGuide();
+                document.getElementById('statusMessage').textContent = 'Meditation paused. Click Resume to continue.';
+            } else {
+                resumeBreathingGuide();
+                document.getElementById('statusMessage').textContent = 'Meditation in progress. Follow the guided instructions below.';
+            }
+        }
+
+        function stopTimer() {
+            if (timerInterval) {
+                clearInterval(timerInterval);
+                timerInterval = null;
+            }
+            
+            if (stepInterval) {
+                clearInterval(stepInterval);
+                stepInterval = null;
+            }
+            
+            if (breathingInterval) {
+                clearInterval(breathingInterval);
+                breathingInterval = null;
+            }
+            
+            timeRemaining = 0;
+            isPaused = false;
+            currentStep = 1;
+            isBreathingActive = false;
+            
+            document.getElementById('pauseBtn').style.display = 'none';
+            document.getElementById('stopBtn').style.display = 'none';
+            document.getElementById('timerDisplay').textContent = '00:00';
+            document.getElementById('statusMessage').textContent = 'Ready to begin? Read through the instructions below, then start your timer when you\'re ready.';
+            document.getElementById('statusMessage').style.background = 'var(--sage-100)';
+            document.getElementById('breathingContainer').style.display = 'none';
+            
+            // Reset all steps
+            for (let i = 1; i <= 8; i++) {
+                document.getElementById('step' + i).classList.remove('active');
+            }
+            document.getElementById('step1').classList.add('active');
+        }
+
+        function updateTimerDisplay() {
+            const minutes = Math.floor(timeRemaining / 60);
+            const seconds = timeRemaining % 60;
+            document.getElementById('timerDisplay').textContent = 
+                `${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
+        }
+
+        function startStepProgression() {
+            if (stepInterval) {
+                clearInterval(stepInterval);
+            }
+            
+            currentStep = 1;
+            const totalSteps = 8;
+            const stepDuration = (timeRemaining / totalSteps) * 1000; // Convert to milliseconds
+            
+            stepInterval = setInterval(() => {
+                // Remove active from current step
+                document.getElementById('step' + currentStep).classList.remove('active');
+                
+                // Move to next step
+                currentStep++;
+                
+                if (currentStep > totalSteps) {
+                    currentStep = totalSteps; // Stay on last step
+                    clearInterval(stepInterval);
+                } else {
+                    // Add active to next step
+                    document.getElementById('step' + currentStep).classList.add('active');
+                    
+                    // Scroll to active step
+                    document.getElementById('step' + currentStep).scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'center'
+                    });
+                }
+            }, stepDuration);
+        }
+
+        function startBreathingGuide() {
+            document.getElementById('breathingContainer').style.display = 'flex';
+            isBreathingActive = true;
+            let isInhaling = true;
+            const breathingCircle = document.getElementById('breathingCircle');
+            const breathingText = document.getElementById('breathingText');
+            
+            if (breathingInterval) {
+                clearInterval(breathingInterval);
+            }
+            
+            breathingInterval = setInterval(() => {
+                if (isPaused) return;
+                
+                if (isInhaling) {
+                    breathingCircle.classList.remove('exhale');
+                    breathingCircle.classList.add('inhale');
+                    breathingText.textContent = 'Breathe In';
+                    isInhaling = false;
+                } else {
+                    breathingCircle.classList.remove('inhale');
+                    breathingCircle.classList.add('exhale');
+                    breathingText.textContent = 'Breathe Out';
+                    isInhaling = true;
+                }
+            }, 4000); // 4 seconds for inhale, 4 seconds for exhale
+        }
+
+        function pauseBreathingGuide() {
+            // Keep the circle visible but stop animation
+        }
+
+        function resumeBreathingGuide() {
+            // Animation continues automatically
+        }
+
+        // Close on Escape key
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape' && timerInterval) {
+                stopTimer();
+            }
+        });
+    </script>
+</body>
+</html>
+

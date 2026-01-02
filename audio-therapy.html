@@ -1,0 +1,1441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Audio Therapy - Relaxing Sounds & Music | Ease & Breathe</title>
+    <link rel="stylesheet" href="app/globals.css">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Audio Therapy Page Specific Styles */
+        .audio-therapy-hero {
+            background: linear-gradient(135deg, var(--sage-500) 0%, var(--lavender-600) 100%);
+            color: white;
+            padding: 8rem 2rem 4rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            min-height: 40vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .audio-therapy-hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="20" cy="20" r="2" fill="rgba(255,255,255,0.1)"/><circle cx="80" cy="40" r="1.5" fill="rgba(255,255,255,0.1)"/><circle cx="40" cy="80" r="1" fill="rgba(255,255,255,0.1)"/></svg>');
+            animation: float 20s ease-in-out infinite;
+            opacity: 0.3;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .audio-therapy-hero h1 {
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            font-weight: 800;
+            margin-bottom: 1rem;
+            position: relative;
+            z-index: 2;
+            font-family: var(--font-secondary);
+        }
+
+        .audio-therapy-hero p {
+            font-size: 1.25rem;
+            max-width: 600px;
+            margin: 0 auto;
+            opacity: 0.95;
+            position: relative;
+            z-index: 2;
+            line-height: 1.6;
+        }
+
+        .audio-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+        }
+
+        .audio-section {
+            margin-bottom: 4rem;
+        }
+
+        .section-title {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--gray-800);
+            margin-bottom: 1.5rem;
+            font-family: var(--font-secondary);
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .section-description {
+            color: var(--gray-600);
+            font-size: 1.1rem;
+            margin-bottom: 2.5rem;
+            max-width: 800px;
+            line-height: 1.6;
+        }
+
+        .sounds-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .sound-card {
+            background: rgba(255, 255, 255, 0.95);
+            border: 2px solid var(--sage-200);
+            border-radius: 1.5rem;
+            padding: 1.5rem;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            will-change: transform;
+        }
+
+        .sound-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(34, 197, 94, 0.05) 0%, rgba(139, 92, 246, 0.05) 100%);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .sound-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 35px rgba(34, 197, 94, 0.15);
+            border-color: var(--sage-400);
+        }
+
+        .sound-card:hover::before {
+            opacity: 1;
+        }
+
+        .sound-card.playing {
+            border-color: var(--sage-500);
+            background: linear-gradient(135deg, rgba(34, 197, 94, 0.05) 0%, rgba(139, 92, 246, 0.05) 100%);
+            box-shadow: 0 8px 25px rgba(34, 197, 94, 0.2);
+        }
+
+        .sound-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            display: block;
+            filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.1));
+        }
+
+        .sound-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--gray-800);
+            margin-bottom: 0.5rem;
+            font-family: var(--font-secondary);
+        }
+
+        .sound-description {
+            color: var(--gray-600);
+            font-size: 0.9rem;
+            margin-bottom: 1.25rem;
+            line-height: 1.5;
+        }
+
+        .audio-controls {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 1rem;
+        }
+
+        .play-pause-btn {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            border: none;
+            background: linear-gradient(135deg, var(--sage-500), var(--sage-600));
+            color: white;
+            font-size: 1.25rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(34, 197, 94, 0.3);
+            flex-shrink: 0;
+        }
+
+        .play-pause-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 20px rgba(34, 197, 94, 0.4);
+        }
+
+        .play-pause-btn.playing {
+            background: linear-gradient(135deg, #ef4444, #dc2626);
+            box-shadow: 0 4px 15px rgba(239, 68, 68, 0.3);
+        }
+
+        .volume-control {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .volume-slider {
+            flex: 1;
+            height: 6px;
+            border-radius: 3px;
+            background: var(--gray-200);
+            outline: none;
+            -webkit-appearance: none;
+            appearance: none;
+        }
+
+        .volume-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: var(--sage-500);
+            cursor: pointer;
+            box-shadow: 0 2px 6px rgba(34, 197, 94, 0.3);
+        }
+
+        .volume-slider::-moz-range-thumb {
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: var(--sage-500);
+            cursor: pointer;
+            border: none;
+            box-shadow: 0 2px 6px rgba(34, 197, 94, 0.3);
+        }
+
+        .volume-icon {
+            font-size: 1.1rem;
+            color: var(--gray-600);
+        }
+
+        .audio-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.85rem;
+            color: var(--gray-500);
+            margin-top: 0.75rem;
+        }
+
+        .duration {
+            font-weight: 500;
+        }
+
+        .loop-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            border: 2px solid var(--sage-300);
+            background: white;
+            color: var(--sage-600);
+            font-size: 1rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            flex-shrink: 0;
+        }
+
+        .loop-btn:hover {
+            background: var(--sage-50);
+            border-color: var(--sage-500);
+            transform: scale(1.1);
+        }
+
+        .loop-btn.active {
+            background: linear-gradient(135deg, var(--sage-500), var(--sage-600));
+            color: white;
+            border-color: var(--sage-500);
+        }
+
+        .back-home-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.75rem 1.5rem;
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            text-decoration: none;
+            border-radius: 0.75rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            backdrop-filter: blur(10px);
+        }
+
+        .back-home-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateY(-2px);
+        }
+
+        @media (max-width: 768px) {
+            .audio-content {
+                padding: 2rem 1rem;
+            }
+
+            .sounds-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .audio-therapy-hero {
+                padding: 6rem 1rem 3rem;
+            }
+
+        }
+
+        /* Hidden audio element */
+        .audio-element {
+            display: none;
+        }
+
+        /* Waveform visualization */
+        .waveform {
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 3px;
+            margin: 0.75rem 0;
+        }
+
+        .wave-bar {
+            width: 4px;
+            background: var(--sage-400);
+            border-radius: 2px;
+            animation: wave 1.5s ease-in-out infinite;
+        }
+
+        .wave-bar:nth-child(1) { animation-delay: 0s; height: 20px; }
+        .wave-bar:nth-child(2) { animation-delay: 0.1s; height: 30px; }
+        .wave-bar:nth-child(3) { animation-delay: 0.2s; height: 25px; }
+        .wave-bar:nth-child(4) { animation-delay: 0.3s; height: 35px; }
+        .wave-bar:nth-child(5) { animation-delay: 0.4s; height: 20px; }
+        .wave-bar:nth-child(6) { animation-delay: 0.5s; height: 30px; }
+        .wave-bar:nth-child(7) { animation-delay: 0.6s; height: 25px; }
+
+        .sound-card.playing .wave-bar {
+            animation-play-state: running;
+        }
+
+        .sound-card:not(.playing) .wave-bar {
+            animation-play-state: paused;
+            opacity: 0.3;
+        }
+
+        @keyframes wave {
+            0%, 100% { transform: scaleY(0.5); }
+            50% { transform: scaleY(1); }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="nav">
+        <div class="nav-container">
+            <div class="nav-content">
+                <div class="nav-logo">
+                    <img src="Images/CYLogo.png" alt="Ease & Breathe" class="nav-logo-image">
+                    <div class="nav-logo-text">
+                        <h1>Ease & Breathe</h1>
+                        <p>Gentle Chair Yoga</p>
+                    </div>
+                </div>
+                <div class="nav-actions">
+                    <!-- Logged In User Menu (hidden by default) -->
+                    <div class="user-menu" id="userMenu" style="display: none;">
+                        <div class="user-avatar" id="userAvatar">
+                            <span class="avatar-icon">👤</span>
+                        </div>
+                        <div class="user-info">
+                            <span class="user-name" id="userName">Welcome!</span>
+                            <button class="logout-btn" id="logoutBtn">Sign Out</button>
+                        </div>
+                    </div>
+                    
+                    <button class="main-menu-btn" id="mainMenuBtn">
+                        <span class="menu-text">Menu</span>
+                        <span class="menu-arrow">▼</span>
+                    </button>
+                </div>
+                <div class="nav-menu-container">
+                    <!-- Main Menu Button -->
+                    <div class="main-menu-wrapper">
+                        
+                        <!-- Dropdown Menu -->
+                        <div class="dropdown-menu" id="dropdownMenu">
+                            <div class="dropdown-content">
+                                
+                                <!-- Main Navigation -->
+                                <div class="menu-section">
+                                    <div class="menu-section-header">
+                                        <span class="section-icon">🏠</span>
+                                        <span class="section-title">Navigate</span>
+                                    </div>
+                                    <div class="menu-items menu-grid">
+                                        <a href="index.html" class="menu-item featured-item">
+                                            <span class="item-icon">🏠</span>
+                                            <div class="item-content">
+                                                <span class="item-text">Home</span>
+                                                <span class="item-desc">Main page</span>
+                                            </div>
+                                        </a>
+                                        <a href="locations.html" class="menu-item">
+                                            <span class="item-icon">📍</span>
+                                            <div class="item-content">
+                                                <span class="item-text">Locations</span>
+                                                <span class="item-desc">Find centers</span>
+                                            </div>
+                                        </a>
+                                    </div>
+                                </div>
+
+                                <!-- Chair Yoga & Exercises -->
+                                <div class="menu-section">
+                                    <div class="menu-section-header">
+                                        <span class="section-icon">🪑</span>
+                                        <span class="section-title">Chair Yoga & Exercises</span>
+                                    </div>
+                                    <div class="menu-items menu-grid">
+                                        <a href="index.html#benefits" class="menu-item">
+                                            <span class="item-icon">✨</span>
+                                            <div class="item-content">
+                                                <span class="item-text">Benefits</span>
+                                                <span class="item-desc">Why chair yoga?</span>
+                                            </div>
+                                        </a>
+                                        <a href="index.html#exercises" class="menu-item">
+                                            <span class="item-icon">🧘‍♀️</span>
+                                            <div class="item-content">
+                                                <span class="item-text">All Exercises</span>
+                                                <span class="item-desc">Full library</span>
+                                            </div>
+                                        </a>
+                                        <a href="index.html#exercises" class="menu-item">
+                                            <span class="item-icon">⚡</span>
+                                            <div class="item-content">
+                                                <span class="item-text">Energy Boost</span>
+                                                <span class="item-desc">Morning sessions</span>
+                                            </div>
+                                        </a>
+                                        <a href="index.html#exercises" class="menu-item">
+                                            <span class="item-icon">😴</span>
+                                            <div class="item-content">
+                                                <span class="item-text">Better Sleep</span>
+                                                <span class="item-desc">Evening routines</span>
+                                            </div>
+                                        </a>
+                                        <a href="index.html#exercises" class="menu-item">
+                                            <span class="item-icon">🌿</span>
+                                            <div class="item-content">
+                                                <span class="item-text">Pain Relief</span>
+                                                <span class="item-desc">Gentle healing</span>
+                                            </div>
+                                        </a>
+                                        <a href="index.html#exercises" class="menu-item">
+                                            <span class="item-icon">🤸</span>
+                                            <div class="item-content">
+                                                <span class="item-text">Flexibility</span>
+                                                <span class="item-desc">Stretch & flow</span>
+                                            </div>
+                                        </a>
+                                        <a href="index.html#exercises" class="menu-item">
+                                            <span class="item-icon">🧘‍♂️</span>
+                                            <div class="item-content">
+                                                <span class="item-text">Balance & Stability</span>
+                                                <span class="item-desc">Posture & coordination</span>
+                                            </div>
+                                        </a>
+                                        <a href="index.html#exercises" class="menu-item">
+                                            <span class="item-icon">🔄</span>
+                                            <div class="item-content">
+                                                <span class="item-text">Core Strength</span>
+                                                <span class="item-desc">Abdominal & back</span>
+                                            </div>
+                                        </a>
+                                    </div>
+                                </div>
+
+                                <!-- Wellness & Mental Health -->
+                                <div class="menu-section">
+                                    <div class="menu-section-header">
+                                        <span class="section-icon">🧠</span>
+                                        <span class="section-title">Wellness & Mental Health</span>
+                                    </div>
+                                    <div class="menu-items menu-grid">
+                                        <a href="wellness-hub.html" class="menu-item">
+                                            <span class="item-icon">🌱</span>
+                                            <div class="item-content">
+                                                <span class="item-text">Wellness Hub</span>
+                                                <span class="item-desc">Mind-body activities</span>
+                                            </div>
+                                        </a>
+                                        <a href="audio-therapy.html" class="menu-item featured-item">
+                                            <span class="item-icon">🎵</span>
+                                            <div class="item-content">
+                                                <span class="item-text">Audio Therapy</span>
+                                                <span class="item-desc">Relaxing sounds</span>
+                                            </div>
+                                        </a>
+                                    </div>
+                                </div>
+
+                                <!-- Community -->
+                                <div class="menu-section">
+                                    <div class="menu-section-header">
+                                        <span class="section-icon">👥</span>
+                                        <span class="section-title">Community</span>
+                                    </div>
+                                    <div class="menu-items menu-grid">
+                                        <a href="index.html#community" class="menu-item">
+                                            <span class="item-icon">🤝</span>
+                                            <div class="item-content">
+                                                <span class="item-text">Community</span>
+                                                <span class="item-desc">Connect & share</span>
+                                            </div>
+                                        </a>
+                                    </div>
+                                </div>
+
+                                <!-- Support & Resources -->
+                                <div class="menu-section">
+                                    <div class="menu-section-header">
+                                        <span class="section-icon">🆘</span>
+                                        <span class="section-title">Support & Resources</span>
+                                    </div>
+                                    <div class="menu-items menu-grid">
+                                        <a href="#" class="menu-item">
+                                            <span class="item-icon">❓</span>
+                                            <div class="item-content">
+                                                <span class="item-text">Help Center</span>
+                                                <span class="item-desc">FAQs & guides</span>
+                                            </div>
+                                        </a>
+                                        <a href="#" class="menu-item">
+                                            <span class="item-icon">♿</span>
+                                            <div class="item-content">
+                                                <span class="item-text">Accessibility</span>
+                                                <span class="item-desc">Features & settings</span>
+                                            </div>
+                                        </a>
+                                        <a href="#" class="menu-item">
+                                            <span class="item-icon">🔒</span>
+                                            <div class="item-content">
+                                                <span class="item-text">Privacy</span>
+                                                <span class="item-desc">Your data safety</span>
+                                            </div>
+                                        </a>
+                                    </div>
+                                </div>
+
+                                <!-- Quick Actions -->
+                                <div class="menu-section menu-actions">
+                                    <div class="menu-section-header">
+                                        <span class="section-icon">⚡</span>
+                                        <span class="section-title">Quick Actions</span>
+                                    </div>
+                                    <div class="action-buttons-grid">
+                                        <button class="menu-action-btn breath-action">
+                                            <span class="action-icon">🫁</span>
+                                            <div class="action-content">
+                                                <span class="action-text">Take a Breath</span>
+                                                <span class="action-desc">Instant calm</span>
+                                            </div>
+                                        </button>
+                                        <button class="menu-action-btn emergency-btn">
+                                            <span class="action-icon">🚨</span>
+                                            <div class="action-content">
+                                                <span class="action-text">Emergency</span>
+                                                <span class="action-desc">Get help now</span>
+                                            </div>
+                                        </button>
+                                        <button class="menu-action-btn wellness-check">
+                                            <span class="action-icon">💚</span>
+                                            <div class="action-content">
+                                                <span class="action-text">Wellness Check</span>
+                                                <span class="action-desc">How are you?</span>
+                                            </div>
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <!-- Menu Footer -->
+                                <div class="menu-footer">
+                                    <div class="footer-quote">
+                                        <span class="quote-text">"Every breath is a new beginning"</span>
+                                        <span class="quote-icon">🌸</span>
+                                    </div>
+                                    <div class="footer-contact">
+                                        <span class="contact-item">📧 hello@easeandbreathe.com</span>
+                                        <span class="contact-item">📞 1-800-BREATHE</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="audio-therapy-hero">
+        <div>
+            <h1>🎵 Audio Therapy</h1>
+            <p>Immerse yourself in calming sounds and music designed to promote relaxation, focus, and inner peace. Mix and match sounds to create your perfect therapeutic environment.</p>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <div class="audio-content">
+        <!-- Nature Sounds -->
+        <div class="audio-section">
+            <h2 class="section-title">
+                <span>🌿</span>
+                <span>Nature Sounds</span>
+            </h2>
+            <p class="section-description">Connect with nature through authentic environmental sounds that promote relaxation and mindfulness.</p>
+            <div class="sounds-grid">
+                <div class="sound-card" data-sound="rain">
+                    <span class="sound-icon">🌧️</span>
+                    <h3 class="sound-title">Gentle Rain</h3>
+                    <p class="sound-description">Soft rainfall creating a peaceful, meditative atmosphere perfect for focus and relaxation.</p>
+                    <div class="waveform">
+                        <div class="wave-bar"></div>
+                        <div class="wave-bar"></div>
+                        <div class="wave-bar"></div>
+                        <div class="wave-bar"></div>
+                        <div class="wave-bar"></div>
+                        <div class="wave-bar"></div>
+                        <div class="wave-bar"></div>
+                    </div>
+                    <div class="audio-controls">
+                        <button class="play-pause-btn" aria-label="Play rain sound">
+                            <span class="play-icon">▶</span>
+                        </button>
+                        <button class="loop-btn active" aria-label="Toggle loop" title="Toggle loop">
+                            <span class="loop-icon">🔁</span>
+                        </button>
+                        <div class="volume-control">
+                            <span class="volume-icon">🔊</span>
+                            <input type="range" class="volume-slider" min="0" max="100" value="50">
+                        </div>
+                    </div>
+                    <div class="audio-info">
+                        <span class="duration">∞ Loop</span>
+                        <span>Nature</span>
+                    </div>
+                    <audio class="audio-element" id="audio-rain">
+                        <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+                    </audio>
+                </div>
+
+                <div class="sound-card" data-sound="ocean">
+                    <span class="sound-icon">🌊</span>
+                    <h3 class="sound-title">Ocean Waves</h3>
+                    <p class="sound-description">Rhythmic ocean waves washing ashore, bringing tranquility and a sense of vastness.</p>
+                    <div class="waveform">
+                        <div class="wave-bar"></div>
+                        <div class="wave-bar"></div>
+                        <div class="wave-bar"></div>
+                        <div class="wave-bar"></div>
+                        <div class="wave-bar"></div>
+                        <div class="wave-bar"></div>
+                        <div class="wave-bar"></div>
+                    </div>
+                    <div class="audio-controls">
+                        <button class="play-pause-btn" aria-label="Play ocean sound">
+                            <span class="play-icon">▶</span>
+                        </button>
+                        <button class="loop-btn active" aria-label="Toggle loop" title="Toggle loop">
+                            <span class="loop-icon">🔁</span>
+                        </button>
+                        <div class="volume-control">
+                            <span class="volume-icon">🔊</span>
+                            <input type="range" class="volume-slider" min="0" max="100" value="50">
+                        </div>
+                    </div>
+                    <div class="audio-info">
+                        <span class="duration">∞ Loop</span>
+                        <span>Nature</span>
+                    </div>
+                    <audio class="audio-element" id="audio-ocean">
+                        <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3" type="audio/mpeg">
+                    </audio>
+                </div>
+
+                <div class="sound-card" data-sound="forest">
+                    <span class="sound-icon">🌲</span>
+                    <h3 class="sound-title">Forest Ambience</h3>
+                    <p class="sound-description">Birds chirping and gentle rustling leaves in a peaceful forest setting.</p>
+                    <div class="waveform">
+                        <div class="wave-bar"></div>
+                        <div class="wave-bar"></div>
+                        <div class="wave-bar"></div>
+                        <div class="wave-bar"></div>
+                        <div class="wave-bar"></div>
+                        <div class="wave-bar"></div>
+                        <div class="wave-bar"></div>
+                    </div>
+                    <div class="audio-controls">
+                        <button class="play-pause-btn" aria-label="Play forest sound">
+                            <span class="play-icon">▶</span>
+                        </button>
+                        <button class="loop-btn active" aria-label="Toggle loop" title="Toggle loop">
+                            <span class="loop-icon">🔁</span>
+                        </button>
+                        <div class="volume-control">
+                            <span class="volume-icon">🔊</span>
+                            <input type="range" class="volume-slider" min="0" max="100" value="50">
+                        </div>
+                    </div>
+                    <div class="audio-info">
+                        <span class="duration">∞ Loop</span>
+                        <span>Nature</span>
+                    </div>
+                    <audio class="audio-element" id="audio-forest">
+                        <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3" type="audio/mpeg">
+                    </audio>
+                </div>
+
+                <div class="sound-card" data-sound="thunder">
+                    <span class="sound-icon">⛈️</span>
+                    <h3 class="sound-title">Distant Thunder</h3>
+                    <p class="sound-description">Deep, rumbling thunder in the distance with gentle rain - perfect for deep relaxation.</p>
+                    <div class="waveform">
+                        <div class="wave-bar"></div>
+                        <div class="wave-bar"></div>
+                        <div class="wave-bar"></div>
+                        <div class="wave-bar"></div>
+                        <div class="wave-bar"></div>
+                        <div class="wave-bar"></div>
+                        <div class="wave-bar"></div>
+                    </div>
+                    <div class="audio-controls">
+                        <button class="play-pause-btn" aria-label="Play thunder sound">
+                            <span class="play-icon">▶</span>
+                        </button>
+                        <button class="loop-btn active" aria-label="Toggle loop" title="Toggle loop">
+                            <span class="loop-icon">🔁</span>
+                        </button>
+                        <div class="volume-control">
+                            <span class="volume-icon">🔊</span>
+                            <input type="range" class="volume-slider" min="0" max="100" value="50">
+                        </div>
+                    </div>
+                    <div class="audio-info">
+                        <span class="duration">∞ Loop</span>
+                        <span>Nature</span>
+                    </div>
+                    <audio class="audio-element" id="audio-thunder">
+                        <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-4.mp3" type="audio/mpeg">
+                    </audio>
+                </div>
+
+                <div class="sound-card" data-sound="stream">
+                    <span class="sound-icon">💧</span>
+                    <h3 class="sound-title">Babbling Brook</h3>
+                    <p class="sound-description">Flowing water over smooth stones, creating a serene and calming environment.</p>
+                    <div class="waveform">
+                        <div class="wave-bar"></div>
+                        <div class="wave-bar"></div>
+                        <div class="wave-bar"></div>
+                        <div class="wave-bar"></div>
+                        <div class="wave-bar"></div>
+                        <div class="wave-bar"></div>
+                        <div class="wave-bar"></div>
+                    </div>
+                    <div class="audio-controls">
+                        <button class="play-pause-btn" aria-label="Play stream sound">
+                            <span class="play-icon">▶</span>
+                        </button>
+                        <button class="loop-btn active" aria-label="Toggle loop" title="Toggle loop">
+                            <span class="loop-icon">🔁</span>
+                        </button>
+                        <div class="volume-control">
+                            <span class="volume-icon">🔊</span>
+                            <input type="range" class="volume-slider" min="0" max="100" value="50">
+                        </div>
+                    </div>
+                    <div class="audio-info">
+                        <span class="duration">∞ Loop</span>
+                        <span>Nature</span>
+                    </div>
+                    <audio class="audio-element" id="audio-stream">
+                        <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-5.mp3" type="audio/mpeg">
+                    </audio>
+                </div>
+
+                <div class="sound-card" data-sound="wind">
+                    <span class="sound-icon">🍃</span>
+                    <h3 class="sound-title">Gentle Wind</h3>
+                    <p class="sound-description">Soft wind through trees and grass, bringing a sense of peace and openness.</p>
+                    <div class="waveform">
+                        <div class="wave-bar"></div>
+                        <div class="wave-bar"></div>
+                        <div class="wave-bar"></div>
+                        <div class="wave-bar"></div>
+                        <div class="wave-bar"></div>
+                        <div class="wave-bar"></div>
+                        <div class="wave-bar"></div>
+                    </div>
+                    <div class="audio-controls">
+                        <button class="play-pause-btn" aria-label="Play wind sound">
+                            <span class="play-icon">▶</span>
+                        </button>
+                        <button class="loop-btn active" aria-label="Toggle loop" title="Toggle loop">
+                            <span class="loop-icon">🔁</span>
+                        </button>
+                        <div class="volume-control">
+                            <span class="volume-icon">🔊</span>
+                            <input type="range" class="volume-slider" min="0" max="100" value="50">
+                        </div>
+                    </div>
+                    <div class="audio-info">
+                        <span class="duration">∞ Loop</span>
+                        <span>Nature</span>
+                    </div>
+                    <audio class="audio-element" id="audio-wind">
+                        <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-6.mp3" type="audio/mpeg">
+                    </audio>
+                </div>
+            </div>
+        </div>
+
+        <!-- Meditation Sounds -->
+        <div class="audio-section">
+            <h2 class="section-title">
+                <span>🧘</span>
+                <span>Meditation & Focus</span>
+            </h2>
+            <p class="section-description">Enhance your meditation practice with sounds designed to deepen focus and inner awareness.</p>
+            <div class="sounds-grid">
+                <div class="sound-card" data-sound="singing-bowl">
+                    <span class="sound-icon">🔔</span>
+                    <h3 class="sound-title">Singing Bowl</h3>
+                    <p class="sound-description">Resonant Tibetan singing bowl tones that promote deep meditation and mindfulness.</p>
+                    <div class="waveform">
+                        <div class="wave-bar"></div>
+                        <div class="wave-bar"></div>
+                        <div class="wave-bar"></div>
+                        <div class="wave-bar"></div>
+                        <div class="wave-bar"></div>
+                        <div class="wave-bar"></div>
+                        <div class="wave-bar"></div>
+                    </div>
+                    <div class="audio-controls">
+                        <button class="play-pause-btn" aria-label="Play singing bowl">
+                            <span class="play-icon">▶</span>
+                        </button>
+                        <button class="loop-btn active" aria-label="Toggle loop" title="Toggle loop">
+                            <span class="loop-icon">🔁</span>
+                        </button>
+                        <div class="volume-control">
+                            <span class="volume-icon">🔊</span>
+                            <input type="range" class="volume-slider" min="0" max="100" value="50">
+                        </div>
+                    </div>
+                    <div class="audio-info">
+                        <span class="duration">∞ Loop</span>
+                        <span>Meditation</span>
+                    </div>
+                    <audio class="audio-element" id="audio-singing-bowl">
+                        <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-7.mp3" type="audio/mpeg">
+                    </audio>
+                </div>
+
+                <div class="sound-card" data-sound="chimes">
+                    <span class="sound-icon">🎐</span>
+                    <h3 class="sound-title">Wind Chimes</h3>
+                    <p class="sound-description">Delicate chimes creating harmonious melodies that soothe the mind and spirit.</p>
+                    <div class="waveform">
+                        <div class="wave-bar"></div>
+                        <div class="wave-bar"></div>
+                        <div class="wave-bar"></div>
+                        <div class="wave-bar"></div>
+                        <div class="wave-bar"></div>
+                        <div class="wave-bar"></div>
+                        <div class="wave-bar"></div>
+                    </div>
+                    <div class="audio-controls">
+                        <button class="play-pause-btn" aria-label="Play wind chimes">
+                            <span class="play-icon">▶</span>
+                        </button>
+                        <button class="loop-btn active" aria-label="Toggle loop" title="Toggle loop">
+                            <span class="loop-icon">🔁</span>
+                        </button>
+                        <div class="volume-control">
+                            <span class="volume-icon">🔊</span>
+                            <input type="range" class="volume-slider" min="0" max="100" value="50">
+                        </div>
+                    </div>
+                    <div class="audio-info">
+                        <span class="duration">∞ Loop</span>
+                        <span>Meditation</span>
+                    </div>
+                    <audio class="audio-element" id="audio-chimes">
+                        <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-8.mp3" type="audio/mpeg">
+                    </audio>
+                </div>
+
+                <div class="sound-card" data-sound="gong">
+                    <span class="sound-icon">🥁</span>
+                    <h3 class="sound-title">Meditation Gong</h3>
+                    <p class="sound-description">Deep, resonant gong sounds that help clear the mind and enhance spiritual practice.</p>
+                    <div class="waveform">
+                        <div class="wave-bar"></div>
+                        <div class="wave-bar"></div>
+                        <div class="wave-bar"></div>
+                        <div class="wave-bar"></div>
+                        <div class="wave-bar"></div>
+                        <div class="wave-bar"></div>
+                        <div class="wave-bar"></div>
+                    </div>
+                    <div class="audio-controls">
+                        <button class="play-pause-btn" aria-label="Play meditation gong">
+                            <span class="play-icon">▶</span>
+                        </button>
+                        <button class="loop-btn active" aria-label="Toggle loop" title="Toggle loop">
+                            <span class="loop-icon">🔁</span>
+                        </button>
+                        <div class="volume-control">
+                            <span class="volume-icon">🔊</span>
+                            <input type="range" class="volume-slider" min="0" max="100" value="50">
+                        </div>
+                    </div>
+                    <div class="audio-info">
+                        <span class="duration">∞ Loop</span>
+                        <span>Meditation</span>
+                    </div>
+                    <audio class="audio-element" id="audio-gong">
+                        <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-9.mp3" type="audio/mpeg">
+                    </audio>
+                </div>
+
+                <div class="sound-card" data-sound="binaural">
+                    <span class="sound-icon">🎧</span>
+                    <h3 class="sound-title">Binaural Beats</h3>
+                    <p class="sound-description">Frequency-based sounds designed to enhance focus, relaxation, and meditation states.</p>
+                    <div class="waveform">
+                        <div class="wave-bar"></div>
+                        <div class="wave-bar"></div>
+                        <div class="wave-bar"></div>
+                        <div class="wave-bar"></div>
+                        <div class="wave-bar"></div>
+                        <div class="wave-bar"></div>
+                        <div class="wave-bar"></div>
+                    </div>
+                    <div class="audio-controls">
+                        <button class="play-pause-btn" aria-label="Play binaural beats">
+                            <span class="play-icon">▶</span>
+                        </button>
+                        <button class="loop-btn active" aria-label="Toggle loop" title="Toggle loop">
+                            <span class="loop-icon">🔁</span>
+                        </button>
+                        <div class="volume-control">
+                            <span class="volume-icon">🔊</span>
+                            <input type="range" class="volume-slider" min="0" max="100" value="50">
+                        </div>
+                    </div>
+                    <div class="audio-info">
+                        <span class="duration">∞ Loop</span>
+                        <span>Meditation</span>
+                    </div>
+                    <audio class="audio-element" id="audio-binaural">
+                        <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-10.mp3" type="audio/mpeg">
+                    </audio>
+                </div>
+            </div>
+        </div>
+
+        <!-- Ambient & Background -->
+        <div class="audio-section">
+            <h2 class="section-title">
+                <span>🌙</span>
+                <span>Ambient & Background</span>
+            </h2>
+            <p class="section-description">Subtle background sounds perfect for work, study, or creating a peaceful atmosphere.</p>
+            <div class="sounds-grid">
+                <div class="sound-card" data-sound="white-noise">
+                    <span class="sound-icon">📻</span>
+                    <h3 class="sound-title">White Noise</h3>
+                    <p class="sound-description">Consistent white noise to mask distractions and promote concentration or sleep.</p>
+                    <div class="waveform">
+                        <div class="wave-bar"></div>
+                        <div class="wave-bar"></div>
+                        <div class="wave-bar"></div>
+                        <div class="wave-bar"></div>
+                        <div class="wave-bar"></div>
+                        <div class="wave-bar"></div>
+                        <div class="wave-bar"></div>
+                    </div>
+                    <div class="audio-controls">
+                        <button class="play-pause-btn" aria-label="Play white noise">
+                            <span class="play-icon">▶</span>
+                        </button>
+                        <button class="loop-btn active" aria-label="Toggle loop" title="Toggle loop">
+                            <span class="loop-icon">🔁</span>
+                        </button>
+                        <div class="volume-control">
+                            <span class="volume-icon">🔊</span>
+                            <input type="range" class="volume-slider" min="0" max="100" value="50">
+                        </div>
+                    </div>
+                    <div class="audio-info">
+                        <span class="duration">∞ Loop</span>
+                        <span>Ambient</span>
+                    </div>
+                    <audio class="audio-element" id="audio-white-noise">
+                        <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-11.mp3" type="audio/mpeg">
+                    </audio>
+                </div>
+
+                <div class="sound-card" data-sound="pink-noise">
+                    <span class="sound-icon">🎚️</span>
+                    <h3 class="sound-title">Pink Noise</h3>
+                    <p class="sound-description">Softer than white noise, pink noise is ideal for relaxation and improved sleep quality.</p>
+                    <div class="waveform">
+                        <div class="wave-bar"></div>
+                        <div class="wave-bar"></div>
+                        <div class="wave-bar"></div>
+                        <div class="wave-bar"></div>
+                        <div class="wave-bar"></div>
+                        <div class="wave-bar"></div>
+                        <div class="wave-bar"></div>
+                    </div>
+                    <div class="audio-controls">
+                        <button class="play-pause-btn" aria-label="Play pink noise">
+                            <span class="play-icon">▶</span>
+                        </button>
+                        <button class="loop-btn active" aria-label="Toggle loop" title="Toggle loop">
+                            <span class="loop-icon">🔁</span>
+                        </button>
+                        <div class="volume-control">
+                            <span class="volume-icon">🔊</span>
+                            <input type="range" class="volume-slider" min="0" max="100" value="50">
+                        </div>
+                    </div>
+                    <div class="audio-info">
+                        <span class="duration">∞ Loop</span>
+                        <span>Ambient</span>
+                    </div>
+                    <audio class="audio-element" id="audio-pink-noise">
+                        <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-12.mp3" type="audio/mpeg">
+                    </audio>
+                </div>
+
+                <div class="sound-card" data-sound="brown-noise">
+                    <span class="sound-icon">🌊</span>
+                    <h3 class="sound-title">Brown Noise</h3>
+                    <p class="sound-description">Deep, rumbling brown noise that helps with focus, relaxation, and tinnitus relief.</p>
+                    <div class="waveform">
+                        <div class="wave-bar"></div>
+                        <div class="wave-bar"></div>
+                        <div class="wave-bar"></div>
+                        <div class="wave-bar"></div>
+                        <div class="wave-bar"></div>
+                        <div class="wave-bar"></div>
+                        <div class="wave-bar"></div>
+                    </div>
+                    <div class="audio-controls">
+                        <button class="play-pause-btn" aria-label="Play brown noise">
+                            <span class="play-icon">▶</span>
+                        </button>
+                        <button class="loop-btn active" aria-label="Toggle loop" title="Toggle loop">
+                            <span class="loop-icon">🔁</span>
+                        </button>
+                        <div class="volume-control">
+                            <span class="volume-icon">🔊</span>
+                            <input type="range" class="volume-slider" min="0" max="100" value="50">
+                        </div>
+                    </div>
+                    <div class="audio-info">
+                        <span class="duration">∞ Loop</span>
+                        <span>Ambient</span>
+                    </div>
+                    <audio class="audio-element" id="audio-brown-noise">
+                        <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-13.mp3" type="audio/mpeg">
+                    </audio>
+                </div>
+
+                <div class="sound-card" data-sound="fireplace">
+                    <span class="sound-icon">🔥</span>
+                    <h3 class="sound-title">Crackling Fireplace</h3>
+                    <p class="sound-description">Warm, cozy sounds of a crackling fire perfect for relaxation and creating a peaceful atmosphere.</p>
+                    <div class="waveform">
+                        <div class="wave-bar"></div>
+                        <div class="wave-bar"></div>
+                        <div class="wave-bar"></div>
+                        <div class="wave-bar"></div>
+                        <div class="wave-bar"></div>
+                        <div class="wave-bar"></div>
+                        <div class="wave-bar"></div>
+                    </div>
+                    <div class="audio-controls">
+                        <button class="play-pause-btn" aria-label="Play fireplace">
+                            <span class="play-icon">▶</span>
+                        </button>
+                        <button class="loop-btn active" aria-label="Toggle loop" title="Toggle loop">
+                            <span class="loop-icon">🔁</span>
+                        </button>
+                        <div class="volume-control">
+                            <span class="volume-icon">🔊</span>
+                            <input type="range" class="volume-slider" min="0" max="100" value="50">
+                        </div>
+                    </div>
+                    <div class="audio-info">
+                        <span class="duration">∞ Loop</span>
+                        <span>Ambient</span>
+                    </div>
+                    <audio class="audio-element" id="audio-fireplace">
+                        <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-14.mp3" type="audio/mpeg">
+                    </audio>
+                </div>
+
+                <div class="sound-card" data-sound="cafe">
+                    <span class="sound-icon">☕</span>
+                    <h3 class="sound-title">Coffee Shop Ambience</h3>
+                    <p class="sound-description">Soft background chatter and ambient sounds that help with focus and productivity.</p>
+                    <div class="waveform">
+                        <div class="wave-bar"></div>
+                        <div class="wave-bar"></div>
+                        <div class="wave-bar"></div>
+                        <div class="wave-bar"></div>
+                        <div class="wave-bar"></div>
+                        <div class="wave-bar"></div>
+                        <div class="wave-bar"></div>
+                    </div>
+                    <div class="audio-controls">
+                        <button class="play-pause-btn" aria-label="Play cafe ambience">
+                            <span class="play-icon">▶</span>
+                        </button>
+                        <button class="loop-btn active" aria-label="Toggle loop" title="Toggle loop">
+                            <span class="loop-icon">🔁</span>
+                        </button>
+                        <div class="volume-control">
+                            <span class="volume-icon">🔊</span>
+                            <input type="range" class="volume-slider" min="0" max="100" value="50">
+                        </div>
+                    </div>
+                    <div class="audio-info">
+                        <span class="duration">∞ Loop</span>
+                        <span>Ambient</span>
+                    </div>
+                    <audio class="audio-element" id="audio-cafe">
+                        <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-15.mp3" type="audio/mpeg">
+                    </audio>
+                </div>
+
+                <div class="sound-card" data-sound="library">
+                    <span class="sound-icon">📚</span>
+                    <h3 class="sound-title">Library Ambience</h3>
+                    <p class="sound-description">Quiet, scholarly atmosphere with subtle background sounds perfect for reading and studying.</p>
+                    <div class="waveform">
+                        <div class="wave-bar"></div>
+                        <div class="wave-bar"></div>
+                        <div class="wave-bar"></div>
+                        <div class="wave-bar"></div>
+                        <div class="wave-bar"></div>
+                        <div class="wave-bar"></div>
+                        <div class="wave-bar"></div>
+                    </div>
+                    <div class="audio-controls">
+                        <button class="play-pause-btn" aria-label="Play library ambience">
+                            <span class="play-icon">▶</span>
+                        </button>
+                        <button class="loop-btn active" aria-label="Toggle loop" title="Toggle loop">
+                            <span class="loop-icon">🔁</span>
+                        </button>
+                        <div class="volume-control">
+                            <span class="volume-icon">🔊</span>
+                            <input type="range" class="volume-slider" min="0" max="100" value="50">
+                        </div>
+                    </div>
+                    <div class="audio-info">
+                        <span class="duration">∞ Loop</span>
+                        <span>Ambient</span>
+                    </div>
+                    <audio class="audio-element" id="audio-library">
+                        <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-16.mp3" type="audio/mpeg">
+                    </audio>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-logo">
+                        <img src="Images/CYLogo.png" alt="Ease & Breathe" class="footer-logo-image">
+                        <div class="footer-logo-text">
+                            <h3>Ease & Breathe</h3>
+                            <p>Gentle Chair Yoga & Wellness</p>
+                        </div>
+                    </div>
+                    <p class="footer-description">
+                        Empowering wellness through accessible chair yoga and mindfulness practices designed for seniors and individuals with limited mobility.
+                    </p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="wellness-hub.html">Wellness Hub</a></li>
+                        <li><a href="locations.html">Locations</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <div class="footer-bottom-content">
+                    <p>&copy; 2026 Ease & Breathe Wellness Platform. All rights reserved.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Audio control state
+        const audioState = {};
+
+        // Initialize all audio elements and set up event listeners
+        function initAudio() {
+            const sounds = ['rain', 'ocean', 'forest', 'thunder', 'stream', 'wind', 
+                          'singing-bowl', 'chimes', 'gong', 'binaural',
+                          'white-noise', 'pink-noise', 'brown-noise', 'fireplace', 'cafe', 'library'];
+            
+            sounds.forEach(sound => {
+                const audio = document.getElementById(`audio-${sound}`);
+                const card = document.querySelector(`[data-sound="${sound}"]`);
+                
+                if (!audio || !card) {
+                    console.warn('Audio element or card not found for:', sound);
+                    return;
+                }
+
+                // Initialize audio
+                audio.volume = 0.5;
+                audio.loop = true;
+                
+                audioState[sound] = {
+                    audio: audio,
+                    playing: false,
+                    volume: 0.5,
+                    looping: true
+                };
+
+                // Set up play/pause button
+                const playBtn = card.querySelector('.play-pause-btn');
+                if (playBtn) {
+                    playBtn.addEventListener('click', function(e) {
+                        e.preventDefault();
+                        e.stopPropagation();
+                        toggleSound(sound);
+                    });
+                }
+
+                // Set up loop button
+                const loopBtn = card.querySelector('.loop-btn');
+                if (loopBtn) {
+                    loopBtn.addEventListener('click', function(e) {
+                        e.preventDefault();
+                        e.stopPropagation();
+                        toggleLoop(sound);
+                    });
+                }
+
+                // Set up volume slider
+                const volumeSlider = card.querySelector('.volume-slider');
+                if (volumeSlider) {
+                    volumeSlider.addEventListener('input', function(e) {
+                        e.preventDefault();
+                        e.stopPropagation();
+                        setVolume(sound, e.target.value);
+                    });
+                    volumeSlider.addEventListener('change', function(e) {
+                        e.preventDefault();
+                        e.stopPropagation();
+                        setVolume(sound, e.target.value);
+                    });
+                }
+
+                // Handle audio ended event
+                audio.addEventListener('ended', () => {
+                    if (!audioState[sound].looping) {
+                        audioState[sound].playing = false;
+                        card.classList.remove('playing');
+                        const btn = card.querySelector('.play-pause-btn');
+                        if (btn) {
+                            btn.classList.remove('playing');
+                            const icon = btn.querySelector('.play-icon');
+                            if (icon) icon.textContent = '▶';
+                        }
+                    }
+                });
+
+                // Handle audio errors
+                audio.addEventListener('error', (e) => {
+                    console.error('Audio error for', sound, ':', e);
+                    // Try to create a simple tone as fallback
+                    createFallbackAudio(sound, card);
+                });
+            });
+            
+            console.log('Audio initialized for', Object.keys(audioState).length, 'sounds');
+        }
+
+        // Toggle sound play/pause
+        function toggleSound(soundId) {
+            const state = audioState[soundId];
+            if (!state) {
+                console.error('Audio state not found for:', soundId);
+                return;
+            }
+
+            const audio = state.audio;
+            const card = document.querySelector(`[data-sound="${soundId}"]`);
+            if (!card) {
+                console.error('Card not found for:', soundId);
+                return;
+            }
+
+            const btn = card.querySelector('.play-pause-btn');
+            const icon = btn ? btn.querySelector('.play-icon') : null;
+
+            if (state.playing) {
+                audio.pause();
+                state.playing = false;
+                card.classList.remove('playing');
+                if (icon) icon.textContent = '▶';
+                if (btn) btn.classList.remove('playing');
+            } else {
+                // Play the audio
+                const playPromise = audio.play();
+                if (playPromise !== undefined) {
+                    playPromise.then(() => {
+                        state.playing = true;
+                        card.classList.add('playing');
+                        if (icon) icon.textContent = '⏸';
+                        if (btn) btn.classList.add('playing');
+                    }).catch(err => {
+                        console.error('Error playing audio:', err);
+                        // Try fallback
+                        createFallbackAudio(soundId, card);
+                    });
+                }
+            }
+        }
+
+        // Set volume for a sound
+        function setVolume(soundId, value) {
+            const state = audioState[soundId];
+            if (!state) {
+                console.error('Audio state not found for:', soundId);
+                return;
+            }
+
+            const volume = Math.max(0, Math.min(1, parseFloat(value) / 100));
+            state.audio.volume = volume;
+            state.volume = volume;
+        }
+
+        // Toggle loop for a sound
+        function toggleLoop(soundId) {
+            const state = audioState[soundId];
+            if (!state) {
+                console.error('Audio state not found for:', soundId);
+                return;
+            }
+
+            const audio = state.audio;
+            const card = document.querySelector(`[data-sound="${soundId}"]`);
+            if (!card) return;
+
+            const loopBtn = card.querySelector('.loop-btn');
+            if (!loopBtn) return;
+
+            // Toggle loop state
+            state.looping = !state.looping;
+            audio.loop = state.looping;
+
+            // Update button appearance
+            if (state.looping) {
+                loopBtn.classList.add('active');
+            } else {
+                loopBtn.classList.remove('active');
+            }
+        }
+
+        // Create fallback audio using Web Audio API if original fails
+        function createFallbackAudio(soundId, card) {
+            try {
+                const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+                const oscillator = audioContext.createOscillator();
+                const gainNode = audioContext.createGain();
+                
+                oscillator.connect(gainNode);
+                gainNode.connect(audioContext.destination);
+                
+                // Set frequency based on sound type
+                const frequencies = {
+                    'rain': 200,
+                    'ocean': 150,
+                    'forest': 300,
+                    'thunder': 80,
+                    'stream': 250,
+                    'wind': 100
+                };
+                
+                oscillator.frequency.value = frequencies[soundId] || 200;
+                oscillator.type = 'sine';
+                gainNode.gain.value = 0.1;
+                
+                if (audioState[soundId] && audioState[soundId].playing) {
+                    oscillator.start();
+                    audioState[soundId].fallbackOscillator = oscillator;
+                    audioState[soundId].fallbackGain = gainNode;
+                }
+            } catch (e) {
+                console.error('Could not create fallback audio:', e);
+            }
+        }
+
+        // Initialize when DOM is ready
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', initAudio);
+        } else {
+            initAudio();
+        }
+    </script>
+    <script src="script.js"></script>
+</body>
+</html>
+

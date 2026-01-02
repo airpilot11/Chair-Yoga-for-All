@@ -1,0 +1,814 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Body Scan Meditation - Interactive Practice | Ease & Breathe</title>
+    <link rel="stylesheet" href="app/globals.css">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        body {
+            background: linear-gradient(135deg, var(--sage-50) 0%, var(--lavender-50) 100%);
+            min-height: 100vh;
+        }
+
+        /* Main Content */
+        .main-content {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 6rem 2rem 4rem;
+        }
+
+        /* Exercise Header */
+        .exercise-header {
+            text-align: center;
+            margin-bottom: 3rem;
+            padding: 3rem 2rem;
+            background: linear-gradient(135deg, 
+                rgba(59, 130, 246, 0.1) 0%,
+                rgba(37, 99, 235, 0.1) 50%,
+                rgba(29, 78, 216, 0.1) 100%);
+            border-radius: 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .exercise-type-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #3b82f6, #2563eb);
+            color: white;
+            padding: 0.5rem 1.5rem;
+            border-radius: 2rem;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .exercise-title {
+            font-size: clamp(2.5rem, 5vw, 3.5rem);
+            font-weight: 800;
+            color: var(--gray-800);
+            margin-bottom: 1rem;
+            font-family: var(--font-secondary);
+        }
+
+        .exercise-subtitle {
+            font-size: 1.25rem;
+            color: var(--gray-600);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Instructions Section */
+        .instructions-section {
+            background: white;
+            border-radius: 1.5rem;
+            padding: 2.5rem;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            margin-bottom: 2rem;
+        }
+
+        .instructions-section h2 {
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: var(--gray-800);
+            margin-bottom: 1.5rem;
+            font-family: var(--font-secondary);
+        }
+
+        .instruction-item {
+            margin-bottom: 1.5rem;
+            padding: 1.5rem;
+            background: linear-gradient(135deg, rgba(59, 130, 246, 0.05), rgba(37, 99, 235, 0.05));
+            border-radius: 1rem;
+            border-left: 4px solid #3b82f6;
+        }
+
+        .instruction-item h3 {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--gray-800);
+            margin-bottom: 0.75rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .instruction-item p {
+            color: var(--gray-700);
+            line-height: 1.8;
+            margin: 0;
+        }
+
+        .instruction-icon {
+            font-size: 1.5rem;
+        }
+
+        /* Timer Section */
+        .exercise-timer {
+            background: white;
+            border-radius: 1.5rem;
+            padding: 2.5rem;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        .timer-title {
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: var(--gray-800);
+            margin-bottom: 1.5rem;
+            font-family: var(--font-secondary);
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: var(--gray-200);
+            border-radius: 4px;
+            overflow: hidden;
+            margin-bottom: 1.5rem;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(135deg, #3b82f6, #2563eb);
+            width: 0%;
+            transition: width 1s linear;
+            border-radius: 4px;
+        }
+
+        .timer-display {
+            font-size: 4rem;
+            font-weight: 700;
+            color: #3b82f6;
+            font-family: var(--font-secondary);
+            margin: 1.5rem 0;
+            min-height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .timer-status {
+            font-size: 1.1rem;
+            color: var(--gray-600);
+            margin-bottom: 1.5rem;
+            min-height: 30px;
+        }
+
+        .timer-controls {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 1rem;
+        }
+
+        .timer-btn {
+            padding: 0.75rem 2rem;
+            border: none;
+            border-radius: 1rem;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: inherit;
+            background: linear-gradient(135deg, #3b82f6, #2563eb);
+            color: white;
+            box-shadow: 0 4px 15px rgba(59, 130, 246, 0.3);
+        }
+
+        .timer-btn:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(59, 130, 246, 0.4);
+        }
+
+        .timer-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .timer-btn.secondary {
+            background: var(--gray-100);
+            color: var(--gray-700);
+            box-shadow: none;
+        }
+
+        .timer-btn.secondary:hover:not(:disabled) {
+            background: var(--gray-200);
+        }
+
+        /* Body Visualization */
+        .body-visualization {
+            background: linear-gradient(135deg, rgba(59, 130, 246, 0.05), rgba(37, 99, 235, 0.05));
+            border-radius: 1.5rem;
+            padding: 2rem;
+            margin: 2rem 0;
+            display: none;
+        }
+
+        .body-visualization.active {
+            display: block;
+        }
+
+        .body-visual-content {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .body-diagram {
+            flex: 1;
+            min-width: 200px;
+            max-width: 300px;
+        }
+
+        .body-part {
+            padding: 0.75rem 1.5rem;
+            margin: 0.5rem 0;
+            background: white;
+            border-radius: 0.75rem;
+            border-left: 4px solid var(--gray-300);
+            transition: all 0.3s ease;
+            font-weight: 500;
+            color: var(--gray-600);
+        }
+
+        .body-part.active {
+            background: linear-gradient(135deg, #3b82f6, #2563eb);
+            color: white;
+            border-left-color: #1d4ed8;
+            transform: translateX(10px);
+            box-shadow: 0 4px 15px rgba(59, 130, 246, 0.3);
+        }
+
+        .current-focus {
+            flex: 1;
+            min-width: 250px;
+            text-align: center;
+        }
+
+        .current-focus h3 {
+            font-size: 1.5rem;
+            color: #3b82f6;
+            margin-bottom: 1rem;
+            font-family: var(--font-secondary);
+        }
+
+        .current-focus p {
+            font-size: 1.1rem;
+            color: var(--gray-700);
+            line-height: 1.8;
+            margin: 0;
+        }
+
+        /* Body Parts Grid */
+        .body-parts-section {
+            background: white;
+            border-radius: 1.5rem;
+            padding: 2.5rem;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            margin-bottom: 2rem;
+        }
+
+        .body-parts-section h2 {
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: var(--gray-800);
+            margin-bottom: 1.5rem;
+            font-family: var(--font-secondary);
+            text-align: center;
+        }
+
+        .body-parts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .body-part-card {
+            padding: 1.25rem;
+            background: linear-gradient(135deg, rgba(59, 130, 246, 0.05), rgba(37, 99, 235, 0.05));
+            border-radius: 1rem;
+            border-left: 3px solid #3b82f6;
+            transition: all 0.3s ease;
+        }
+
+        .body-part-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(59, 130, 246, 0.2);
+        }
+
+        .body-part-card h4 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--gray-800);
+            margin-bottom: 0.5rem;
+        }
+
+        .body-part-card p {
+            font-size: 0.9rem;
+            color: var(--gray-600);
+            line-height: 1.6;
+            margin: 0;
+        }
+
+        /* Tips Section */
+        .tips-section {
+            background: white;
+            border-radius: 1.5rem;
+            padding: 2.5rem;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .tips-section h2 {
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: var(--gray-800);
+            margin-bottom: 1.5rem;
+            font-family: var(--font-secondary);
+        }
+
+        .tips-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .tips-list li {
+            padding: 1rem;
+            margin-bottom: 0.75rem;
+            background: linear-gradient(135deg, rgba(59, 130, 246, 0.05), rgba(37, 99, 235, 0.05));
+            border-radius: 0.75rem;
+            border-left: 4px solid #3b82f6;
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+        }
+
+        .tips-list li::before {
+            content: '💫';
+            font-size: 1.25rem;
+            flex-shrink: 0;
+        }
+
+        /* Back Button */
+        .back-home-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.75rem 1.5rem;
+            background: linear-gradient(135deg, var(--sage-500), var(--sage-600));
+            color: white;
+            text-decoration: none;
+            border-radius: 1.25rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(34, 197, 94, 0.3);
+            font-size: 1rem;
+            border: 2px solid transparent;
+        }
+
+        .back-home-btn:hover {
+            background: linear-gradient(135deg, var(--sage-600), var(--sage-700));
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(34, 197, 94, 0.4);
+            border-color: var(--sage-400);
+        }
+
+        @media (max-width: 768px) {
+            .timer-display {
+                font-size: 3rem;
+            }
+
+            .main-content {
+                padding: 5rem 1rem 2rem;
+            }
+
+            .body-visual-content {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="nav">
+        <div class="nav-container">
+            <div class="nav-content">
+                <div class="nav-logo">
+                    <img src="Images/CYLogo.png" alt="Ease & Breathe" class="nav-logo-image">
+                    <div class="nav-logo-text">
+                        <h1>Ease & Breathe</h1>
+                        <p>Gentle Chair Yoga</p>
+                    </div>
+                </div>
+                <div class="nav-actions">
+                    <a href="meditation-breathing-hub.html" class="back-home-btn">
+                        <span>←</span>
+                        <span>Back</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Exercise Header -->
+        <div class="exercise-header">
+            <div class="exercise-type-badge">👁️ Body Scan Meditation</div>
+            <h1 class="exercise-title">Progressive Body Awareness</h1>
+            <p class="exercise-subtitle">Develop body awareness and release tension through systematic attention to different parts of your body.</p>
+        </div>
+
+        <!-- Instructions Section -->
+        <section class="instructions-section">
+            <h2>📖 How to Practice Body Scan</h2>
+            
+            <div class="instruction-item">
+                <h3>
+                    <span class="instruction-icon">🛋️</span>
+                    Find Your Position
+                </h3>
+                <p>Lie down comfortably on your back, or sit in a chair with your feet flat on the floor. The key is to be comfortable enough to relax but alert enough to stay present. Close your eyes gently and take a few deep breaths to settle in.</p>
+            </div>
+
+            <div class="instruction-item">
+                <h3>
+                    <span class="instruction-icon">🎯</span>
+                    Start at the Toes
+                </h3>
+                <p>Begin by bringing your attention to your toes. Notice any sensations - tingling, warmth, coolness, pressure, or even the absence of sensation. Don't try to change anything; simply observe with curiosity and acceptance.</p>
+            </div>
+
+            <div class="instruction-item">
+                <h3>
+                    <span class="instruction-icon">⬆️</span>
+                    Move Systematically Upward
+                </h3>
+                <p>Slowly move your attention up through each part of your body: feet, ankles, calves, knees, thighs, hips, lower back, abdomen, chest, shoulders, arms, hands, neck, face, and head. Spend 30 seconds to a minute on each area.</p>
+            </div>
+
+            <div class="instruction-item">
+                <h3>
+                    <span class="instruction-icon">🌊</span>
+                    Release and Let Go
+                </h3>
+                <p>As you focus on each body part, imagine breathing into that area. On the exhale, imagine releasing any tension or tightness. Visualize tension melting away like ice in warm water, leaving the area relaxed and at ease.</p>
+            </div>
+
+            <div class="instruction-item">
+                <h3>
+                    <span class="instruction-icon">🧠</span>
+                    Notice Without Judgment
+                </h3>
+                <p>If you notice pain, discomfort, or tension, simply acknowledge it without trying to fix it. Say to yourself, "There is tension here" rather than "My shoulder hurts." This creates distance and reduces reactivity.</p>
+            </div>
+
+            <div class="instruction-item">
+                <h3>
+                    <span class="instruction-icon">✨</span>
+                    Complete the Scan
+                </h3>
+                <p>After scanning your entire body, take a few moments to feel your body as a whole. Notice the overall sense of relaxation and presence. When ready, gently wiggle your fingers and toes, and slowly open your eyes.</p>
+            </div>
+        </section>
+
+        <!-- Timer Section -->
+        <section class="exercise-timer">
+            <h2 class="timer-title">⏱️ Body Scan Timer</h2>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+            <div class="timer-display" id="timerDisplay">20:00</div>
+            <div class="timer-status" id="timerStatus">Ready to begin your body scan practice...</div>
+            
+            <!-- Body Visualization -->
+            <div class="body-visualization" id="bodyVisualization">
+                <div class="body-visual-content">
+                    <div class="body-diagram">
+                        <div class="body-part" id="part-head">Head & Face</div>
+                        <div class="body-part" id="part-neck">Neck & Throat</div>
+                        <div class="body-part" id="part-shoulders">Shoulders</div>
+                        <div class="body-part" id="part-arms">Arms & Hands</div>
+                        <div class="body-part" id="part-chest">Chest & Heart</div>
+                        <div class="body-part" id="part-abdomen">Abdomen</div>
+                        <div class="body-part" id="part-back">Lower Back</div>
+                        <div class="body-part" id="part-hips">Hips & Pelvis</div>
+                        <div class="body-part" id="part-legs">Legs & Thighs</div>
+                        <div class="body-part" id="part-feet">Feet & Toes</div>
+                    </div>
+                    <div class="current-focus">
+                        <h3>Current Focus</h3>
+                        <p id="focusText">Beginning practice...</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="timer-controls">
+                <button class="timer-btn" id="startBtn" onclick="startBodyScan()">👁️ Begin Body Scan</button>
+                <button class="timer-btn secondary" id="pauseBtn" onclick="pauseTimer()" disabled>⏸️ Pause</button>
+                <button class="timer-btn secondary" id="resetBtn" onclick="resetTimer()">🔄 Reset</button>
+            </div>
+            <div class="timer-controls" style="margin-top: 1rem;">
+                <button class="timer-btn secondary" onclick="setTimer(10)">10 min</button>
+                <button class="timer-btn secondary" onclick="setTimer(15)">15 min</button>
+                <button class="timer-btn secondary" onclick="setTimer(20)">20 min</button>
+                <button class="timer-btn secondary" onclick="setTimer(30)">30 min</button>
+            </div>
+            <p style="font-size: 0.9rem; color: var(--gray-600); margin-top: 1rem;">Recommended: 20 minutes for a complete body scan</p>
+        </section>
+
+        <!-- Body Parts Guide -->
+        <section class="body-parts-section">
+            <h2>🗺️ Body Scan Sequence Guide</h2>
+            <p style="text-align: center; color: var(--gray-600); margin-bottom: 2rem;">What to notice in each area</p>
+            
+            <div class="body-parts-grid">
+                <div class="body-part-card">
+                    <h4>👣 Feet & Toes</h4>
+                    <p>Notice temperature, tingling, pressure from the floor, or spaces between toes.</p>
+                </div>
+                <div class="body-part-card">
+                    <h4>🦵 Legs & Thighs</h4>
+                    <p>Feel heaviness, lightness, contact with your chair or bed, muscle tension.</p>
+                </div>
+                <div class="body-part-card">
+                    <h4>🫀 Hips & Pelvis</h4>
+                    <p>Notice where your body connects to the surface, any holding or tightness.</p>
+                </div>
+                <div class="body-part-card">
+                    <h4>🌟 Lower Back</h4>
+                    <p>Observe any tension, support from the surface, natural curve of spine.</p>
+                </div>
+                <div class="body-part-card">
+                    <h4>🫁 Abdomen</h4>
+                    <p>Feel your breath moving, any tension or softness, digestive sensations.</p>
+                </div>
+                <div class="body-part-card">
+                    <h4>💚 Chest & Heart</h4>
+                    <p>Notice breath expansion, heartbeat, any emotional sensations or openness.</p>
+                </div>
+                <div class="body-part-card">
+                    <h4>💪 Shoulders</h4>
+                    <p>Common tension area - notice lifting, tightness, or relaxation.</p>
+                </div>
+                <div class="body-part-card">
+                    <h4>✋ Arms & Hands</h4>
+                    <p>Feel temperature, tingling in fingertips, heaviness or lightness.</p>
+                </div>
+                <div class="body-part-card">
+                    <h4>🗣️ Neck & Throat</h4>
+                    <p>Notice any tightness, swallowing, temperature, or ease of movement.</p>
+                </div>
+                <div class="body-part-card">
+                    <h4>😌 Head & Face</h4>
+                    <p>Jaw, eyes, forehead, scalp - common tension spots. Notice and soften.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tips Section -->
+        <section class="tips-section">
+            <h2>💡 Practice Tips</h2>
+            <ul class="tips-list">
+                <li>It's normal to fall asleep - this practice is deeply relaxing. If staying awake is important, try sitting up.</li>
+                <li>You might not feel much at first. This is normal. Sensations become clearer with regular practice.</li>
+                <li>If your mind wanders (it will), gently return to the body part you were scanning.</li>
+                <li>There's no "right" way to feel. Accept whatever sensations arise without trying to change them.</li>
+                <li>Spend more time on areas that hold chronic tension - your body will thank you.</li>
+                <li>Practice regularly at the same time of day to build a habit - bedtime is especially beneficial.</li>
+                <li>If you feel uncomfortable sensations, you can always bring your attention to your breath.</li>
+                <li>This practice helps develop awareness of mind-body connections and stress patterns.</li>
+            </ul>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Ease & Breathe</h3>
+                <p>Making wellness accessible to everyone through gentle chair yoga and mindful practices.</p>
+            </div>
+            <div class="footer-section">
+                <h4>Quick Links</h4>
+                <a href="index.html">Home</a>
+                <a href="meditation-breathing-hub.html">Meditation Hub</a>
+                <a href="wellness-hub.html">Wellness Hub</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Ease & Breathe. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        let timerInterval = null;
+        let timeRemaining = 1200; // 20 minutes in seconds
+        let totalTime = 1200;
+        let isPaused = false;
+        let bodyPartInterval = null;
+        
+        // Body parts sequence with descriptions
+        const bodyParts = [
+            { id: "part-feet", name: "Feet & Toes", text: "Bring your attention to your feet and toes. Notice any sensations - temperature, tingling, contact with the floor." },
+            { id: "part-legs", name: "Legs & Thighs", text: "Move your awareness up to your legs and thighs. Feel their weight, any tension or relaxation." },
+            { id: "part-hips", name: "Hips & Pelvis", text: "Focus on your hips and pelvis. Notice where your body contacts the surface beneath you." },
+            { id: "part-back", name: "Lower Back", text: "Bring attention to your lower back. Observe any tightness or ease, without trying to change it." },
+            { id: "part-abdomen", name: "Abdomen", text: "Feel your abdomen rising and falling with your breath. Notice any sensations here." },
+            { id: "part-chest", name: "Chest & Heart", text: "Move to your chest. Feel your breath expanding your ribcage. Notice your heartbeat." },
+            { id: "part-shoulders", name: "Shoulders", text: "Bring awareness to your shoulders. Often a place of tension - simply notice what's present." },
+            { id: "part-arms", name: "Arms & Hands", text: "Scan down through your arms to your hands and fingertips. Notice temperature, tingling, or pressure." },
+            { id: "part-neck", name: "Neck & Throat", text: "Move your attention to your neck and throat. Notice any tightness or ease." },
+            { id: "part-head", name: "Head & Face", text: "Finally, scan your head and face. Notice your jaw, eyes, forehead - soften any tension." }
+        ];
+        
+        let currentPartIndex = 0;
+
+        // DOM elements
+        const timerDisplay = document.getElementById('timerDisplay');
+        const timerStatus = document.getElementById('timerStatus');
+        const progressFill = document.getElementById('progressFill');
+        const startBtn = document.getElementById('startBtn');
+        const pauseBtn = document.getElementById('pauseBtn');
+        const resetBtn = document.getElementById('resetBtn');
+        const bodyVisualization = document.getElementById('bodyVisualization');
+        const focusText = document.getElementById('focusText');
+
+        // Set timer duration
+        function setTimer(minutes) {
+            if (timerInterval) {
+                clearInterval(timerInterval);
+            }
+            if (bodyPartInterval) {
+                clearInterval(bodyPartInterval);
+            }
+            
+            totalTime = minutes * 60;
+            timeRemaining = totalTime;
+            isPaused = false;
+            currentPartIndex = 0;
+            
+            updateTimerDisplay();
+            updateProgress();
+            startBtn.disabled = false;
+            pauseBtn.disabled = true;
+            bodyVisualization.classList.remove('active');
+            clearActiveBodyParts();
+            timerStatus.textContent = `Timer set to ${minutes} minutes. Ready to begin...`;
+        }
+
+        // Start body scan
+        function startBodyScan() {
+            if (timerInterval) return;
+            
+            startBtn.disabled = true;
+            pauseBtn.disabled = false;
+            isPaused = false;
+            
+            timerStatus.textContent = 'Body scan in progress. Follow along with each body part...';
+            bodyVisualization.classList.add('active');
+            
+            startBodyPartProgression();
+            
+            timerInterval = setInterval(() => {
+                if (!isPaused) {
+                    timeRemaining--;
+                    updateTimerDisplay();
+                    updateProgress();
+                    
+                    if (timeRemaining <= 0) {
+                        stopBodyScan();
+                        timerStatus.textContent = '✨ Body scan complete! Notice the overall sense of relaxation.';
+                        timerStatus.style.color = '#3b82f6';
+                        timerStatus.style.fontWeight = '600';
+                    }
+                }
+            }, 1000);
+        }
+
+        // Pause timer
+        function pauseTimer() {
+            isPaused = !isPaused;
+            pauseBtn.textContent = isPaused ? '▶️ Resume' : '⏸️ Pause';
+            timerStatus.textContent = isPaused ? 'Body scan paused. Click Resume to continue.' : 'Body scan in progress. Follow along with each body part...';
+        }
+
+        // Reset timer
+        function resetTimer() {
+            if (timerInterval) {
+                clearInterval(timerInterval);
+                timerInterval = null;
+            }
+            
+            if (bodyPartInterval) {
+                clearInterval(bodyPartInterval);
+                bodyPartInterval = null;
+            }
+            
+            timeRemaining = totalTime;
+            isPaused = false;
+            currentPartIndex = 0;
+            
+            updateTimerDisplay();
+            updateProgress();
+            startBtn.disabled = false;
+            pauseBtn.disabled = true;
+            pauseBtn.textContent = '⏸️ Pause';
+            bodyVisualization.classList.remove('active');
+            clearActiveBodyParts();
+            timerStatus.textContent = 'Ready to begin your body scan practice...';
+            timerStatus.style.color = 'var(--gray-600)';
+            timerStatus.style.fontWeight = '400';
+        }
+
+        // Stop body scan
+        function stopBodyScan() {
+            if (timerInterval) {
+                clearInterval(timerInterval);
+                timerInterval = null;
+            }
+            
+            if (bodyPartInterval) {
+                clearInterval(bodyPartInterval);
+                bodyPartInterval = null;
+            }
+            
+            startBtn.disabled = false;
+            pauseBtn.disabled = true;
+        }
+
+        // Update timer display
+        function updateTimerDisplay() {
+            const minutes = Math.floor(timeRemaining / 60);
+            const seconds = timeRemaining % 60;
+            timerDisplay.textContent = `${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
+        }
+
+        // Update progress bar
+        function updateProgress() {
+            const progress = ((totalTime - timeRemaining) / totalTime) * 100;
+            progressFill.style.width = progress + '%';
+        }
+
+        // Body part progression
+        function startBodyPartProgression() {
+            const timePerPart = totalTime / bodyParts.length;
+            currentPartIndex = 0;
+            
+            updateBodyPart();
+            
+            bodyPartInterval = setInterval(() => {
+                if (isPaused) return;
+                
+                currentPartIndex++;
+                if (currentPartIndex < bodyParts.length) {
+                    updateBodyPart();
+                } else {
+                    clearInterval(bodyPartInterval);
+                    focusText.textContent = "Feeling your whole body as one complete system...";
+                }
+            }, timePerPart * 1000);
+        }
+
+        function updateBodyPart() {
+            clearActiveBodyParts();
+            const part = bodyParts[currentPartIndex];
+            const element = document.getElementById(part.id);
+            if (element) {
+                element.classList.add('active');
+                element.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            }
+            focusText.textContent = part.text;
+        }
+
+        function clearActiveBodyParts() {
+            bodyParts.forEach(part => {
+                const element = document.getElementById(part.id);
+                if (element) {
+                    element.classList.remove('active');
+                }
+            });
+            focusText.textContent = "Beginning practice...";
+        }
+
+        // Initialize
+        updateTimerDisplay();
+        updateProgress();
+    </script>
+</body>
+</html>
+

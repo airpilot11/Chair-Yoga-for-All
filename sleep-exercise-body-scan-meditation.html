@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Body Scan Meditation | Ease & Breathe Sleep & Relaxation</title>
+    <style>
+        :root {
+            --teal-900: #134e4a;
+            --teal-700: #0f766e;
+            --teal-400: #2dd4bf;
+            --mint-100: #ccfbf1;
+            --mint-200: #99f6e4;
+            --blue-gray-900: #0f172a;
+            --blue-gray-700: #334155;
+            --moon-silver: #e0e7ef;
+            --star-gold: #fbbf24;
+            --font-primary: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            --font-secondary: 'Poppins', sans-serif;
+            --container-max-width: 1000px;
+        }
+        body {
+            font-family: var(--font-primary);
+            line-height: 1.6;
+            color: var(--blue-gray-700);
+            background: linear-gradient(135deg, var(--teal-900) 0%, var(--blue-gray-900) 60%, var(--mint-100) 100%);
+            min-height: 100vh;
+            animation: tealBreathing 14s ease-in-out infinite;
+        }
+        @keyframes tealBreathing {
+            0%, 100% { filter: brightness(1); }
+            50% { filter: brightness(1.06); }
+        }
+        .nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(19, 78, 74, 0.97);
+            backdrop-filter: blur(10px);
+            border-bottom: 1.5px solid var(--teal-400);
+            z-index: 1000;
+            padding: 1rem 0;
+        }
+        .nav-container {
+            max-width: var(--container-max-width);
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .nav-logo h1 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--teal-400);
+            font-family: var(--font-secondary);
+        }
+        .nav-logo p {
+            font-size: 0.9rem;
+            color: var(--mint-200);
+        }
+        .nav-actions {
+            display: flex;
+            gap: 1rem;
+        }
+        .nav-btn {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.75rem 1.5rem;
+            background: var(--teal-400);
+            color: var(--teal-900);
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            font-family: inherit;
+        }
+        .nav-btn:hover {
+            background: var(--mint-200);
+            color: var(--teal-900);
+            transform: translateY(-2px);
+        }
+        .nav-btn.secondary {
+            background: rgba(255, 255, 255, 0.08);
+            color: var(--mint-200);
+        }
+        .main-content {
+            max-width: var(--container-max-width);
+            margin: 0 auto;
+            padding: 6rem 2rem 4rem;
+        }
+        .exercise-header {
+            text-align: center;
+            margin-bottom: 3rem;
+            padding: 3rem 2rem;
+            background: rgba(45, 212, 191, 0.08);
+            border-radius: 1.25rem 2.5rem 1.25rem 2.5rem;
+            border: 2.5px solid var(--teal-400);
+            position: relative;
+            overflow: hidden;
+            backdrop-filter: blur(8px);
+        }
+        .moon-animation {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            width: 60px;
+            height: 60px;
+            background: var(--mint-200);
+            border-radius: 50%;
+            animation: moonGlow 7s ease-in-out infinite;
+            box-shadow: 0 0 24px rgba(45, 212, 191, 0.5);
+        }
+        .moon-animation::before {
+            content: '';
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            width: 8px;
+            height: 8px;
+            background: rgba(0, 0, 0, 0.13);
+            border-radius: 50%;
+        }
+        @keyframes moonGlow {
+            0%, 100% { transform: scale(1); box-shadow: 0 0 24px rgba(45, 212, 191, 0.5); }
+            50% { transform: scale(1.1); box-shadow: 0 0 40px rgba(45, 212, 191, 0.7); }
+        }
+        .exercise-title {
+            font-size: clamp(2.5rem, 5vw, 3.5rem);
+            font-weight: 800;
+            color: var(--teal-400);
+            margin-bottom: 1rem;
+            font-family: var(--font-secondary);
+            position: relative;
+            z-index: 2;
+        }
+        .exercise-subtitle {
+            font-size: 1.25rem;
+            color: var(--mint-200);
+            max-width: 600px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+        .body-scan-visual {
+            background: rgba(45, 212, 191, 0.10);
+            padding: 3rem 2rem;
+            border-radius: 2.5rem 1.25rem 2.5rem 1.25rem;
+            margin: 3rem 0;
+            text-align: center;
+            box-shadow: 0 8px 30px rgba(19, 78, 74, 0.13);
+            border: 2.5px solid var(--teal-400);
+            backdrop-filter: blur(8px);
+        }
+        .body-figure {
+            width: 200px;
+            height: 300px;
+            margin: 2rem auto;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .body-outline {
+            width: 80px;
+            height: 250px;
+            border: 3px solid var(--mint-200);
+            border-radius: 40px;
+            position: relative;
+            transition: all 2s ease;
+        }
+        .scan-area {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 20px;
+            border: 2px solid var(--teal-400);
+            background: rgba(45, 212, 191, 0.10);
+            transition: all 1s ease;
+        }
+        .scan-area.active {
+            border-color: var(--star-gold);
+            background: rgba(251, 191, 36, 0.13);
+            box-shadow: 0 0 18px rgba(251, 191, 36, 0.25);
+            animation: areaGlow 2s ease-in-out infinite;
+        }
+        @keyframes areaGlow {
+            0%, 100% { transform: translateX(-50%) scale(1); }
+            50% { transform: translateX(-50%) scale(1.1); }
+        }
+        .scan-mind { top: 10px; width: 60px; height: 30px; }
+        .scan-face { top: 40px; width: 60px; height: 30px; }
+        .scan-neck { top: 70px; width: 70px; height: 30px; }
+        .scan-arms { top: 110px; width: 100px; height: 30px; }
+        .scan-chest { top: 150px; width: 70px; height: 30px; }
+        .scan-legs { top: 190px; width: 70px; height: 40px; }
+        .scan-full { top: 10px; width: 80px; height: 220px; border-radius: 40px; }
+        .scan-phases {
+            display: flex;
+            justify-content: space-around;
+            margin: 2rem 0;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+        .scan-phase {
+            text-align: center;
+            padding: 1rem;
+            background: rgba(45, 212, 191, 0.10);
+            border-radius: 1.5rem;
+            min-width: 120px;
+            border: 2px solid transparent;
+            transition: all 0.3s ease;
+        }
+        .scan-phase.active {
+            border-color: var(--star-gold);
+            background: rgba(251, 191, 36, 0.10);
+            transform: scale(1.05);
+        }
+        .scan-phase-icon {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+            color: var(--teal-400);
+        }
+        .scan-phase-name {
+            font-weight: 600;
+            color: var(--teal-700);
+            font-size: 0.9rem;
+        }
+        .exercise-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+        .exercise-instructions {
+            background: rgba(45, 212, 191, 0.10);
+            padding: 2.5rem;
+            border-radius: 1.5rem 0.5rem 1.5rem 0.5rem;
+            box-shadow: 0 4px 20px rgba(19, 78, 74, 0.08);
+            border: 2px solid var(--teal-400);
+            backdrop-filter: blur(10px);
+            color: var(--blue-gray-900);
+        }
+        .exercise-timer {
+            background: linear-gradient(135deg, var(--teal-700), var(--blue-gray-900));
+            color: var(--mint-100);
+            padding: 2.5rem;
+            border-radius: 0.5rem 1.5rem 0.5rem 1.5rem;
+            text-align: center;
+            box-shadow: 0 4px 20px rgba(19, 78, 74, 0.13);
+        }
+        .section-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--teal-400);
+            margin-bottom: 1.5rem;
+            font-family: var(--font-secondary);
+        }
+        .timer-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            font-family: var(--font-secondary);
+            color: var(--teal-400);
+        }
+        .instruction-list {
+            list-style: none;
+            counter-reset: step-counter;
+            margin-bottom: 2rem;
+        }
+        .instruction-list li {
+            margin-bottom: 1rem;
+            padding: 1rem;
+            background: rgba(45, 212, 191, 0.13);
+            border-radius: 0.75rem;
+            border-left: 4px solid var(--teal-400);
+            position: relative;
+            counter-increment: step-counter;
+            color: var(--blue-gray-900);
+            font-weight: 500;
+        }
+        .instruction-list li::before {
+            content: counter(step-counter);
+            position: absolute;
+            left: -15px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: var(--teal-400);
+            color: var(--teal-900);
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+        .timer-display {
+            font-size: 4rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            font-family: var(--font-secondary);
+        }
+        .timer-controls {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            margin-bottom: 2rem;
+        }
+        .timer-btn {
+            padding: 1rem 2rem;
+            background: var(--mint-200);
+            color: var(--teal-900);
+            border: none;
+            border-radius: 0.75rem;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: inherit;
+        }
+        .timer-btn:hover {
+            background: var(--teal-400);
+            color: var(--teal-900);
+            transform: translateY(-2px);
+        }
+        .timer-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+        .timer-status {
+            font-size: 1.1rem;
+            margin-bottom: 1rem;
+            color: var(--mint-200);
+        }
+        @media (max-width: 768px) {
+            .exercise-content {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+            .timer-controls {
+                flex-direction: column;
+                align-items: center;
+            }
+            .timer-display {
+                font-size: 3rem;
+            }
+            .scan-phases {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: rgba(45, 212, 191, 0.18);
+            border-radius: 4px;
+            overflow: hidden;
+            margin-bottom: 1rem;
+        }
+        .progress-fill {
+            height: 100%;
+            background: var(--star-gold);
+            width: 0%;
+            transition: width 1s linear;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="nav">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <h1>🌙 Body Scan Meditation</h1>
+                <p>Sleep & Relaxation Exercise</p>
+            </div>
+            <div class="nav-actions">
+                <button onclick="history.back()" class="nav-btn secondary">← Back</button>
+                <a href="index.html" class="nav-btn">🏠 Return Home</a>
+            </div>
+        </div>
+    </nav>
+    <main class="main-content">
+        <section class="exercise-header">
+            <div class="moon-animation"></div>
+            <h1 class="exercise-title">🌙 Body Scan Meditation</h1>
+            <p class="exercise-subtitle">
+                A guided meditation that systematically relaxes each part of your body, releasing physical tension and mental stress for deep, restful sleep.
+            </p>
+        </section>
+        <section class="body-scan-visual">
+            <h2 class="section-title">👁️ Body Scan Sequence</h2>
+            <div class="body-figure" id="bodyFigure">
+                <div class="body-outline">
+                    <div class="scan-area scan-mind" id="scanMind"></div>
+                    <div class="scan-area scan-face" id="scanFace"></div>
+                    <div class="scan-area scan-neck" id="scanNeck"></div>
+                    <div class="scan-area scan-arms" id="scanArms"></div>
+                    <div class="scan-area scan-chest" id="scanChest"></div>
+                    <div class="scan-area scan-legs" id="scanLegs"></div>
+                    <div class="scan-area scan-full" id="scanFull"></div>
+                </div>
+            </div>
+            <div class="scan-phases">
+                <div class="scan-phase" id="phase1">
+                    <div class="scan-phase-icon">🧠</div>
+                    <div class="scan-phase-name">Mind & Head</div>
+                </div>
+                <div class="scan-phase" id="phase2">
+                    <div class="scan-phase-icon">😊</div>
+                    <div class="scan-phase-name">Face & Jaw</div>
+                </div>
+                <div class="scan-phase" id="phase3">
+                    <div class="scan-phase-icon">🦒</div>
+                    <div class="scan-phase-name">Neck & Shoulders</div>
+                </div>
+                <div class="scan-phase" id="phase4">
+                    <div class="scan-phase-icon">💪</div>
+                    <div class="scan-phase-name">Arms & Hands</div>
+                </div>
+                <div class="scan-phase" id="phase5">
+                    <div class="scan-phase-icon">🫁</div>
+                    <div class="scan-phase-name">Chest & Belly</div>
+                </div>
+                <div class="scan-phase" id="phase6">
+                    <div class="scan-phase-icon">🦵</div>
+                    <div class="scan-phase-name">Legs & Feet</div>
+                </div>
+                <div class="scan-phase" id="phase7">
+                    <div class="scan-phase-icon">😴</div>
+                    <div class="scan-phase-name">Full Body Relaxation</div>
+                </div>
+            </div>
+            <p style="color: white; margin-top: 1.5rem; font-size: 1.2rem; font-weight: 700; text-align: center; background: rgba(255, 255, 255, 0.1); padding: 1rem; border-radius: 1rem; border: 2px solid var(--star-gold);">
+                <strong style="color: var(--star-gold);">Current Focus:</strong> <span id="currentFocus" style="color: white;">Preparing for deep relaxation...</span>
+            </p>
+        </section>
+        <div class="exercise-content">
+            <div class="exercise-instructions">
+                <h2 class="section-title">🌙 Body Scan Steps</h2>
+                <ol class="instruction-list">
+                    <li>Find a comfortable position, lying down or seated, and close your eyes gently.</li>
+                    <li>Bring awareness to your mind and head. Notice any thoughts or sensations, and let them drift away.</li>
+                    <li>Relax your face and jaw. Unclench your teeth, soften your eyes and forehead.</li>
+                    <li>Release tension in your neck and shoulders. Let them drop away from your ears.</li>
+                    <li>Move your attention to your arms and hands. Let them feel heavy and relaxed.</li>
+                    <li>Notice your chest and belly. Feel your breath moving gently in and out.</li>
+                    <li>Relax your legs and feet. Let them sink into the surface beneath you.</li>
+                    <li>Finally, sense your whole body as one, completely relaxed and at ease.</li>
+                </ol>
+                <div style="background: rgba(255,255,255,0.15); padding: 1.5rem; border-radius: 1rem; border-left: 4px solid var(--lavender); color: white; font-weight: 500;">
+                    <strong style="color: var(--star-gold);">🌙 Sleep Tip:</strong> If your mind wanders, gently bring your focus back to the body part you're scanning. No judgment—just awareness.
+                </div>
+            </div>
+            <div class="exercise-timer">
+                <h2 class="timer-title">⏱️ Meditation Timer</h2>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+                <div class="timer-display" id="timerDisplay">12:00</div>
+                <div class="timer-status" id="timerStatus">Ready for a calming body scan...</div>
+                <div class="timer-controls">
+                    <button class="timer-btn" id="startBtn" onclick="startScan()">🌙 Begin Scan</button>
+                    <button class="timer-btn" id="pauseBtn" onclick="pauseTimer()" disabled>⏸️ Pause</button>
+                    <button class="timer-btn" id="resetBtn" onclick="resetTimer()">🔄 Reset</button>
+                </div>
+                <p style="font-size: 0.9rem; opacity: 0.9;">Recommended: 12 minutes for a complete body scan</p>
+            </div>
+        </div>
+    </main>
+    <script>
+        let timerInterval;
+        let scanInterval;
+        let timeRemaining = 720; // 12 minutes
+        let totalTime = 720;
+        let isPaused = false;
+        let isScanning = false;
+        let currentPhase = 0;
+        const scanPhases = [
+            { id: 'phase1', name: 'Mind & Head', area: 'scanMind', duration: 90000 },
+            { id: 'phase2', name: 'Face & Jaw', area: 'scanFace', duration: 90000 },
+            { id: 'phase3', name: 'Neck & Shoulders', area: 'scanNeck', duration: 90000 },
+            { id: 'phase4', name: 'Arms & Hands', area: 'scanArms', duration: 90000 },
+            { id: 'phase5', name: 'Chest & Belly', area: 'scanChest', duration: 90000 },
+            { id: 'phase6', name: 'Legs & Feet', area: 'scanLegs', duration: 90000 },
+            { id: 'phase7', name: 'Full Body Relaxation', area: 'scanFull', duration: 180000 }
+        ];
+        const timerDisplay = document.getElementById('timerDisplay');
+        const timerStatus = document.getElementById('timerStatus');
+        const startBtn = document.getElementById('startBtn');
+        const pauseBtn = document.getElementById('pauseBtn');
+        const resetBtn = document.getElementById('resetBtn');
+        const progressFill = document.getElementById('progressFill');
+        const currentFocus = document.getElementById('currentFocus');
+        function formatTime(seconds) {
+            const mins = Math.floor(seconds / 60);
+            const secs = seconds % 60;
+            return `${mins}:${secs.toString().padStart(2, '0')}`;
+        }
+        function updateDisplay() {
+            timerDisplay.textContent = formatTime(timeRemaining);
+            const progress = ((totalTime - timeRemaining) / totalTime) * 100;
+            progressFill.style.width = `${progress}%`;
+        }
+        function updateScanPhase(phaseIndex) {
+            document.querySelectorAll('.scan-phase').forEach(phase => {
+                phase.classList.remove('active');
+            });
+            document.querySelectorAll('.scan-area').forEach(area => {
+                area.classList.remove('active');
+            });
+            const currentPhaseElement = document.getElementById(`phase${phaseIndex + 1}`);
+            if (currentPhaseElement) {
+                currentPhaseElement.classList.add('active');
+            }
+            const scanPhase = scanPhases[phaseIndex];
+            if (scanPhase) {
+                const areaElement = document.getElementById(scanPhase.area);
+                if (areaElement) {
+                    areaElement.classList.add('active');
+                }
+                currentFocus.textContent = `Relaxing: ${scanPhase.name}`;
+                timerStatus.textContent = `Focus on relaxing your ${scanPhase.name.toLowerCase()}...`;
+            }
+        }
+        function startScan() {
+            if (!isPaused) {
+                timerStatus.textContent = "Body scan meditation started! 🌙";
+                isScanning = true;
+                currentPhase = 0;
+                startScanSequence();
+            } else {
+                timerStatus.textContent = "Scan resumed!";
+                isPaused = false;
+                isScanning = true;
+            }
+            startBtn.disabled = true;
+            pauseBtn.disabled = false;
+            timerInterval = setInterval(() => {
+                timeRemaining--;
+                updateDisplay();
+                if (timeRemaining <= 0) {
+                    completeExercise();
+                }
+            }, 1000);
+        }
+        function startScanSequence() {
+            if (!isScanning) return;
+            updateScanPhase(currentPhase);
+            setTimeout(() => {
+                if (isScanning) {
+                    currentPhase = (currentPhase + 1) % scanPhases.length;
+                    startScanSequence();
+                }
+            }, scanPhases[currentPhase].duration);
+        }
+        function pauseTimer() {
+            clearInterval(timerInterval);
+            isPaused = true;
+            isScanning = false;
+            timerStatus.textContent = "Paused - Resume when ready 😌";
+            startBtn.disabled = false;
+            pauseBtn.disabled = true;
+        }
+        function resetTimer() {
+            clearInterval(timerInterval);
+            timeRemaining = totalTime;
+            isPaused = false;
+            isScanning = false;
+            currentPhase = 0;
+            timerStatus.textContent = "Ready for a calming body scan...";
+            currentFocus.textContent = "Preparing for deep relaxation...";
+            document.querySelectorAll('.scan-phase').forEach(phase => {
+                phase.classList.remove('active');
+            });
+            document.querySelectorAll('.scan-area').forEach(area => {
+                area.classList.remove('active');
+            });
+            startBtn.disabled = false;
+            pauseBtn.disabled = true;
+            updateDisplay();
+        }
+        function completeExercise() {
+            clearInterval(timerInterval);
+            isScanning = false;
+            timerStatus.textContent = "🌙 Body scan complete! Sweet dreams!";
+            currentFocus.textContent = "Complete relaxation achieved";
+            startBtn.disabled = true;
+            pauseBtn.disabled = true;
+            document.body.style.background = "linear-gradient(135deg, #312e81, #a5b4fc)";
+            setTimeout(() => {
+                document.body.style.background = "linear-gradient(135deg, #0f172a 0%, #312e81 50%, #a5b4fc 100%)";
+            }, 3000);
+        }
+        updateDisplay();
+    </script>
+</body>
+</html> 

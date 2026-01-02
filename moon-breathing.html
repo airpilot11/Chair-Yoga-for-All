@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Moon Breathing (Chandra Bhedana) - Calming Technique | Ease & Breathe</title>
+    <link rel="stylesheet" href="app/globals.css">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        body {
+            background: linear-gradient(135deg, var(--sage-50) 0%, var(--lavender-50) 100%);
+            min-height: 100vh;
+        }
+
+        /* Main Content */
+        .main-content {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 6rem 2rem 4rem;
+        }
+
+        /* Header */
+        .exercise-header {
+            text-align: center;
+            margin-bottom: 3rem;
+            padding: 3rem 2rem;
+            background: linear-gradient(135deg, 
+                rgba(147, 197, 253, 0.1) 0%,
+                rgba(96, 165, 250, 0.1) 50%,
+                rgba(59, 130, 246, 0.1) 100%);
+            border-radius: 2rem;
+        }
+
+        .exercise-type-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #93c5fd, #60a5fa);
+            color: white;
+            padding: 0.5rem 1.5rem;
+            border-radius: 2rem;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .exercise-title {
+            font-size: clamp(2.5rem, 5vw, 3.5rem);
+            font-weight: 800;
+            color: var(--gray-800);
+            margin-bottom: 1rem;
+            font-family: var(--font-secondary);
+        }
+
+        .exercise-subtitle {
+            font-size: 1.25rem;
+            color: var(--gray-600);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Breathing Guide Section */
+        .breathing-guide {
+            background: white;
+            border-radius: 1.5rem;
+            padding: 3rem;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        .breathing-visual-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 3rem 0;
+            min-height: 350px;
+            position: relative;
+        }
+
+        .nose-diagram {
+            position: relative;
+            width: 200px;
+            height: 300px;
+        }
+
+        .nose-shape {
+            width: 80px;
+            height: 120px;
+            border: 3px solid #60a5fa;
+            border-radius: 40px 40px 0 0;
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            background: linear-gradient(135deg, rgba(147, 197, 253, 0.1), rgba(96, 165, 250, 0.1));
+        }
+
+        .nostril {
+            width: 20px;
+            height: 30px;
+            border-radius: 10px;
+            position: absolute;
+            top: 50%;
+            transition: all 0.5s ease;
+        }
+
+        .nostril.left {
+            left: 15px;
+            background: linear-gradient(135deg, #93c5fd, #60a5fa);
+            box-shadow: 0 4px 15px rgba(96, 165, 250, 0.4);
+        }
+
+        .nostril.right {
+            right: 15px;
+            background: linear-gradient(135deg, #93c5fd, #60a5fa);
+            box-shadow: 0 4px 15px rgba(96, 165, 250, 0.4);
+        }
+
+        .nostril.active {
+            transform: scale(1.3);
+            box-shadow: 0 6px 20px rgba(96, 165, 250, 0.6);
+            animation: nostrilPulse 2s ease-in-out infinite;
+        }
+
+        .nostril.closed {
+            opacity: 0.3;
+            transform: scale(0.8);
+        }
+
+        @keyframes nostrilPulse {
+            0%, 100% { transform: scale(1.3); }
+            50% { transform: scale(1.5); }
+        }
+
+        .nostril-label {
+            position: absolute;
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: var(--gray-700);
+            white-space: nowrap;
+            top: 50%;
+            transform: translateY(-50%);
+        }
+
+        .nostril.left .nostril-label {
+            left: -50px;
+            text-align: right;
+        }
+
+        .nostril.right .nostril-label {
+            right: -50px;
+            text-align: left;
+        }
+
+        .breathing-info {
+            margin-top: 2rem;
+        }
+
+        .breathing-text {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            font-family: var(--font-secondary);
+            color: var(--gray-800);
+        }
+
+        .breathing-count {
+            font-size: 3rem;
+            font-weight: 800;
+            font-family: var(--font-secondary);
+            color: #60a5fa;
+            margin: 1rem 0;
+        }
+
+        .breathing-phase {
+            font-size: 1.1rem;
+            color: var(--gray-600);
+            margin-top: 0.5rem;
+        }
+
+        .hand-position {
+            font-size: 2.5rem;
+            margin: 1rem 0;
+        }
+
+        /* Controls */
+        .controls-section {
+            background: white;
+            border-radius: 1.5rem;
+            padding: 2.5rem;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        .control-btn {
+            padding: 1rem 2.5rem;
+            border: none;
+            border-radius: 1rem;
+            font-weight: 600;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: inherit;
+            background: linear-gradient(135deg, #60a5fa, #3b82f6);
+            color: white;
+            box-shadow: 0 4px 15px rgba(96, 165, 250, 0.3);
+            margin: 0.5rem;
+        }
+
+        .control-btn:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(96, 165, 250, 0.4);
+        }
+
+        .control-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .control-btn.secondary {
+            background: var(--gray-100);
+            color: var(--gray-700);
+            box-shadow: none;
+        }
+
+        .control-btn.secondary:hover:not(:disabled) {
+            background: var(--gray-200);
+        }
+
+        /* Instructions */
+        .instructions-section {
+            background: white;
+            border-radius: 1.5rem;
+            padding: 2.5rem;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            margin-bottom: 2rem;
+        }
+
+        .instructions-section h2 {
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: var(--gray-800);
+            margin-bottom: 1.5rem;
+            font-family: var(--font-secondary);
+        }
+
+        .instruction-item {
+            margin-bottom: 1.5rem;
+            padding: 1.5rem;
+            background: linear-gradient(135deg, rgba(147, 197, 253, 0.05), rgba(96, 165, 250, 0.05));
+            border-radius: 1rem;
+            border-left: 4px solid #60a5fa;
+        }
+
+        .instruction-item h3 {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--gray-800);
+            margin-bottom: 0.75rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .instruction-item p {
+            color: var(--gray-700);
+            line-height: 1.8;
+            margin: 0;
+        }
+
+        .instruction-icon {
+            font-size: 1.5rem;
+        }
+
+        /* Hand Position Guide */
+        .hand-position-section {
+            background: white;
+            border-radius: 1.5rem;
+            padding: 2.5rem;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            margin-bottom: 2rem;
+        }
+
+        .hand-position-section h2 {
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: var(--gray-800);
+            margin-bottom: 1.5rem;
+            font-family: var(--font-secondary);
+            text-align: center;
+        }
+
+        .hand-guide {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+            margin-top: 2rem;
+        }
+
+        .hand-step {
+            text-align: center;
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .hand-step .emoji {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+        }
+
+        .hand-step h4 {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--gray-800);
+            margin-bottom: 0.5rem;
+        }
+
+        .hand-step p {
+            color: var(--gray-600);
+            line-height: 1.6;
+        }
+
+        /* Benefits */
+        .benefits-section {
+            background: white;
+            border-radius: 1.5rem;
+            padding: 2.5rem;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .benefits-section h2 {
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: var(--gray-800);
+            margin-bottom: 1.5rem;
+            font-family: var(--font-secondary);
+        }
+
+        .benefits-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .benefits-list li {
+            padding: 1rem;
+            margin-bottom: 0.75rem;
+            background: linear-gradient(135deg, rgba(147, 197, 253, 0.05), rgba(96, 165, 250, 0.05));
+            border-radius: 0.75rem;
+            border-left: 4px solid #60a5fa;
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+        }
+
+        .benefits-list li::before {
+            content: '✓';
+            font-size: 1.5rem;
+            color: #3b82f6;
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+
+        /* Back Button */
+        .back-home-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.75rem 1.5rem;
+            background: linear-gradient(135deg, var(--sage-500), var(--sage-600));
+            color: white;
+            text-decoration: none;
+            border-radius: 1.25rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(34, 197, 94, 0.3);
+            font-size: 1rem;
+            border: 2px solid transparent;
+        }
+
+        .back-home-btn:hover {
+            background: linear-gradient(135deg, var(--sage-600), var(--sage-700));
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(34, 197, 94, 0.4);
+            border-color: var(--sage-400);
+        }
+
+        @media (max-width: 768px) {
+            .breathing-count {
+                font-size: 2.5rem;
+            }
+
+            .main-content {
+                padding: 5rem 1rem 2rem;
+            }
+
+            .hand-guide {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="nav">
+        <div class="nav-container">
+            <div class="nav-content">
+                <div class="nav-logo">
+                    <img src="Images/CYLogo.png" alt="Ease & Breathe" class="nav-logo-image">
+                    <div class="nav-logo-text">
+                        <h1>Ease & Breathe</h1>
+                        <p>Gentle Chair Yoga</p>
+                    </div>
+                </div>
+                <div class="nav-actions">
+                    <a href="meditation-breathing-hub.html" class="back-home-btn">
+                        <span>←</span>
+                        <span>Back</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Header -->
+        <div class="exercise-header">
+            <div class="exercise-type-badge">🌙 Moon Breathing</div>
+            <h1 class="exercise-title">Chandra Bhedana</h1>
+            <p class="exercise-subtitle">A cooling, calming breath technique for emotional balance, inner peace, and relaxation.</p>
+        </div>
+
+        <!-- Breathing Guide -->
+        <section class="breathing-guide">
+            <h2 style="font-size: 1.75rem; font-weight: 700; color: var(--gray-800); margin-bottom: 2rem; font-family: var(--font-secondary);">🌙 Follow the Pattern</h2>
+            
+            <div class="breathing-visual-container">
+                <div class="nose-diagram">
+                    <div class="nose-shape"></div>
+                    <div class="nostril left" id="leftNostril">
+                        <span class="nostril-label">Left</span>
+                    </div>
+                    <div class="nostril right" id="rightNostril">
+                        <span class="nostril-label">Right</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="breathing-info">
+                <div class="hand-position" id="handPosition">🤏</div>
+                <div class="breathing-text" id="breathingText">Ready</div>
+                <div class="breathing-count" id="breathingCount">4</div>
+                <div class="breathing-phase" id="breathingPhase">Begin when ready</div>
+            </div>
+
+            <div class="controls-section">
+                <button class="control-btn" id="startBtn" onclick="startMoonBreathing()">🌙 Start Breathing</button>
+                <button class="control-btn secondary" id="pauseBtn" onclick="pauseBreathing()" disabled>⏸️ Pause</button>
+                <button class="control-btn secondary" id="stopBtn" onclick="stopBreathing()">🔄 Stop</button>
+            </div>
+            <p style="font-size: 0.9rem; color: var(--gray-600); margin-top: 1rem;">Recommended: Practice 5-10 minutes for calming effect</p>
+        </section>
+
+        <!-- Instructions -->
+        <section class="instructions-section">
+            <h2>📖 How to Practice Moon Breathing</h2>
+            
+            <div class="instruction-item">
+                <h3>
+                    <span class="instruction-icon">🧘</span>
+                    Get Comfortable
+                </h3>
+                <p>Sit comfortably with your spine straight. Relax your shoulders and close your eyes gently. Take a few natural breaths to settle in.</p>
+            </div>
+
+            <div class="instruction-item">
+                <h3>
+                    <span class="instruction-icon">🤏</span>
+                    Hand Position (Vishnu Mudra)
+                </h3>
+                <p>Bend your right index and middle fingers into your palm. You'll use your right thumb to close your right nostril and your right ring finger to close your left nostril. Keep your left hand resting comfortably.</p>
+            </div>
+
+            <div class="instruction-item">
+                <h3>
+                    <span class="instruction-icon">1️⃣</span>
+                    Inhale Left
+                </h3>
+                <p>Close your right nostril with your thumb. Inhale slowly and deeply through your LEFT nostril for a count of 4. Feel the cooling, calming energy enter your body.</p>
+            </div>
+
+            <div class="instruction-item">
+                <h3>
+                    <span class="instruction-icon">2️⃣</span>
+                    Hold (Optional)
+                </h3>
+                <p>Optionally, close both nostrils and hold your breath for a count of 4. This allows the cooling energy to circulate. If you're a beginner, you can skip this step.</p>
+            </div>
+
+            <div class="instruction-item">
+                <h3>
+                    <span class="instruction-icon">3️⃣</span>
+                    Exhale Right
+                </h3>
+                <p>Release your thumb and close your left nostril with your ring finger. Exhale slowly through your RIGHT nostril for a count of 4. Feel any heat or tension leaving your body.</p>
+            </div>
+
+            <div class="instruction-item">
+                <h3>
+                    <span class="instruction-icon">4️⃣</span>
+                    Inhale Right
+                </h3>
+                <p>Keep your left nostril closed. Inhale slowly through your RIGHT nostril for a count of 4.</p>
+            </div>
+
+            <div class="instruction-item">
+                <h3>
+                    <span class="instruction-icon">5️⃣</span>
+                    Hold Again (Optional)
+                </h3>
+                <p>Optionally, close both nostrils and hold for a count of 4.</p>
+            </div>
+
+            <div class="instruction-item">
+                <h3>
+                    <span class="instruction-icon">6️⃣</span>
+                    Exhale Left
+                </h3>
+                <p>Release your ring finger and close your right nostril. Exhale through your LEFT nostril for a count of 4. This completes one full cycle. Repeat the pattern.</p>
+            </div>
+        </section>
+
+        <!-- Hand Position Guide -->
+        <section class="hand-position-section">
+            <h2>🤏 Hand Position Guide</h2>
+            <div class="hand-guide">
+                <div class="hand-step">
+                    <div class="emoji">✋</div>
+                    <h4>Right Hand</h4>
+                    <p>Bend your index and middle fingers into your palm, keeping thumb, ring finger, and pinky extended.</p>
+                </div>
+                <div class="hand-step">
+                    <div class="emoji">👍</div>
+                    <h4>Thumb</h4>
+                    <p>Use your thumb to close your right nostril when needed.</p>
+                </div>
+                <div class="hand-step">
+                    <div class="emoji">💍</div>
+                    <h4>Ring Finger</h4>
+                    <p>Use your ring finger to close your left nostril when needed.</p>
+                </div>
+                <div class="hand-step">
+                    <div class="emoji">🤚</div>
+                    <h4>Left Hand</h4>
+                    <p>Rest your left hand comfortably on your lap or in a relaxed position.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Benefits -->
+        <section class="benefits-section">
+            <h2>✨ Benefits of Moon Breathing</h2>
+            <ul class="benefits-list">
+                <li>Cools the body and reduces body temperature</li>
+                <li>Calms the nervous system and promotes relaxation</li>
+                <li>Helps balance emotions and reduce anxiety</li>
+                <li>Promotes better sleep when practiced before bedtime</li>
+                <li>Reduces stress and mental agitation</li>
+                <li>Helps with anger management and emotional regulation</li>
+                <li>Balances excess heat in the body</li>
+                <li>Promotes inner peace and tranquility</li>
+            </ul>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Ease & Breathe</h3>
+                <p>Making wellness accessible to everyone through gentle chair yoga and mindful practices.</p>
+            </div>
+            <div class="footer-section">
+                <h4>Quick Links</h4>
+                <a href="index.html">Home</a>
+                <a href="meditation-breathing-hub.html">Meditation Hub</a>
+                <a href="wellness-hub.html">Wellness Hub</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Ease & Breathe. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        let breathingInterval = null;
+        let isPaused = false;
+        let isRunning = false;
+        let currentPhase = 'ready'; // ready, inhale-left, hold-1, exhale-right, inhale-right, hold-2, exhale-left
+        let currentCount = 4;
+        let cycleCount = 0;
+
+        // DOM elements
+        const leftNostril = document.getElementById('leftNostril');
+        const rightNostril = document.getElementById('rightNostril');
+        const breathingText = document.getElementById('breathingText');
+        const breathingCount = document.getElementById('breathingCount');
+        const breathingPhase = document.getElementById('breathingPhase');
+        const handPosition = document.getElementById('handPosition');
+        const startBtn = document.getElementById('startBtn');
+        const pauseBtn = document.getElementById('pauseBtn');
+        const stopBtn = document.getElementById('stopBtn');
+
+        function startMoonBreathing() {
+            if (isRunning && !isPaused) return;
+            
+            isRunning = true;
+            isPaused = false;
+            startBtn.disabled = true;
+            pauseBtn.disabled = false;
+            
+            currentPhase = 'inhale-left';
+            currentCount = 4;
+            cycleCount = 0;
+            
+            updateBreathingDisplay();
+            startBreathingCycle();
+        }
+
+        function pauseBreathing() {
+            isPaused = !isPaused;
+            pauseBtn.textContent = isPaused ? '▶️ Resume' : '⏸️ Pause';
+            
+            if (!isPaused) {
+                startBreathingCycle();
+            } else {
+                clearInterval(breathingInterval);
+            }
+        }
+
+        function stopBreathing() {
+            isRunning = false;
+            isPaused = false;
+            clearInterval(breathingInterval);
+            
+            startBtn.disabled = false;
+            pauseBtn.disabled = true;
+            pauseBtn.textContent = '⏸️ Pause';
+            
+            resetDisplay();
+        }
+
+        function startBreathingCycle() {
+            if (breathingInterval) {
+                clearInterval(breathingInterval);
+            }
+            
+            breathingInterval = setInterval(() => {
+                if (isPaused) return;
+                
+                currentCount--;
+                
+                if (currentCount <= 0) {
+                    // Move to next phase - moon breathing cycle
+                    if (currentPhase === 'inhale-left') {
+                        currentPhase = 'hold-1';
+                        currentCount = 4;
+                    } else if (currentPhase === 'hold-1') {
+                        currentPhase = 'exhale-right';
+                        currentCount = 4;
+                    } else if (currentPhase === 'exhale-right') {
+                        currentPhase = 'inhale-right';
+                        currentCount = 4;
+                    } else if (currentPhase === 'inhale-right') {
+                        currentPhase = 'hold-2';
+                        currentCount = 4;
+                    } else if (currentPhase === 'hold-2') {
+                        currentPhase = 'exhale-left';
+                        currentCount = 4;
+                    } else if (currentPhase === 'exhale-left') {
+                        cycleCount++;
+                        currentPhase = 'inhale-left';
+                        currentCount = 4;
+                    }
+                }
+                
+                updateBreathingDisplay();
+            }, 1000);
+        }
+
+        function updateBreathingDisplay() {
+            breathingCount.textContent = currentCount;
+            
+            // Reset nostril states
+            leftNostril.classList.remove('active', 'closed');
+            rightNostril.classList.remove('active', 'closed');
+            
+            // Update based on current phase
+            if (currentPhase === 'inhale-left') {
+                breathingText.textContent = 'Inhale';
+                breathingPhase.textContent = 'Breathe in through LEFT nostril';
+                handPosition.textContent = '🤏';
+                leftNostril.classList.add('active');
+                rightNostril.classList.add('closed');
+            } else if (currentPhase === 'hold-1') {
+                breathingText.textContent = 'Hold';
+                breathingPhase.textContent = 'Hold your breath (both closed)';
+                handPosition.textContent = '🤏';
+                leftNostril.classList.add('closed');
+                rightNostril.classList.add('closed');
+            } else if (currentPhase === 'exhale-right') {
+                breathingText.textContent = 'Exhale';
+                breathingPhase.textContent = 'Breathe out through RIGHT nostril';
+                handPosition.textContent = '🤏';
+                rightNostril.classList.add('active');
+                leftNostril.classList.add('closed');
+            } else if (currentPhase === 'inhale-right') {
+                breathingText.textContent = 'Inhale';
+                breathingPhase.textContent = 'Breathe in through RIGHT nostril';
+                handPosition.textContent = '🤏';
+                rightNostril.classList.add('active');
+                leftNostril.classList.add('closed');
+            } else if (currentPhase === 'hold-2') {
+                breathingText.textContent = 'Hold';
+                breathingPhase.textContent = 'Hold your breath (both closed)';
+                handPosition.textContent = '🤏';
+                leftNostril.classList.add('closed');
+                rightNostril.classList.add('closed');
+            } else if (currentPhase === 'exhale-left') {
+                breathingText.textContent = 'Exhale';
+                breathingPhase.textContent = 'Breathe out through LEFT nostril';
+                handPosition.textContent = '🤏';
+                leftNostril.classList.add('active');
+                rightNostril.classList.add('closed');
+            }
+        }
+
+        function resetDisplay() {
+            breathingText.textContent = 'Ready';
+            breathingCount.textContent = '4';
+            breathingPhase.textContent = 'Begin when ready';
+            handPosition.textContent = '🤏';
+            leftNostril.classList.remove('active', 'closed');
+            rightNostril.classList.remove('active', 'closed');
+        }
+    </script>
+</body>
+</html>
+

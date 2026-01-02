@@ -1,0 +1,1081 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Help Center - FAQs, Guides & Support | Ease & Breathe</title>
+    <link rel="stylesheet" href="app/globals.css">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        body {
+            background: linear-gradient(135deg, var(--sage-50) 0%, var(--lavender-50) 100%);
+            min-height: 100vh;
+        }
+
+        /* Main Content */
+        .main-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 6rem 2rem 4rem;
+        }
+
+        /* Header */
+        .help-header {
+            text-align: center;
+            margin-bottom: 4rem;
+            padding: 3rem 2rem;
+            background: linear-gradient(135deg, 
+                rgba(59, 130, 246, 0.1) 0%,
+                rgba(37, 99, 235, 0.1) 50%,
+                rgba(29, 78, 216, 0.1) 100%);
+            border-radius: 2rem;
+        }
+
+        .help-header h1 {
+            font-size: clamp(2.5rem, 5vw, 3.5rem);
+            font-weight: 800;
+            color: var(--gray-800);
+            margin-bottom: 1rem;
+            font-family: var(--font-secondary);
+        }
+
+        .help-header p {
+            font-size: 1.25rem;
+            color: var(--gray-600);
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        /* Search Bar */
+        .search-section {
+            background: white;
+            border-radius: 1.5rem;
+            padding: 2rem;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            margin-bottom: 3rem;
+        }
+
+        .search-container {
+            display: flex;
+            gap: 1rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .search-input {
+            flex: 1;
+            padding: 1rem 1.5rem;
+            border: 2px solid var(--gray-300);
+            border-radius: 1rem;
+            font-size: 1rem;
+            font-family: inherit;
+            transition: all 0.3s ease;
+        }
+
+        .search-input:focus {
+            outline: none;
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+        }
+
+        .search-btn {
+            padding: 1rem 2rem;
+            background: linear-gradient(135deg, #3b82f6, #2563eb);
+            color: white;
+            border: none;
+            border-radius: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .search-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(59, 130, 246, 0.3);
+        }
+
+        /* Categories */
+        .categories-section {
+            margin-bottom: 3rem;
+        }
+
+        .categories-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .category-card {
+            background: white;
+            border-radius: 1rem;
+            padding: 2rem;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            text-align: center;
+        }
+
+        .category-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .category-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .category-card h3 {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--gray-800);
+            margin-bottom: 0.5rem;
+        }
+
+        .category-card p {
+            color: var(--gray-600);
+            font-size: 0.9rem;
+        }
+
+        /* FAQ Section */
+        .faq-section {
+            background: white;
+            border-radius: 1.5rem;
+            padding: 3rem;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            margin-bottom: 3rem;
+        }
+
+        .section-title {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--gray-800);
+            margin-bottom: 2rem;
+            font-family: var(--font-secondary);
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .faq-category {
+            margin-bottom: 3rem;
+        }
+
+        .faq-category h3 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: #3b82f6;
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.75rem;
+            border-bottom: 2px solid var(--gray-200);
+        }
+
+        .faq-item {
+            margin-bottom: 1.5rem;
+            border: 1px solid var(--gray-200);
+            border-radius: 1rem;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .faq-item.active {
+            border-color: #3b82f6;
+            box-shadow: 0 4px 15px rgba(59, 130, 246, 0.1);
+        }
+
+        .faq-question {
+            padding: 1.5rem;
+            background: var(--gray-50);
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.3s ease;
+        }
+
+        .faq-item.active .faq-question {
+            background: linear-gradient(135deg, rgba(59, 130, 246, 0.1), rgba(37, 99, 235, 0.1));
+        }
+
+        .faq-question h4 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--gray-800);
+            margin: 0;
+            flex: 1;
+        }
+
+        .faq-toggle {
+            font-size: 1.5rem;
+            color: #3b82f6;
+            transition: transform 0.3s ease;
+            margin-left: 1rem;
+        }
+
+        .faq-item.active .faq-toggle {
+            transform: rotate(180deg);
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+        }
+
+        .faq-item.active .faq-answer {
+            max-height: 1000px;
+        }
+
+        .faq-answer-content {
+            padding: 1.5rem;
+            color: var(--gray-700);
+            line-height: 1.8;
+        }
+
+        .faq-answer-content ul {
+            margin: 1rem 0;
+            padding-left: 2rem;
+        }
+
+        .faq-answer-content li {
+            margin-bottom: 0.5rem;
+        }
+
+        /* Guides Section */
+        .guides-section {
+            background: white;
+            border-radius: 1.5rem;
+            padding: 3rem;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            margin-bottom: 3rem;
+        }
+
+        .guides-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .guide-card {
+            background: linear-gradient(135deg, rgba(59, 130, 246, 0.05), rgba(37, 99, 235, 0.05));
+            border-radius: 1rem;
+            padding: 2rem;
+            border-left: 4px solid #3b82f6;
+            transition: all 0.3s ease;
+        }
+
+        .guide-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(59, 130, 246, 0.2);
+        }
+
+        .guide-card h3 {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: var(--gray-800);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .guide-icon {
+            font-size: 1.75rem;
+        }
+
+        .guide-card p {
+            color: var(--gray-700);
+            line-height: 1.8;
+            margin-bottom: 1rem;
+        }
+
+        .guide-card ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .guide-card li {
+            padding: 0.5rem 0;
+            color: var(--gray-600);
+            padding-left: 1.5rem;
+            position: relative;
+        }
+
+        .guide-card li::before {
+            content: '→';
+            position: absolute;
+            left: 0;
+            color: #3b82f6;
+            font-weight: bold;
+        }
+
+        /* Contact Support */
+        .contact-support {
+            background: linear-gradient(135deg, #3b82f6, #2563eb);
+            border-radius: 1.5rem;
+            padding: 3rem;
+            color: white;
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .contact-support h2 {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            font-family: var(--font-secondary);
+        }
+
+        .contact-support p {
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+            opacity: 0.95;
+        }
+
+        .contact-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .contact-btn {
+            padding: 1rem 2rem;
+            background: white;
+            color: #3b82f6;
+            border: none;
+            border-radius: 1rem;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .contact-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(255, 255, 255, 0.3);
+        }
+
+        /* Back Button */
+        .back-home-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.75rem 1.5rem;
+            background: linear-gradient(135deg, var(--sage-500), var(--sage-600));
+            color: white;
+            text-decoration: none;
+            border-radius: 1.25rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(34, 197, 94, 0.3);
+            font-size: 1rem;
+            border: 2px solid transparent;
+        }
+
+        .back-home-btn:hover {
+            background: linear-gradient(135deg, var(--sage-600), var(--sage-700));
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(34, 197, 94, 0.4);
+            border-color: var(--sage-400);
+        }
+
+        @media (max-width: 768px) {
+            .main-content {
+                padding: 5rem 1rem 2rem;
+            }
+
+            .search-container {
+                flex-direction: column;
+            }
+
+            .categories-grid,
+            .guides-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="nav">
+        <div class="nav-container">
+            <div class="nav-content">
+                <div class="nav-logo">
+                    <img src="Images/CYLogo.png" alt="Ease & Breathe" class="nav-logo-image">
+                    <div class="nav-logo-text">
+                        <h1>Ease & Breathe</h1>
+                        <p>Gentle Chair Yoga</p>
+                    </div>
+                </div>
+                <div class="nav-actions">
+                    <a href="index.html" class="back-home-btn">
+                        <span>←</span>
+                        <span>Back Home</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Header -->
+        <div class="help-header">
+            <h1>❓ Help Center</h1>
+            <p>Find answers to common questions, learn how to use our features, and get the support you need.</p>
+        </div>
+
+        <!-- Search Section -->
+        <section class="search-section">
+            <div class="search-container">
+                <input type="text" class="search-input" id="searchInput" placeholder="Search for help topics, FAQs, or guides...">
+                <button class="search-btn" onclick="searchHelp()">🔍 Search</button>
+            </div>
+        </section>
+
+        <!-- Quick Categories -->
+        <section class="categories-section">
+            <h2 class="section-title">
+                <span>📚</span>
+                Browse by Category
+            </h2>
+            <div class="categories-grid">
+                <div class="category-card" onclick="scrollToSection('getting-started')">
+                    <div class="category-icon">🚀</div>
+                    <h3>Getting Started</h3>
+                    <p>New to Ease & Breathe? Start here</p>
+                </div>
+                <div class="category-card" onclick="scrollToSection('exercises')">
+                    <div class="category-icon">🧘‍♀️</div>
+                    <h3>Exercises</h3>
+                    <p>Chair yoga & movement guides</p>
+                </div>
+                <div class="category-card" onclick="scrollToSection('meditation')">
+                    <div class="category-icon">🧘</div>
+                    <h3>Meditation & Breathing</h3>
+                    <p>Mindfulness & breathing techniques</p>
+                </div>
+                <div class="category-card" onclick="scrollToSection('account')">
+                    <div class="category-icon">👤</div>
+                    <h3>Account & Profile</h3>
+                    <p>Managing your account</p>
+                </div>
+                <div class="category-card" onclick="scrollToSection('technical')">
+                    <div class="category-icon">💻</div>
+                    <h3>Technical Support</h3>
+                    <p>Website & app troubleshooting</p>
+                </div>
+                <div class="category-card" onclick="scrollToSection('accessibility')">
+                    <div class="category-icon">♿</div>
+                    <h3>Accessibility</h3>
+                    <p>Features for all users</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ Section -->
+        <section class="faq-section" id="faqSection">
+            <h2 class="section-title">
+                <span>❓</span>
+                Frequently Asked Questions
+            </h2>
+
+            <!-- Getting Started -->
+            <div class="faq-category" id="getting-started">
+                <h3>🚀 Getting Started</h3>
+                
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFAQ(this)">
+                        <h4>How do I get started with Ease & Breathe?</h4>
+                        <span class="faq-toggle">▼</span>
+                    </div>
+                    <div class="faq-answer">
+                        <div class="faq-answer-content">
+                            <p>Welcome! Getting started is easy:</p>
+                            <ul>
+                                <li><strong>Explore the Home Page:</strong> Browse our chair yoga exercises, wellness activities, and community features</li>
+                                <li><strong>Try an Exercise:</strong> Start with any chair yoga exercise that interests you - they're all designed to be accessible</li>
+                                <li><strong>Visit the Wellness Hub:</strong> Discover meditation, breathing exercises, and stress management techniques</li>
+                                <li><strong>Create an Account (Optional):</strong> Sign up to track your progress and save your favorite exercises</li>
+                                <li><strong>Join a Class:</strong> Check our schedule for live sessions you can attend</li>
+                            </ul>
+                            <p>Remember, you can use most features without creating an account. Start wherever feels comfortable!</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFAQ(this)">
+                        <h4>Do I need to create an account to use the website?</h4>
+                        <span class="faq-toggle">▼</span>
+                    </div>
+                    <div class="faq-answer">
+                        <div class="faq-answer-content">
+                            <p>No, you don't need an account to access most features! You can:</p>
+                            <ul>
+                                <li>Browse and try all exercises</li>
+                                <li>Access meditation and breathing practices</li>
+                                <li>View schedules and locations</li>
+                                <li>Read wellness resources</li>
+                            </ul>
+                            <p>Creating an account is optional and gives you access to:</p>
+                            <ul>
+                                <li>Progress tracking</li>
+                                <li>Saved favorite exercises</li>
+                                <li>Personal calendar</li>
+                                <li>Community features</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFAQ(this)">
+                        <h4>Is Ease & Breathe suitable for beginners?</h4>
+                        <span class="faq-toggle">▼</span>
+                    </div>
+                    <div class="faq-answer">
+                        <div class="faq-answer-content">
+                            <p>Absolutely! Ease & Breathe is designed specifically for:</p>
+                            <ul>
+                                <li><strong>Complete beginners</strong> - No prior yoga experience needed</li>
+                                <li><strong>Seniors</strong> - All exercises are gentle and accessible</li>
+                                <li><strong>Limited mobility</strong> - Everything can be done seated</li>
+                                <li><strong>All fitness levels</strong> - Exercises can be modified to your comfort</li>
+                            </ul>
+                            <p>Each exercise includes clear instructions, and you can go at your own pace. Start with shorter sessions and gradually build up as you feel comfortable.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Exercises -->
+            <div class="faq-category" id="exercises">
+                <h3>🧘‍♀️ Exercises & Chair Yoga</h3>
+                
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFAQ(this)">
+                        <h4>How do I use the exercise timers?</h4>
+                        <span class="faq-toggle">▼</span>
+                    </div>
+                    <div class="faq-answer">
+                        <div class="faq-answer-content">
+                            <p>Each exercise page includes an interactive timer:</p>
+                            <ul>
+                                <li><strong>Start:</strong> Click the "Begin" button to start the timer</li>
+                                <li><strong>Pause:</strong> Use the pause button if you need a break</li>
+                                <li><strong>Reset:</strong> Reset the timer to start over</li>
+                                <li><strong>Duration:</strong> Recommended times are shown, but you can adjust based on your comfort level</li>
+                            </ul>
+                            <p>The timer includes a progress bar so you can see how much time remains. Remember, it's okay to stop early if you feel tired - listen to your body!</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFAQ(this)">
+                        <h4>Can I modify exercises if I have physical limitations?</h4>
+                        <span class="faq-toggle">▼</span>
+                    </div>
+                    <div class="faq-answer">
+                        <div class="faq-answer-content">
+                            <p>Yes! All exercises are designed to be modified. Here are some tips:</p>
+                            <ul>
+                                <li><strong>Reduce range of motion:</strong> Move only as far as comfortable</li>
+                                <li><strong>Use props:</strong> Pillows, blankets, or resistance bands can help</li>
+                                <li><strong>Shorten duration:</strong> Do fewer repetitions or shorter holds</li>
+                                <li><strong>Skip movements:</strong> If something doesn't feel right, skip it</li>
+                                <li><strong>Rest more:</strong> Take breaks between exercises as needed</li>
+                            </ul>
+                            <p>Always prioritize comfort and safety. If you experience pain (not just muscle fatigue), stop and consult with a healthcare provider.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFAQ(this)">
+                        <h4>How often should I practice chair yoga?</h4>
+                        <span class="faq-toggle">▼</span>
+                    </div>
+                    <div class="faq-answer">
+                        <div class="faq-answer-content">
+                            <p>Consistency is more important than duration:</p>
+                            <ul>
+                                <li><strong>Beginners:</strong> Start with 2-3 times per week, 10-15 minutes</li>
+                                <li><strong>Regular practice:</strong> Aim for 3-5 times per week, 15-30 minutes</li>
+                                <li><strong>Daily practice:</strong> Even 5-10 minutes daily is beneficial</li>
+                            </ul>
+                            <p>Listen to your body and build up gradually. It's better to practice a little bit regularly than to do long sessions occasionally.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFAQ(this)">
+                        <h4>What equipment do I need?</h4>
+                        <span class="faq-toggle">▼</span>
+                    </div>
+                    <div class="faq-answer">
+                        <div class="faq-answer-content">
+                            <p>You need very little equipment:</p>
+                            <ul>
+                                <li><strong>Essential:</strong> A sturdy, stable chair without wheels</li>
+                                <li><strong>Optional but helpful:</strong> A small pillow for back support</li>
+                                <li><strong>Optional:</strong> Light weights or resistance bands (for some exercises)</li>
+                                <li><strong>Comfort:</strong> Comfortable clothing that allows movement</li>
+                            </ul>
+                            <p>That's it! No special mats, blocks, or equipment required. Most exercises use just your body and a chair.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Meditation & Breathing -->
+            <div class="faq-category" id="meditation">
+                <h3>🧘 Meditation & Breathing</h3>
+                
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFAQ(this)">
+                        <h4>How do I use the meditation timers?</h4>
+                        <span class="faq-toggle">▼</span>
+                    </div>
+                    <div class="faq-answer">
+                        <div class="faq-answer-content">
+                            <p>Each meditation page has an interactive timer:</p>
+                            <ul>
+                                <li><strong>Choose duration:</strong> Select 5, 10, 15, 20, or 30 minutes</li>
+                                <li><strong>Start:</strong> Click "Begin" to start your practice</li>
+                                <li><strong>Follow guidance:</strong> The page will show instructions or breathing guides</li>
+                                <li><strong>Pause/Resume:</strong> You can pause and resume as needed</li>
+                                <li><strong>Progress:</strong> Watch the progress bar to see how much time remains</li>
+                            </ul>
+                            <p>Start with shorter sessions (5-10 minutes) and gradually increase as you become more comfortable with meditation.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFAQ(this)">
+                        <h4>What's the difference between the breathing exercises?</h4>
+                        <span class="faq-toggle">▼</span>
+                    </div>
+                    <div class="faq-answer">
+                        <div class="faq-answer-content">
+                            <p>Each breathing technique serves different purposes:</p>
+                            <ul>
+                                <li><strong>4-7-8 Breathing:</strong> Best for relaxation and sleep - calming and soothing</li>
+                                <li><strong>Box Breathing:</strong> Great for focus and stress management - balanced and steady</li>
+                                <li><strong>Progressive Relaxation:</strong> Combines breathing with muscle tension release</li>
+                                <li><strong>Alternate Nostril:</strong> Balances energy and calms the mind</li>
+                                <li><strong>Kapalabhati:</strong> Energizing - use in the morning, not before bed</li>
+                                <li><strong>Moon Breathing:</strong> Cooling and calming - great for emotional balance</li>
+                            </ul>
+                            <p>Try different techniques to see which ones work best for you. You can use different techniques at different times of day.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFAQ(this)">
+                        <h4>I can't stop thinking during meditation. Is that normal?</h4>
+                        <span class="faq-toggle">▼</span>
+                    </div>
+                    <div class="faq-answer">
+                        <div class="faq-answer-content">
+                            <p>Yes, this is completely normal! Thinking is what minds do. Here's how to work with it:</p>
+                            <ul>
+                                <li><strong>Don't fight thoughts:</strong> Trying to stop thinking creates more stress</li>
+                                <li><strong>Notice and return:</strong> When you notice your mind has wandered, gently return to your breath or focus point</li>
+                                <li><strong>Be patient:</strong> Each time you notice and return, you're strengthening your mindfulness</li>
+                                <li><strong>It's practice:</strong> Meditation is called "practice" because it's ongoing - there's no perfect meditation</li>
+                            </ul>
+                            <p>Even experienced meditators have busy minds. The practice is in noticing and returning, not in having a blank mind.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Account & Profile -->
+            <div class="faq-category" id="account">
+                <h3>👤 Account & Profile</h3>
+                
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFAQ(this)">
+                        <h4>How do I create an account?</h4>
+                        <span class="faq-toggle">▼</span>
+                    </div>
+                    <div class="faq-answer">
+                        <div class="faq-answer-content">
+                            <p>Creating an account is simple:</p>
+                            <ol>
+                                <li>Click the "Join Us" or "Sign Up" button in the top navigation</li>
+                                <li>Enter your email address and create a password</li>
+                                <li>Optionally, add your name and preferences</li>
+                                <li>Click "Create Account"</li>
+                            </ol>
+                            <p>You'll receive a confirmation email. Once confirmed, you can log in and start tracking your progress!</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFAQ(this)">
+                        <h4>How do I reset my password?</h4>
+                        <span class="faq-toggle">▼</span>
+                    </div>
+                    <div class="faq-answer">
+                        <div class="faq-answer-content">
+                            <p>If you've forgotten your password:</p>
+                            <ol>
+                                <li>Click "Sign In" in the navigation</li>
+                                <li>Click "Forgot Password?" link</li>
+                                <li>Enter your email address</li>
+                                <li>Check your email for password reset instructions</li>
+                                <li>Follow the link to create a new password</li>
+                            </ol>
+                            <p>If you don't receive the email, check your spam folder or contact support.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFAQ(this)">
+                        <h4>How do I update my profile information?</h4>
+                        <span class="faq-toggle">▼</span>
+                    </div>
+                    <div class="faq-answer">
+                        <div class="faq-answer-content">
+                            <p>To update your profile:</p>
+                            <ol>
+                                <li>Sign in to your account</li>
+                                <li>Click on your profile/avatar in the top navigation</li>
+                                <li>Select "Edit Profile" or "Settings"</li>
+                                <li>Update any information you'd like to change</li>
+                                <li>Click "Save Changes"</li>
+                            </ol>
+                            <p>You can update your name, preferences, accessibility settings, and notification preferences at any time.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Technical Support -->
+            <div class="faq-category" id="technical">
+                <h3>💻 Technical Support</h3>
+                
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFAQ(this)">
+                        <h4>The page isn't loading or videos won't play. What should I do?</h4>
+                        <span class="faq-toggle">▼</span>
+                    </div>
+                    <div class="faq-answer">
+                        <div class="faq-answer-content">
+                            <p>Try these troubleshooting steps:</p>
+                            <ol>
+                                <li><strong>Refresh the page:</strong> Press F5 or click the refresh button</li>
+                                <li><strong>Clear browser cache:</strong> Clear your browser's cache and cookies</li>
+                                <li><strong>Check your internet connection:</strong> Make sure you have a stable connection</li>
+                                <li><strong>Try a different browser:</strong> Chrome, Firefox, Safari, or Edge</li>
+                                <li><strong>Disable browser extensions:</strong> Some extensions can interfere</li>
+                                <li><strong>Update your browser:</strong> Make sure you're using the latest version</li>
+                            </ol>
+                            <p>If problems persist, contact our technical support team with details about what you're experiencing.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFAQ(this)">
+                        <h4>Can I use Ease & Breathe on my mobile device?</h4>
+                        <span class="faq-toggle">▼</span>
+                    </div>
+                    <div class="faq-answer">
+                        <div class="faq-answer-content">
+                            <p>Yes! Ease & Breathe is fully responsive and works on:</p>
+                            <ul>
+                                <li>Smartphones (iOS and Android)</li>
+                                <li>Tablets (iPad, Android tablets)</li>
+                                <li>Desktop computers</li>
+                                <li>Laptops</li>
+                            </ul>
+                            <p>The website automatically adjusts to your screen size. For the best experience:</p>
+                            <ul>
+                                <li>Use a modern, updated browser</li>
+                                <li>Ensure you have a stable internet connection</li>
+                                <li>Rotate your device to landscape for some exercises (optional)</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFAQ(this)">
+                        <h4>How do I enable dark mode?</h4>
+                        <span class="faq-toggle">▼</span>
+                    </div>
+                    <div class="faq-answer">
+                        <div class="faq-answer-content">
+                            <p>To enable dark mode:</p>
+                            <ol>
+                                <li>Click the "Menu" button in the top navigation</li>
+                                <li>Go to "Quick Actions" section</li>
+                                <li>Click the "Dark Mode" button</li>
+                                <li>The page will switch to a darker theme</li>
+                            </ol>
+                            <p>Dark mode reduces eye strain, especially in low-light conditions. You can toggle it on or off at any time. Your preference will be saved for future visits.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Accessibility -->
+            <div class="faq-category" id="accessibility">
+                <h3>♿ Accessibility</h3>
+                
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFAQ(this)">
+                        <h4>What accessibility features are available?</h4>
+                        <span class="faq-toggle">▼</span>
+                    </div>
+                    <div class="faq-answer">
+                        <div class="faq-answer-content">
+                            <p>Ease & Breathe includes many accessibility features:</p>
+                            <ul>
+                                <li><strong>Screen reader support:</strong> Full compatibility with screen readers</li>
+                                <li><strong>Keyboard navigation:</strong> All features accessible via keyboard</li>
+                                <li><strong>High contrast mode:</strong> Enhanced visibility options</li>
+                                <li><strong>Text size adjustment:</strong> Increase or decrease text size</li>
+                                <li><strong>Color blind friendly:</strong> Designs work for all color vision types</li>
+                                <li><strong>Closed captions:</strong> Available for video content</li>
+                                <li><strong>Audio descriptions:</strong> Detailed descriptions of visual content</li>
+                            </ul>
+                            <p>Access the accessibility menu from the main navigation to customize your experience.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFAQ(this)">
+                        <h4>How do I use keyboard navigation?</h4>
+                        <span class="faq-toggle">▼</span>
+                    </div>
+                    <div class="faq-answer">
+                        <div class="faq-answer-content">
+                            <p>You can navigate the entire website using just your keyboard:</p>
+                            <ul>
+                                <li><strong>Tab:</strong> Move forward through interactive elements</li>
+                                <li><strong>Shift + Tab:</strong> Move backward</li>
+                                <li><strong>Enter/Space:</strong> Activate buttons and links</li>
+                                <li><strong>Arrow keys:</strong> Navigate menus and lists</li>
+                                <li><strong>Escape:</strong> Close modals and menus</li>
+                            </ul>
+                            <p>All interactive elements have visible focus indicators so you can see where you are on the page.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Guides Section -->
+        <section class="guides-section">
+            <h2 class="section-title">
+                <span>📖</span>
+                Helpful Guides
+            </h2>
+            <div class="guides-grid">
+                <div class="guide-card">
+                    <h3>
+                        <span class="guide-icon">🎯</span>
+                        Beginner's Guide to Chair Yoga
+                    </h3>
+                    <p>Everything you need to know to start your chair yoga journey safely and effectively.</p>
+                    <ul>
+                        <li>Choosing the right chair</li>
+                        <li>Basic poses and modifications</li>
+                        <li>Building a practice routine</li>
+                        <li>Safety tips and precautions</li>
+                    </ul>
+                </div>
+
+                <div class="guide-card">
+                    <h3>
+                        <span class="guide-icon">🫁</span>
+                        Breathing Techniques Guide
+                    </h3>
+                    <p>Learn when and how to use different breathing techniques for various needs.</p>
+                    <ul>
+                        <li>When to use each technique</li>
+                        <li>Proper breathing form</li>
+                        <li>Common mistakes to avoid</li>
+                        <li>Building a breathing practice</li>
+                    </ul>
+                </div>
+
+                <div class="guide-card">
+                    <h3>
+                        <span class="guide-icon">🧘</span>
+                        Meditation for Beginners
+                    </h3>
+                    <p>Start your meditation practice with confidence using this comprehensive guide.</p>
+                    <ul>
+                        <li>Setting up your space</li>
+                        <li>Different meditation types</li>
+                        <li>Dealing with distractions</li>
+                        <li>Building consistency</li>
+                    </ul>
+                </div>
+
+                <div class="guide-card">
+                    <h3>
+                        <span class="guide-icon">📅</span>
+                        Using the Schedule & Calendar
+                    </h3>
+                    <p>Make the most of our scheduling features to plan your wellness activities.</p>
+                    <ul>
+                        <li>Finding live classes</li>
+                        <li>Adding events to calendar</li>
+                        <li>Setting reminders</li>
+                        <li>Managing your schedule</li>
+                    </ul>
+                </div>
+
+                <div class="guide-card">
+                    <h3>
+                        <span class="guide-icon">💪</span>
+                        Building a Wellness Routine
+                    </h3>
+                    <p>Create a sustainable wellness routine that fits your lifestyle and goals.</p>
+                    <ul>
+                        <li>Setting realistic goals</li>
+                        <li>Creating a weekly schedule</li>
+                        <li>Staying motivated</li>
+                        <li>Tracking your progress</li>
+                    </ul>
+                </div>
+
+                <div class="guide-card">
+                    <h3>
+                        <span class="guide-icon">🔒</span>
+                        Privacy & Security
+                    </h3>
+                    <p>Learn how we protect your information and what you can do to stay secure.</p>
+                    <ul>
+                        <li>How we protect your data</li>
+                        <li>Privacy settings</li>
+                        <li>Account security tips</li>
+                        <li>Your privacy rights</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Support -->
+        <section class="contact-support">
+            <h2>💬 Still Need Help?</h2>
+            <p>Our support team is here to assist you. Reach out through any of these channels:</p>
+            <div class="contact-buttons">
+                <a href="contact.html" class="contact-btn">📧 Email Support</a>
+                <a href="contact.html" class="contact-btn">📞 Call Us</a>
+                <a href="#" onclick="showAccessibility()" class="contact-btn">♿ Accessibility Help</a>
+            </div>
+            <p style="margin-top: 2rem; font-size: 0.9rem; opacity: 0.9;">
+                <strong>24/7 Wellness Helpline:</strong> 1-800-BREATHE<br>
+                <strong>Email:</strong> support@easeandbreathe.com
+            </p>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Ease & Breathe</h3>
+                <p>Making wellness accessible to everyone through gentle chair yoga and mindful practices.</p>
+            </div>
+            <div class="footer-section">
+                <h4>Quick Links</h4>
+                <a href="index.html">Home</a>
+                <a href="wellness-hub.html">Wellness Hub</a>
+                <a href="meditation-breathing-hub.html">Meditation Hub</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Ease & Breathe. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        function toggleFAQ(element) {
+            const faqItem = element.closest('.faq-item');
+            const isActive = faqItem.classList.contains('active');
+            
+            // Close all other FAQs
+            document.querySelectorAll('.faq-item').forEach(item => {
+                item.classList.remove('active');
+            });
+            
+            // Toggle current FAQ
+            if (!isActive) {
+                faqItem.classList.add('active');
+            }
+        }
+
+        function scrollToSection(sectionId) {
+            const section = document.getElementById(sectionId);
+            if (section) {
+                section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                // Also scroll the FAQ section into view
+                setTimeout(() => {
+                    document.getElementById('faqSection').scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }, 100);
+            }
+        }
+
+        function searchHelp() {
+            const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+            if (!searchTerm) return;
+            
+            // Close all FAQs first
+            document.querySelectorAll('.faq-item').forEach(item => {
+                item.classList.remove('active');
+            });
+            
+            // Search through FAQs
+            let found = false;
+            document.querySelectorAll('.faq-item').forEach(item => {
+                const question = item.querySelector('.faq-question h4').textContent.toLowerCase();
+                const answer = item.querySelector('.faq-answer-content').textContent.toLowerCase();
+                
+                if (question.includes(searchTerm) || answer.includes(searchTerm)) {
+                    item.classList.add('active');
+                    item.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    found = true;
+                }
+            });
+            
+            if (!found) {
+                alert('No results found. Try different keywords or browse the categories above.');
+            }
+        }
+
+        // Allow Enter key to trigger search
+        document.getElementById('searchInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                searchHelp();
+            }
+        });
+    </script>
+</body>
+</html>
+

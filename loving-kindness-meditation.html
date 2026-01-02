@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Loving-Kindness Meditation (Metta) - Interactive Practice | Ease & Breathe</title>
+    <link rel="stylesheet" href="app/globals.css">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        body {
+            background: linear-gradient(135deg, var(--sage-50) 0%, var(--lavender-50) 100%);
+            min-height: 100vh;
+        }
+
+        /* Main Content */
+        .main-content {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 6rem 2rem 4rem;
+        }
+
+        /* Exercise Header */
+        .exercise-header {
+            text-align: center;
+            margin-bottom: 3rem;
+            padding: 3rem 2rem;
+            background: linear-gradient(135deg, 
+                rgba(236, 72, 153, 0.1) 0%,
+                rgba(219, 39, 119, 0.1) 50%,
+                rgba(190, 24, 93, 0.1) 100%);
+            border-radius: 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .exercise-type-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #ec4899, #db2777);
+            color: white;
+            padding: 0.5rem 1.5rem;
+            border-radius: 2rem;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .exercise-title {
+            font-size: clamp(2.5rem, 5vw, 3.5rem);
+            font-weight: 800;
+            color: var(--gray-800);
+            margin-bottom: 1rem;
+            font-family: var(--font-secondary);
+        }
+
+        .exercise-subtitle {
+            font-size: 1.25rem;
+            color: var(--gray-600);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Instructions Section */
+        .instructions-section {
+            background: white;
+            border-radius: 1.5rem;
+            padding: 2.5rem;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            margin-bottom: 2rem;
+        }
+
+        .instructions-section h2 {
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: var(--gray-800);
+            margin-bottom: 1.5rem;
+            font-family: var(--font-secondary);
+        }
+
+        .instruction-item {
+            margin-bottom: 1.5rem;
+            padding: 1.5rem;
+            background: linear-gradient(135deg, rgba(236, 72, 153, 0.05), rgba(219, 39, 119, 0.05));
+            border-radius: 1rem;
+            border-left: 4px solid #ec4899;
+        }
+
+        .instruction-item h3 {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--gray-800);
+            margin-bottom: 0.75rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .instruction-item p {
+            color: var(--gray-700);
+            line-height: 1.8;
+            margin: 0;
+        }
+
+        .instruction-icon {
+            font-size: 1.5rem;
+        }
+
+        /* Phrases Section */
+        .phrases-section {
+            background: white;
+            border-radius: 1.5rem;
+            padding: 2.5rem;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            margin-bottom: 2rem;
+        }
+
+        .phrases-section h2 {
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: var(--gray-800);
+            margin-bottom: 1.5rem;
+            font-family: var(--font-secondary);
+            text-align: center;
+        }
+
+        .phrase-category {
+            margin-bottom: 2rem;
+        }
+
+        .phrase-category h3 {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: #ec4899;
+            margin-bottom: 1rem;
+            font-family: var(--font-secondary);
+        }
+
+        .phrase-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .phrase-list li {
+            padding: 1rem;
+            margin-bottom: 0.75rem;
+            background: linear-gradient(135deg, rgba(236, 72, 153, 0.05), rgba(219, 39, 119, 0.05));
+            border-radius: 0.75rem;
+            border-left: 3px solid #ec4899;
+            font-size: 1.05rem;
+            line-height: 1.6;
+            color: var(--gray-700);
+        }
+
+        /* Timer Section */
+        .exercise-timer {
+            background: white;
+            border-radius: 1.5rem;
+            padding: 2.5rem;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        .timer-title {
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: var(--gray-800);
+            margin-bottom: 1.5rem;
+            font-family: var(--font-secondary);
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: var(--gray-200);
+            border-radius: 4px;
+            overflow: hidden;
+            margin-bottom: 1.5rem;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(135deg, #ec4899, #db2777);
+            width: 0%;
+            transition: width 1s linear;
+            border-radius: 4px;
+        }
+
+        .timer-display {
+            font-size: 4rem;
+            font-weight: 700;
+            color: #ec4899;
+            font-family: var(--font-secondary);
+            margin: 1.5rem 0;
+            min-height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .timer-status {
+            font-size: 1.1rem;
+            color: var(--gray-600);
+            margin-bottom: 1.5rem;
+            min-height: 30px;
+        }
+
+        .timer-controls {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 1rem;
+        }
+
+        .timer-btn {
+            padding: 0.75rem 2rem;
+            border: none;
+            border-radius: 1rem;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: inherit;
+            background: linear-gradient(135deg, #ec4899, #db2777);
+            color: white;
+            box-shadow: 0 4px 15px rgba(236, 72, 153, 0.3);
+        }
+
+        .timer-btn:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(236, 72, 153, 0.4);
+        }
+
+        .timer-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .timer-btn.secondary {
+            background: var(--gray-100);
+            color: var(--gray-700);
+            box-shadow: none;
+        }
+
+        .timer-btn.secondary:hover:not(:disabled) {
+            background: var(--gray-200);
+        }
+
+        /* Current Phrase Display */
+        .current-phrase {
+            background: linear-gradient(135deg, rgba(236, 72, 153, 0.1), rgba(219, 39, 119, 0.1));
+            border-radius: 1rem;
+            padding: 2rem;
+            margin: 2rem 0;
+            text-align: center;
+            min-height: 100px;
+            display: none;
+        }
+
+        .current-phrase.active {
+            display: block;
+        }
+
+        .current-phrase h3 {
+            font-size: 1.25rem;
+            color: #ec4899;
+            margin-bottom: 1rem;
+            font-family: var(--font-secondary);
+        }
+
+        .current-phrase p {
+            font-size: 1.5rem;
+            color: var(--gray-800);
+            font-weight: 500;
+            line-height: 1.8;
+            margin: 0;
+            font-style: italic;
+        }
+
+        /* Breathing Circle */
+        .breathing-circle-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 2rem 0;
+            min-height: 250px;
+        }
+
+        .breathing-circle {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #ec4899, #db2777);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 2rem;
+            box-shadow: 0 10px 40px rgba(236, 72, 153, 0.3);
+            transition: all 1s ease-in-out;
+        }
+
+        .breathing-circle.pulse {
+            transform: scale(1.2);
+            box-shadow: 0 15px 50px rgba(236, 72, 153, 0.5);
+        }
+
+        /* Tips Section */
+        .tips-section {
+            background: white;
+            border-radius: 1.5rem;
+            padding: 2.5rem;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .tips-section h2 {
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: var(--gray-800);
+            margin-bottom: 1.5rem;
+            font-family: var(--font-secondary);
+        }
+
+        .tips-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .tips-list li {
+            padding: 1rem;
+            margin-bottom: 0.75rem;
+            background: linear-gradient(135deg, rgba(236, 72, 153, 0.05), rgba(219, 39, 119, 0.05));
+            border-radius: 0.75rem;
+            border-left: 4px solid #ec4899;
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+        }
+
+        .tips-list li::before {
+            content: '💗';
+            font-size: 1.25rem;
+            flex-shrink: 0;
+        }
+
+        /* Back Button */
+        .back-home-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.75rem 1.5rem;
+            background: linear-gradient(135deg, var(--sage-500), var(--sage-600));
+            color: white;
+            text-decoration: none;
+            border-radius: 1.25rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(34, 197, 94, 0.3);
+            font-size: 1rem;
+            border: 2px solid transparent;
+        }
+
+        .back-home-btn:hover {
+            background: linear-gradient(135deg, var(--sage-600), var(--sage-700));
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(34, 197, 94, 0.4);
+            border-color: var(--sage-400);
+        }
+
+        @media (max-width: 768px) {
+            .timer-display {
+                font-size: 3rem;
+            }
+
+            .breathing-circle {
+                width: 150px;
+                height: 150px;
+            }
+
+            .main-content {
+                padding: 5rem 1rem 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="nav">
+        <div class="nav-container">
+            <div class="nav-content">
+                <div class="nav-logo">
+                    <img src="Images/CYLogo.png" alt="Ease & Breathe" class="nav-logo-image">
+                    <div class="nav-logo-text">
+                        <h1>Ease & Breathe</h1>
+                        <p>Gentle Chair Yoga</p>
+                    </div>
+                </div>
+                <div class="nav-actions">
+                    <a href="meditation-breathing-hub.html" class="back-home-btn">
+                        <span>←</span>
+                        <span>Back</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Exercise Header -->
+        <div class="exercise-header">
+            <div class="exercise-type-badge">💝 Loving-Kindness Meditation</div>
+            <h1 class="exercise-title">Metta Practice</h1>
+            <p class="exercise-subtitle">Cultivate compassion and love for yourself and others through this heart-opening meditation practice.</p>
+        </div>
+
+        <!-- Instructions Section -->
+        <section class="instructions-section">
+            <h2>📖 How to Practice Metta</h2>
+            
+            <div class="instruction-item">
+                <h3>
+                    <span class="instruction-icon">🧘</span>
+                    Getting Comfortable
+                </h3>
+                <p>Find a comfortable seated position. Close your eyes gently. Take a few deep breaths to settle in. Place your hand on your heart if it feels comfortable. This simple gesture can help connect you with feelings of warmth and compassion.</p>
+            </div>
+
+            <div class="instruction-item">
+                <h3>
+                    <span class="instruction-icon">💗</span>
+                    Starting with Yourself
+                </h3>
+                <p>Begin by directing loving-kindness toward yourself. This can be challenging, but it's essential. Imagine yourself surrounded by warm, loving light. Silently repeat the phrases of loving-kindness for yourself, feeling them deeply in your heart.</p>
+            </div>
+
+            <div class="instruction-item">
+                <h3>
+                    <span class="instruction-icon">🤗</span>
+                    Expanding to Loved Ones
+                </h3>
+                <p>Once you feel a sense of warmth toward yourself, bring to mind someone you love deeply - a family member, friend, or mentor. Picture them clearly and send them the same loving wishes you sent to yourself.</p>
+            </div>
+
+            <div class="instruction-item">
+                <h3>
+                    <span class="instruction-icon">🌍</span>
+                    Expanding Further
+                </h3>
+                <p>Gradually expand your circle of compassion: to neutral people (like a neighbor or cashier), to difficult people, and eventually to all beings everywhere. With each expansion, maintain the same sincere wishes for happiness and peace.</p>
+            </div>
+
+            <div class="instruction-item">
+                <h3>
+                    <span class="instruction-icon">✨</span>
+                    Closing the Practice
+                </h3>
+                <p>End by returning to yourself, acknowledging the compassion you've generated. Take a few deep breaths, feeling the warmth in your heart. Slowly open your eyes when ready, carrying this loving-kindness with you.</p>
+            </div>
+        </section>
+
+        <!-- Timer Section -->
+        <section class="exercise-timer">
+            <h2 class="timer-title">⏱️ Meditation Timer</h2>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+            <div class="timer-display" id="timerDisplay">15:00</div>
+            <div class="timer-status" id="timerStatus">Ready to begin your Metta practice...</div>
+            
+            <!-- Current Phrase Display -->
+            <div class="current-phrase" id="currentPhrase">
+                <h3 id="phraseTarget">For Yourself</h3>
+                <p id="phraseText">May I be happy and peaceful</p>
+            </div>
+            
+            <!-- Heart Visualization -->
+            <div class="breathing-circle-container" id="heartContainer" style="display: none;">
+                <div class="breathing-circle" id="heartCircle">
+                    💗
+                </div>
+            </div>
+            
+            <div class="timer-controls">
+                <button class="timer-btn" id="startBtn" onclick="startMeditation()">💝 Begin Metta</button>
+                <button class="timer-btn secondary" id="pauseBtn" onclick="pauseTimer()" disabled>⏸️ Pause</button>
+                <button class="timer-btn secondary" id="resetBtn" onclick="resetTimer()">🔄 Reset</button>
+            </div>
+            <div class="timer-controls" style="margin-top: 1rem;">
+                <button class="timer-btn secondary" onclick="setTimer(10)">10 min</button>
+                <button class="timer-btn secondary" onclick="setTimer(15)">15 min</button>
+                <button class="timer-btn secondary" onclick="setTimer(20)">20 min</button>
+                <button class="timer-btn secondary" onclick="setTimer(30)">30 min</button>
+            </div>
+            <p style="font-size: 0.9rem; color: var(--gray-600); margin-top: 1rem;">Recommended: Start with 15 minutes and gradually increase</p>
+        </section>
+
+        <!-- Phrases Section -->
+        <section class="phrases-section">
+            <h2>💝 Traditional Metta Phrases</h2>
+            
+            <div class="phrase-category">
+                <h3>For Yourself</h3>
+                <ul class="phrase-list">
+                    <li>May I be happy and peaceful</li>
+                    <li>May I be healthy and strong</li>
+                    <li>May I be safe and protected</li>
+                    <li>May I live with ease</li>
+                </ul>
+            </div>
+
+            <div class="phrase-category">
+                <h3>For a Loved One</h3>
+                <ul class="phrase-list">
+                    <li>May you be happy and peaceful</li>
+                    <li>May you be healthy and strong</li>
+                    <li>May you be safe and protected</li>
+                    <li>May you live with ease</li>
+                </ul>
+            </div>
+
+            <div class="phrase-category">
+                <h3>For a Neutral Person</h3>
+                <ul class="phrase-list">
+                    <li>May you be happy and peaceful</li>
+                    <li>May you be free from suffering</li>
+                    <li>May you experience joy and contentment</li>
+                    <li>May you be well</li>
+                </ul>
+            </div>
+
+            <div class="phrase-category">
+                <h3>For All Beings</h3>
+                <ul class="phrase-list">
+                    <li>May all beings be happy and peaceful</li>
+                    <li>May all beings be free from suffering</li>
+                    <li>May all beings experience love and compassion</li>
+                    <li>May all beings live in harmony</li>
+                </ul>
+            </div>
+
+            <p style="margin-top: 2rem; padding: 1.5rem; background: linear-gradient(135deg, rgba(236, 72, 153, 0.1), rgba(219, 39, 119, 0.1)); border-radius: 1rem; color: var(--gray-700); line-height: 1.8;">
+                <strong>Note:</strong> Feel free to modify these phrases to resonate with you personally. The most important thing is that the words feel genuine and heartfelt.
+            </p>
+        </section>
+
+        <!-- Tips Section -->
+        <section class="tips-section">
+            <h2>💡 Practice Tips</h2>
+            <ul class="tips-list">
+                <li>Start with yourself - self-compassion is the foundation of extending love to others.</li>
+                <li>If you find it difficult to feel loving-kindness for yourself, imagine yourself as a young child.</li>
+                <li>Visualize each person clearly and connect with a genuine feeling of warmth before moving on.</li>
+                <li>It's okay if emotions arise - tears, joy, or even resistance are all natural.</li>
+                <li>Don't force feelings - the intention alone is powerful even if emotions don't immediately arise.</li>
+                <li>Practice regularly for the best results - even 5 minutes daily can create positive changes.</li>
+                <li>When directing metta to difficult people, start with those who are only mildly difficult.</li>
+                <li>Remember: you're cultivating a quality, not seeking a specific feeling or outcome.</li>
+            </ul>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Ease & Breathe</h3>
+                <p>Making wellness accessible to everyone through gentle chair yoga and mindful practices.</p>
+            </div>
+            <div class="footer-section">
+                <h4>Quick Links</h4>
+                <a href="index.html">Home</a>
+                <a href="meditation-breathing-hub.html">Meditation Hub</a>
+                <a href="wellness-hub.html">Wellness Hub</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Ease & Breathe. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        let timerInterval = null;
+        let timeRemaining = 900; // 15 minutes in seconds
+        let totalTime = 900;
+        let isPaused = false;
+        let heartPulseInterval = null;
+        let phraseInterval = null;
+        
+        // Meditation phrases with targets
+        const phrases = [
+            { target: "For Yourself", text: "May I be happy and peaceful" },
+            { target: "For Yourself", text: "May I be healthy and strong" },
+            { target: "For Yourself", text: "May I be safe and protected" },
+            { target: "For Yourself", text: "May I live with ease" },
+            { target: "For a Loved One", text: "May you be happy and peaceful" },
+            { target: "For a Loved One", text: "May you be healthy and strong" },
+            { target: "For a Loved One", text: "May you be safe and protected" },
+            { target: "For a Loved One", text: "May you live with ease" },
+            { target: "For a Neutral Person", text: "May you be happy and peaceful" },
+            { target: "For a Neutral Person", text: "May you be free from suffering" },
+            { target: "For All Beings", text: "May all beings be happy and peaceful" },
+            { target: "For All Beings", text: "May all beings be free from suffering" }
+        ];
+        
+        let currentPhraseIndex = 0;
+
+        // DOM elements
+        const timerDisplay = document.getElementById('timerDisplay');
+        const timerStatus = document.getElementById('timerStatus');
+        const progressFill = document.getElementById('progressFill');
+        const startBtn = document.getElementById('startBtn');
+        const pauseBtn = document.getElementById('pauseBtn');
+        const resetBtn = document.getElementById('resetBtn');
+        const heartContainer = document.getElementById('heartContainer');
+        const heartCircle = document.getElementById('heartCircle');
+        const currentPhrase = document.getElementById('currentPhrase');
+        const phraseTarget = document.getElementById('phraseTarget');
+        const phraseText = document.getElementById('phraseText');
+
+        // Set timer duration
+        function setTimer(minutes) {
+            if (timerInterval) {
+                clearInterval(timerInterval);
+            }
+            if (heartPulseInterval) {
+                clearInterval(heartPulseInterval);
+            }
+            if (phraseInterval) {
+                clearInterval(phraseInterval);
+            }
+            
+            totalTime = minutes * 60;
+            timeRemaining = totalTime;
+            isPaused = false;
+            currentPhraseIndex = 0;
+            
+            updateTimerDisplay();
+            updateProgress();
+            startBtn.disabled = false;
+            pauseBtn.disabled = true;
+            heartContainer.style.display = 'none';
+            currentPhrase.classList.remove('active');
+            timerStatus.textContent = `Timer set to ${minutes} minutes. Ready to begin...`;
+        }
+
+        // Start meditation
+        function startMeditation() {
+            if (timerInterval) return;
+            
+            startBtn.disabled = true;
+            pauseBtn.disabled = false;
+            isPaused = false;
+            
+            timerStatus.textContent = 'Meditation in progress. Follow the phrases with your heart...';
+            heartContainer.style.display = 'flex';
+            currentPhrase.classList.add('active');
+            
+            startHeartPulse();
+            startPhraseRotation();
+            
+            timerInterval = setInterval(() => {
+                if (!isPaused) {
+                    timeRemaining--;
+                    updateTimerDisplay();
+                    updateProgress();
+                    
+                    if (timeRemaining <= 0) {
+                        stopMeditation();
+                        timerStatus.textContent = '✨ Meditation complete! Carry this loving-kindness with you.';
+                        timerStatus.style.color = '#ec4899';
+                        timerStatus.style.fontWeight = '600';
+                    }
+                }
+            }, 1000);
+        }
+
+        // Pause timer
+        function pauseTimer() {
+            isPaused = !isPaused;
+            pauseBtn.textContent = isPaused ? '▶️ Resume' : '⏸️ Pause';
+            timerStatus.textContent = isPaused ? 'Meditation paused. Click Resume to continue.' : 'Meditation in progress. Follow the phrases with your heart...';
+        }
+
+        // Reset timer
+        function resetTimer() {
+            if (timerInterval) {
+                clearInterval(timerInterval);
+                timerInterval = null;
+            }
+            
+            if (heartPulseInterval) {
+                clearInterval(heartPulseInterval);
+                heartPulseInterval = null;
+            }
+            
+            if (phraseInterval) {
+                clearInterval(phraseInterval);
+                phraseInterval = null;
+            }
+            
+            timeRemaining = totalTime;
+            isPaused = false;
+            currentPhraseIndex = 0;
+            
+            updateTimerDisplay();
+            updateProgress();
+            startBtn.disabled = false;
+            pauseBtn.disabled = true;
+            pauseBtn.textContent = '⏸️ Pause';
+            heartContainer.style.display = 'none';
+            currentPhrase.classList.remove('active');
+            timerStatus.textContent = 'Ready to begin your Metta practice...';
+            timerStatus.style.color = 'var(--gray-600)';
+            timerStatus.style.fontWeight = '400';
+        }
+
+        // Stop meditation (when timer reaches zero)
+        function stopMeditation() {
+            if (timerInterval) {
+                clearInterval(timerInterval);
+                timerInterval = null;
+            }
+            
+            if (heartPulseInterval) {
+                clearInterval(heartPulseInterval);
+                heartPulseInterval = null;
+            }
+            
+            if (phraseInterval) {
+                clearInterval(phraseInterval);
+                phraseInterval = null;
+            }
+            
+            startBtn.disabled = false;
+            pauseBtn.disabled = true;
+        }
+
+        // Update timer display
+        function updateTimerDisplay() {
+            const minutes = Math.floor(timeRemaining / 60);
+            const seconds = timeRemaining % 60;
+            timerDisplay.textContent = `${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
+        }
+
+        // Update progress bar
+        function updateProgress() {
+            const progress = ((totalTime - timeRemaining) / totalTime) * 100;
+            progressFill.style.width = progress + '%';
+        }
+
+        // Heart pulse animation
+        function startHeartPulse() {
+            heartPulseInterval = setInterval(() => {
+                if (isPaused) return;
+                
+                heartCircle.classList.add('pulse');
+                setTimeout(() => {
+                    heartCircle.classList.remove('pulse');
+                }, 1000);
+            }, 2000);
+        }
+
+        // Phrase rotation
+        function startPhraseRotation() {
+            updatePhrase();
+            phraseInterval = setInterval(() => {
+                if (isPaused) return;
+                
+                currentPhraseIndex = (currentPhraseIndex + 1) % phrases.length;
+                updatePhrase();
+            }, 15000); // Change phrase every 15 seconds
+        }
+
+        function updatePhrase() {
+            const phrase = phrases[currentPhraseIndex];
+            phraseTarget.textContent = phrase.target;
+            phraseText.textContent = phrase.text;
+        }
+
+        // Initialize
+        updateTimerDisplay();
+        updateProgress();
+    </script>
+</body>
+</html>
+

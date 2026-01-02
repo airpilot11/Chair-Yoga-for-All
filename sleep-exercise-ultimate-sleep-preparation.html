@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ultimate Sleep Preparation | Ease & Breathe Sleep & Relaxation</title>
+    <style>
+        :root {
+            --indigo-900: #232046;
+            --indigo-700: #3730a3;
+            --navy-800: #1e293b;
+            --gold-400: #fbbf24;
+            --gold-200: #fde68a;
+            --lavender: #a5b4fc;
+            --moon-silver: #e0e7ef;
+            --font-primary: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            --font-secondary: 'Poppins', sans-serif;
+            --container-max-width: 1000px;
+        }
+        body {
+            font-family: var(--font-primary);
+            line-height: 1.6;
+            color: var(--moon-silver);
+            background: linear-gradient(135deg, var(--indigo-900) 0%, var(--navy-800) 60%, var(--gold-200) 100%);
+            min-height: 100vh;
+            animation: sleepPrepBreathing 16s ease-in-out infinite;
+        }
+        @keyframes sleepPrepBreathing {
+            0%, 100% { filter: brightness(1); }
+            50% { filter: brightness(1.04); }
+        }
+        .nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(35, 32, 70, 0.98);
+            backdrop-filter: blur(10px);
+            border-bottom: 2px solid var(--gold-400);
+            z-index: 1000;
+            padding: 1rem 0;
+        }
+        .nav-container {
+            max-width: var(--container-max-width);
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .nav-logo h1 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--gold-400);
+            font-family: var(--font-secondary);
+        }
+        .nav-logo p {
+            font-size: 0.9rem;
+            color: var(--lavender);
+        }
+        .nav-actions {
+            display: flex;
+            gap: 1rem;
+        }
+        .nav-btn {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.75rem 1.5rem;
+            background: var(--gold-400);
+            color: var(--indigo-900);
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            font-family: inherit;
+        }
+        .nav-btn:hover {
+            background: var(--lavender);
+            color: var(--indigo-900);
+            transform: translateY(-2px);
+        }
+        .nav-btn.secondary {
+            background: rgba(255,255,255,0.08);
+            color: var(--gold-400);
+        }
+        .main-content {
+            max-width: var(--container-max-width);
+            margin: 0 auto;
+            padding: 6rem 2rem 4rem;
+        }
+        .exercise-header {
+            text-align: center;
+            margin-bottom: 3rem;
+            padding: 3rem 2rem;
+            background: rgba(251, 191, 36, 0.10);
+            border-radius: 2.5rem 1.25rem 2.5rem 1.25rem;
+            border: 2.5px solid var(--gold-400);
+            position: relative;
+            overflow: hidden;
+            backdrop-filter: blur(8px);
+        }
+        .star-animation {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            width: 60px;
+            height: 60px;
+            background: var(--gold-400);
+            border-radius: 50%;
+            animation: starGlow 7s ease-in-out infinite;
+            box-shadow: 0 0 24px rgba(251, 191, 36, 0.3);
+        }
+        .star-animation::before {
+            content: '';
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            width: 8px;
+            height: 8px;
+            background: rgba(0, 0, 0, 0.10);
+            border-radius: 50%;
+        }
+        @keyframes starGlow {
+            0%, 100% { transform: scale(1); box-shadow: 0 0 24px rgba(251, 191, 36, 0.3); }
+            50% { transform: scale(1.1); box-shadow: 0 0 40px rgba(251, 191, 36, 0.5); }
+        }
+        .exercise-title {
+            font-size: clamp(2.5rem, 5vw, 3.5rem);
+            font-weight: 800;
+            color: var(--gold-400);
+            margin-bottom: 1rem;
+            font-family: var(--font-secondary);
+            position: relative;
+            z-index: 2;
+        }
+        .exercise-subtitle {
+            font-size: 1.25rem;
+            color: var(--lavender);
+            max-width: 600px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+        .prep-visual {
+            background: rgba(251, 191, 36, 0.10);
+            padding: 3rem 2rem;
+            border-radius: 1.25rem 2.5rem 1.25rem 2.5rem;
+            margin: 3rem 0;
+            text-align: center;
+            box-shadow: 0 8px 30px rgba(35, 32, 70, 0.13);
+            border: 2.5px solid var(--gold-400);
+            backdrop-filter: blur(8px);
+        }
+        .prep-sequence {
+            display: flex;
+            justify-content: space-around;
+            margin: 2rem 0;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+        .prep-step {
+            text-align: center;
+            padding: 1rem;
+            background: rgba(55, 48, 163, 0.13);
+            border-radius: 1.5rem;
+            min-width: 120px;
+            border: 2px solid transparent;
+            transition: all 0.3s ease;
+            color: var(--moon-silver);
+        }
+        .prep-step.active {
+            border-color: var(--gold-400);
+            background: rgba(251, 191, 36, 0.10);
+            transform: scale(1.05);
+            color: var(--indigo-900);
+        }
+        .prep-step-icon {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+            color: var(--gold-400);
+        }
+        .prep-step-name {
+            font-weight: 600;
+            color: var(--lavender);
+            font-size: 0.9rem;
+        }
+        .exercise-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+        .exercise-instructions {
+            background: rgba(55, 48, 163, 0.13);
+            padding: 2.5rem;
+            border-radius: 0.5rem 1.5rem 0.5rem 1.5rem;
+            box-shadow: 0 4px 20px rgba(35, 32, 70, 0.08);
+            border: 2px solid var(--gold-400);
+            backdrop-filter: blur(10px);
+            color: var(--moon-silver);
+        }
+        .instruction-list {
+            list-style: none;
+            counter-reset: step-counter;
+            margin-bottom: 2rem;
+        }
+        .instruction-list li {
+            margin-bottom: 1rem;
+            padding: 1rem;
+            background: rgba(55, 48, 163, 0.13);
+            border-radius: 0.75rem;
+            border-left: 4px solid var(--gold-400);
+            position: relative;
+            counter-increment: step-counter;
+            color: var(--moon-silver);
+            font-weight: 500;
+        }
+        .instruction-list li::before {
+            content: counter(step-counter);
+            position: absolute;
+            left: -15px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: var(--gold-400);
+            color: var(--indigo-900);
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+        .exercise-timer {
+            background: linear-gradient(135deg, var(--indigo-700), var(--navy-800));
+            color: var(--moon-silver);
+            padding: 2.5rem;
+            border-radius: 1.5rem 0.5rem 1.5rem 0.5rem;
+            text-align: center;
+            box-shadow: 0 4px 20px rgba(35, 32, 70, 0.13);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 2rem;
+        }
+        .timer-title {
+            font-size: 1.5rem;
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+            font-family: var(--font-secondary);
+            color: var(--gold-400);
+            letter-spacing: 0.5px;
+        }
+        .timer-display {
+            font-size: 3rem;
+            font-weight: 900;
+            margin-bottom: 0.5rem;
+            font-family: var(--font-secondary);
+            letter-spacing: 2px;
+            color: var(--gold-400);
+            text-shadow: 0 2px 16px rgba(0,0,0,0.18);
+        }
+        .timer-status {
+            font-size: 1.1rem;
+            margin-bottom: 1.5rem;
+            color: var(--gold-400);
+            font-weight: 600;
+        }
+        .timer-controls {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            margin-bottom: 2rem;
+            width: 100%;
+        }
+        .timer-btn {
+            padding: 0.9rem 2rem;
+            background: var(--indigo-700);
+            color: var(--moon-silver);
+            border: none;
+            border-radius: 0.8rem;
+            font-weight: 700;
+            font-size: 1.05rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-family: inherit;
+            box-shadow: 0 2px 12px rgba(55,48,163,0.10);
+            display: flex;
+            align-items: center;
+            gap: 0.7rem;
+        }
+        .timer-btn:active {
+            transform: scale(0.97);
+        }
+        .timer-btn:hover:not(:disabled) {
+            background: var(--gold-400);
+            color: var(--indigo-900);
+        }
+        .timer-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+        .progress-bar {
+            width: 100%;
+            height: 12px;
+            background: rgba(55, 48, 163, 0.18);
+            border-radius: 6px;
+            overflow: hidden;
+            margin-bottom: 1.5rem;
+        }
+        .progress-fill {
+            height: 100%;
+            background: var(--gold-400);
+            width: 0%;
+            transition: width 1s linear;
+        }
+        .timer-recommend {
+            font-size: 1rem;
+            color: var(--gold-400);
+            margin-top: 1.5rem;
+            opacity: 0.95;
+            font-weight: 500;
+        }
+        @media (max-width: 768px) {
+            .exercise-content {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+            .timer-display {
+                font-size: 2rem;
+            }
+            .timer-btn {
+                font-size: 0.95rem;
+                padding: 0.8rem 1.3rem;
+            }
+            .timer-controls {
+                flex-direction: column;
+                gap: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="nav">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <h1>⭐ Ultimate Sleep Preparation</h1>
+                <p>Sleep & Relaxation Exercise</p>
+            </div>
+            <div class="nav-actions">
+                <button onclick="history.back()" class="nav-btn secondary">← Back</button>
+                <a href="index.html" class="nav-btn">🏠 Return Home</a>
+            </div>
+        </div>
+    </nav>
+    <main class="main-content">
+        <section class="exercise-header">
+            <div class="star-animation"></div>
+            <h1 class="exercise-title">⭐ Ultimate Sleep Preparation</h1>
+            <p class="exercise-subtitle">
+                A comprehensive bedtime routine combining gentle breathing, stretching, and meditation for the ultimate sleep preparation.
+            </p>
+        </section>
+        <section class="prep-visual">
+            <h2 class="section-title">⭐ Sleep Prep Sequence</h2>
+            <div class="prep-sequence">
+                <div class="prep-step" id="step1">
+                    <div class="prep-step-icon">🫁</div>
+                    <div class="prep-step-name">Calming Breaths</div>
+                </div>
+                <div class="prep-step" id="step2">
+                    <div class="prep-step-icon">🧘‍♀️</div>
+                    <div class="prep-step-name">Gentle Stretches</div>
+                </div>
+                <div class="prep-step" id="step3">
+                    <div class="prep-step-icon">🌊</div>
+                    <div class="prep-step-name">Spinal Waves</div>
+                </div>
+                <div class="prep-step" id="step4">
+                    <div class="prep-step-icon">👁️</div>
+                    <div class="prep-step-name">Body Scan</div>
+                </div>
+                <div class="prep-step" id="step5">
+                    <div class="prep-step-icon">🌠</div>
+                    <div class="prep-step-name">Gratitude Visualization</div>
+                </div>
+                <div class="prep-step" id="step6">
+                    <div class="prep-step-icon">😴</div>
+                    <div class="prep-step-name">Final Relaxation</div>
+                </div>
+            </div>
+            <p style="color: var(--moon-silver); margin-top: 1.5rem; font-size: 1.2rem; font-weight: 700; text-align: center; background: rgba(55, 48, 163, 0.13); padding: 1rem; border-radius: 1rem; border: 2px solid var(--gold-400);">
+                <strong style="color: var(--gold-400);">Current Focus:</strong> <span id="currentFocus" style="color: var(--moon-silver);">Preparing for the ultimate sleep routine...</span>
+            </p>
+        </section>
+        <div class="exercise-content">
+            <div class="exercise-instructions">
+                <h2 class="section-title">⭐ Sleep Prep Steps</h2>
+                <ol class="instruction-list">
+                    <li>Begin with slow, calming breaths. Inhale for 4, hold for 4, exhale for 6. Repeat several times.</li>
+                    <li>Move into gentle stretches: neck rolls, shoulder rolls, and a gentle forward fold.</li>
+                    <li>Flow through gentle spinal waves, arching and rounding your back with your breath.</li>
+                    <li>Practice a body scan: bring awareness to each part of your body, relaxing as you go.</li>
+                    <li>Visualize three things you are grateful for, then imagine a peaceful sleep sanctuary.</li>
+                    <li>Finish with a few deep breaths, letting your body and mind fully relax.</li>
+                </ol>
+                <div style="background: rgba(55,48,163,0.13); padding: 1.5rem; border-radius: 1rem; border-left: 4px solid var(--gold-400); color: var(--moon-silver); font-weight: 500;">
+                    <strong style="color: var(--gold-400);">⭐ Sleep Tip:</strong> Move slowly and mindfully. Let your breath and gratitude guide you into deep, restorative sleep.
+                </div>
+            </div>
+            <div class="exercise-timer">
+                <h2 class="timer-title">⏰ Sleep Prep Timer</h2>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+                <div class="timer-display" id="timerDisplay">20:00</div>
+                <div class="timer-status" id="timerStatus">Ready for the ultimate sleep routine...</div>
+                <div class="timer-controls">
+                    <button class="timer-btn" id="startBtn" onclick="startPrep()">
+                        <span>⭐</span> Begin Routine
+                    </button>
+                    <button class="timer-btn" id="pauseBtn" onclick="pauseTimer()" disabled>
+                        <span>⏸️</span> Pause
+                    </button>
+                    <button class="timer-btn" id="resetBtn" onclick="resetTimer()">
+                        <span>🔄</span> Reset
+                    </button>
+                </div>
+                <div class="timer-recommend">
+                    Recommended: 20 minutes for a complete sleep preparation
+                </div>
+            </div>
+        </div>
+    </main>
+    <script>
+        let timerInterval;
+        let prepInterval;
+        let timeRemaining = 1200; // 20 minutes
+        let totalTime = 1200;
+        let isPaused = false;
+        let isPreparing = false;
+        let currentStep = 0;
+        const prepSteps = [
+            { id: 'step1', name: 'Calming Breaths', duration: 180000 },
+            { id: 'step2', name: 'Gentle Stretches', duration: 180000 },
+            { id: 'step3', name: 'Spinal Waves', duration: 180000 },
+            { id: 'step4', name: 'Body Scan', duration: 240000 },
+            { id: 'step5', name: 'Gratitude Visualization', duration: 180000 },
+            { id: 'step6', name: 'Final Relaxation', duration: 240000 }
+        ];
+        const timerDisplay = document.getElementById('timerDisplay');
+        const timerStatus = document.getElementById('timerStatus');
+        const startBtn = document.getElementById('startBtn');
+        const pauseBtn = document.getElementById('pauseBtn');
+        const resetBtn = document.getElementById('resetBtn');
+        const progressFill = document.getElementById('progressFill');
+        const currentFocus = document.getElementById('currentFocus');
+        function formatTime(seconds) {
+            const mins = Math.floor(seconds / 60);
+            const secs = seconds % 60;
+            return `${mins}:${secs.toString().padStart(2, '0')}`;
+        }
+        function updateDisplay() {
+            timerDisplay.textContent = formatTime(timeRemaining);
+            const progress = ((totalTime - timeRemaining) / totalTime) * 100;
+            progressFill.style.width = `${progress}%`;
+        }
+        function updatePrepStep(stepIndex) {
+            document.querySelectorAll('.prep-step').forEach(step => {
+                step.classList.remove('active');
+            });
+            const currentStepElement = document.getElementById(`step${stepIndex + 1}`);
+            if (currentStepElement) {
+                currentStepElement.classList.add('active');
+            }
+            const step = prepSteps[stepIndex];
+            if (step) {
+                currentFocus.textContent = `Focusing on: ${step.name}`;
+                timerStatus.textContent = `Focus on ${step.name.toLowerCase()}...`;
+            }
+        }
+        function startPrep() {
+            if (!isPaused) {
+                timerStatus.textContent = "Sleep prep routine started! ⭐";
+                isPreparing = true;
+                currentStep = 0;
+                startPrepSequence();
+            } else {
+                timerStatus.textContent = "Routine resumed!";
+                isPaused = false;
+                isPreparing = true;
+            }
+            startBtn.disabled = true;
+            pauseBtn.disabled = false;
+            timerInterval = setInterval(() => {
+                timeRemaining--;
+                updateDisplay();
+                if (timeRemaining <= 0) {
+                    completeExercise();
+                }
+            }, 1000);
+        }
+        function startPrepSequence() {
+            if (!isPreparing) return;
+            updatePrepStep(currentStep);
+            setTimeout(() => {
+                if (isPreparing) {
+                    currentStep = (currentStep + 1) % prepSteps.length;
+                    startPrepSequence();
+                }
+            }, prepSteps[currentStep].duration);
+        }
+        function pauseTimer() {
+            clearInterval(timerInterval);
+            isPaused = true;
+            isPreparing = false;
+            timerStatus.textContent = "Paused - Resume when ready 😌";
+            startBtn.disabled = false;
+            pauseBtn.disabled = true;
+        }
+        function resetTimer() {
+            clearInterval(timerInterval);
+            timeRemaining = totalTime;
+            isPaused = false;
+            isPreparing = false;
+            currentStep = 0;
+            timerStatus.textContent = "Ready for the ultimate sleep routine...";
+            currentFocus.textContent = "Preparing for the ultimate sleep routine...";
+            document.querySelectorAll('.prep-step').forEach(step => {
+                step.classList.remove('active');
+            });
+            startBtn.disabled = false;
+            pauseBtn.disabled = true;
+            updateDisplay();
+        }
+        function completeExercise() {
+            clearInterval(timerInterval);
+            isPreparing = false;
+            timerStatus.textContent = "⭐ Sleep prep complete! Sweet dreams!";
+            currentFocus.textContent = "Complete relaxation achieved";
+            startBtn.disabled = true;
+            pauseBtn.disabled = true;
+            document.body.style.background = "linear-gradient(135deg, #3730a3, #fde68a)";
+            setTimeout(() => {
+                document.body.style.background = "linear-gradient(135deg, #232046 0%, #1e293b 60%, #fde68a 100%)";
+            }, 3000);
+        }
+        updateDisplay();
+    </script>
+</body>
+</html> 

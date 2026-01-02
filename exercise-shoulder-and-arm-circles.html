@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shoulder & Arm Circles Exercise | Ease & Breathe Energy Boosters</title>
+    
+    <style>
+        /* CSS Custom Properties */
+        :root {
+            --purple-50: #faf5ff;
+            --purple-400: #c084fc;
+            --purple-500: #a855f7;
+            --purple-600: #9333ea;
+            --purple-700: #7c3aed;
+            --blue-400: #60a5fa;
+            --blue-500: #3b82f6;
+            --blue-600: #2563eb;
+            --gray-50: #fafafa;
+            --gray-600: #525252;
+            --gray-700: #404040;
+            --gray-800: #262626;
+            --font-primary: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            --font-secondary: 'Poppins', sans-serif;
+            --container-max-width: 1000px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-primary);
+            line-height: 1.6;
+            color: var(--gray-700);
+            background: linear-gradient(135deg, 
+                #f3e8ff 0%, 
+                #e9d5ff 25%, 
+                #c4b5fd 50%, 
+                #a78bfa 75%, 
+                #8b5cf6 100%);
+            min-height: 100vh;
+        }
+
+        /* Navigation */
+        .nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--purple-400);
+            z-index: 1000;
+            padding: 1rem 0;
+        }
+
+        .nav-container {
+            max-width: var(--container-max-width);
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .nav-logo h1 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--purple-700);
+            font-family: var(--font-secondary);
+        }
+
+        .nav-logo p {
+            font-size: 0.9rem;
+            color: var(--gray-600);
+        }
+
+        .nav-actions {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .nav-btn {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.75rem 1.5rem;
+            background: var(--purple-600);
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            font-family: inherit;
+        }
+
+        .nav-btn:hover {
+            background: var(--purple-700);
+            transform: translateY(-2px);
+        }
+
+        .nav-btn.secondary {
+            background: rgba(255, 255, 255, 0.8);
+            color: var(--gray-700);
+        }
+
+        /* Main Content */
+        .main-content {
+            max-width: var(--container-max-width);
+            margin: 0 auto;
+            padding: 6rem 2rem 4rem;
+        }
+
+        /* Exercise Header */
+        .exercise-header {
+            text-align: center;
+            margin-bottom: 3rem;
+            padding: 3rem 2rem;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 2rem;
+            border: 2px solid var(--purple-500);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .circle-animation {
+            position: absolute;
+            top: 30px;
+            right: 30px;
+            width: 80px;
+            height: 80px;
+            border: 4px solid var(--purple-500);
+            border-radius: 50%;
+            animation: circleRotate 4s linear infinite;
+        }
+
+        .circle-animation::before {
+            content: '';
+            position: absolute;
+            top: -4px;
+            left: 50%;
+            width: 8px;
+            height: 8px;
+            background: var(--purple-600);
+            border-radius: 50%;
+            transform: translateX(-50%);
+        }
+
+        @keyframes circleRotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .exercise-title {
+            font-size: clamp(2.5rem, 5vw, 3.5rem);
+            font-weight: 800;
+            color: var(--gray-800);
+            margin-bottom: 1rem;
+            font-family: var(--font-secondary);
+            position: relative;
+            z-index: 2;
+        }
+
+        .exercise-subtitle {
+            font-size: 1.25rem;
+            color: var(--gray-600);
+            max-width: 600px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Circle Visualization */
+        .circle-demo {
+            background: white;
+            padding: 3rem 2rem;
+            border-radius: 2rem;
+            margin: 3rem 0;
+            text-align: center;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            border: 2px solid var(--purple-400);
+        }
+
+        .shoulder-figure {
+            width: 200px;
+            height: 200px;
+            margin: 2rem auto;
+            position: relative;
+            border: 3px dashed var(--purple-400);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+        }
+
+        .arm-indicator {
+            position: absolute;
+            width: 40px;
+            height: 40px;
+            background: var(--purple-500);
+            border-radius: 50%;
+            top: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: armCircle 3s linear infinite;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+
+        @keyframes armCircle {
+            0% { transform: translateX(-50%) rotate(0deg) translateY(-80px) rotate(0deg); }
+            100% { transform: translateX(-50%) rotate(360deg) translateY(-80px) rotate(-360deg); }
+        }
+
+        .direction-controls {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .direction-btn {
+            padding: 1rem 2rem;
+            background: var(--purple-500);
+            color: white;
+            border: none;
+            border-radius: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1rem;
+        }
+
+        .direction-btn:hover {
+            background: var(--purple-600);
+            transform: translateY(-2px);
+        }
+
+        .direction-btn.active {
+            background: var(--purple-700);
+            box-shadow: 0 4px 15px rgba(168, 85, 247, 0.4);
+        }
+
+        /* Exercise Content */
+        .exercise-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .exercise-instructions {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 1.5rem;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            border: 2px solid var(--purple-400);
+        }
+
+        .exercise-timer {
+            background: linear-gradient(135deg, var(--purple-500), var(--purple-600));
+            color: white;
+            padding: 2.5rem;
+            border-radius: 1.5rem;
+            text-align: center;
+            box-shadow: 0 4px 20px rgba(168, 85, 247, 0.3);
+        }
+
+        .section-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--gray-800);
+            margin-bottom: 1.5rem;
+            font-family: var(--font-secondary);
+        }
+
+        .timer-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            font-family: var(--font-secondary);
+        }
+
+        .instruction-list {
+            list-style: none;
+            counter-reset: step-counter;
+            margin-bottom: 2rem;
+        }
+
+        .instruction-list li {
+            margin-bottom: 1rem;
+            padding: 1rem;
+            background: rgba(168, 85, 247, 0.1);
+            border-radius: 0.75rem;
+            border-left: 4px solid var(--purple-500);
+            position: relative;
+            counter-increment: step-counter;
+        }
+
+        .instruction-list li::before {
+            content: counter(step-counter);
+            position: absolute;
+            left: -15px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: var(--purple-500);
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        /* Timer Display */
+        .timer-display {
+            font-size: 4rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            font-family: var(--font-secondary);
+        }
+
+        .timer-controls {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            margin-bottom: 2rem;
+        }
+
+        .timer-btn {
+            padding: 1rem 2rem;
+            background: white;
+            color: var(--purple-600);
+            border: none;
+            border-radius: 0.75rem;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: inherit;
+        }
+
+        .timer-btn:hover {
+            background: rgba(255, 255, 255, 0.9);
+            transform: translateY(-2px);
+        }
+
+        .timer-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .timer-status {
+            font-size: 1.1rem;
+            margin-bottom: 1rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .exercise-content {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .timer-controls, .direction-controls {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .timer-display {
+                font-size: 3rem;
+            }
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 4px;
+            overflow: hidden;
+            margin-bottom: 1rem;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: white;
+            width: 0%;
+            transition: width 1s linear;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="nav">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <h1>🔄 Shoulder & Arm Circles</h1>
+                <p>Dynamic Stretch Exercise</p>
+            </div>
+            <div class="nav-actions">
+                <button onclick="history.back()" class="nav-btn secondary">← Back</button>
+                <a href="index.html" class="nav-btn">🏠 Return Home</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Exercise Header -->
+        <section class="exercise-header">
+            <div class="circle-animation"></div>
+            <h1 class="exercise-title">🔄 Shoulder & Arm Circles</h1>
+            <p class="exercise-subtitle">
+                Large, sweeping circles with your arms and shoulders to wake up your upper body and increase energy flow.
+            </p>
+        </section>
+
+        <!-- Circle Demonstration -->
+        <section class="circle-demo">
+            <h2 class="section-title">🎯 Follow the Movement</h2>
+            <div class="shoulder-figure" id="shoulderFigure">
+                <div class="arm-indicator" id="armIndicator">💪</div>
+                <span style="font-size: 4rem;">🧘‍♀️</span>
+            </div>
+            
+            <div class="direction-controls">
+                <button class="direction-btn active" id="forwardBtn" onclick="setDirection('forward')">
+                    ⬆️ Forward Circles
+                </button>
+                <button class="direction-btn" id="backwardBtn" onclick="setDirection('backward')">
+                    ⬇️ Backward Circles
+                </button>
+            </div>
+            
+            <p style="color: var(--gray-600); margin-top: 1rem;">
+                <strong>Current:</strong> <span id="directionText">Forward shoulder circles</span>
+            </p>
+        </section>
+
+        <!-- Exercise Content -->
+        <div class="exercise-content">
+            <!-- Instructions -->
+            <div class="exercise-instructions">
+                <h2 class="section-title">🔄 Circle Technique</h2>
+                <ol class="instruction-list">
+                    <li>Sit tall with feet flat on floor, arms relaxed at your sides.</li>
+                    <li>Start with small shoulder rolls - up, back, down, forward.</li>
+                    <li>Gradually make circles larger, engaging your whole shoulder.</li>
+                    <li>Add arm circles - start small, grow to large sweeping motions.</li>
+                    <li>Switch directions every 30 seconds for balanced movement.</li>
+                    <li>Focus on smooth, controlled circles - no rushing!</li>
+                </ol>
+
+                <div style="background: #f3e8ff; padding: 1.5rem; border-radius: 1rem; border-left: 4px solid var(--purple-500);">
+                    <strong>🎯 Pro Tip:</strong> Imagine you're painting big circles in the air with your fingertips. Keep movements smooth and rhythmic.
+                </div>
+            </div>
+
+            <!-- Timer -->
+            <div class="exercise-timer">
+                <h2 class="timer-title">⏱️ Circle Timer</h2>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+                <div class="timer-display" id="timerDisplay">3:00</div>
+                <div class="timer-status" id="timerStatus">Ready to circle!</div>
+                <div class="timer-controls">
+                    <button class="timer-btn" id="startBtn" onclick="startCircles()">🔄 Start Circles</button>
+                    <button class="timer-btn" id="pauseBtn" onclick="pauseTimer()" disabled>⏸️ Pause</button>
+                    <button class="timer-btn" id="resetBtn" onclick="resetTimer()">🔄 Reset</button>
+                </div>
+                <p style="font-size: 0.9rem; opacity: 0.9;">Recommended: 2-3 minutes of circular movement</p>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        let timerInterval;
+        let directionInterval;
+        let timeRemaining = 180; // 3 minutes
+        let totalTime = 180;
+        let isPaused = false;
+        let isCircling = false;
+        let currentDirection = 'forward';
+
+        const timerDisplay = document.getElementById('timerDisplay');
+        const timerStatus = document.getElementById('timerStatus');
+        const startBtn = document.getElementById('startBtn');
+        const pauseBtn = document.getElementById('pauseBtn');
+        const resetBtn = document.getElementById('resetBtn');
+        const progressFill = document.getElementById('progressFill');
+        const armIndicator = document.getElementById('armIndicator');
+        const directionText = document.getElementById('directionText');
+
+        function formatTime(seconds) {
+            const mins = Math.floor(seconds / 60);
+            const secs = seconds % 60;
+            return `${mins}:${secs.toString().padStart(2, '0')}`;
+        }
+
+        function updateDisplay() {
+            timerDisplay.textContent = formatTime(timeRemaining);
+            const progress = ((totalTime - timeRemaining) / totalTime) * 100;
+            progressFill.style.width = `${progress}%`;
+        }
+
+        function setDirection(direction) {
+            currentDirection = direction;
+            
+            // Update button styles
+            document.querySelectorAll('.direction-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            
+            if (direction === 'forward') {
+                document.getElementById('forwardBtn').classList.add('active');
+                directionText.textContent = 'Forward shoulder circles';
+                armIndicator.style.animation = 'armCircle 3s linear infinite';
+            } else {
+                document.getElementById('backwardBtn').classList.add('active');
+                directionText.textContent = 'Backward shoulder circles';
+                armIndicator.style.animation = 'armCircle 3s linear infinite reverse';
+            }
+        }
+
+        function startCircles() {
+            if (!isPaused) {
+                timerStatus.textContent = "Great! Keep those shoulders moving! 🔄";
+                isCircling = true;
+                startDirectionSwitching();
+            } else {
+                timerStatus.textContent = "Circles resumed! 💪";
+                isPaused = false;
+                isCircling = true;
+            }
+
+            startBtn.disabled = true;
+            pauseBtn.disabled = false;
+
+            timerInterval = setInterval(() => {
+                timeRemaining--;
+                updateDisplay();
+
+                if (timeRemaining <= 0) {
+                    completeExercise();
+                }
+            }, 1000);
+        }
+
+        function startDirectionSwitching() {
+            // Auto-switch direction every 30 seconds
+            directionInterval = setInterval(() => {
+                if (isCircling) {
+                    const newDirection = currentDirection === 'forward' ? 'backward' : 'forward';
+                    setDirection(newDirection);
+                    timerStatus.textContent = `Switched to ${newDirection} circles! 🔄`;
+                }
+            }, 30000);
+        }
+
+        function pauseTimer() {
+            clearInterval(timerInterval);
+            clearInterval(directionInterval);
+            isPaused = true;
+            isCircling = false;
+            timerStatus.textContent = "Paused - Rest your shoulders 😌";
+            startBtn.disabled = false;
+            pauseBtn.disabled = true;
+        }
+
+        function resetTimer() {
+            clearInterval(timerInterval);
+            clearInterval(directionInterval);
+            timeRemaining = totalTime;
+            isPaused = false;
+            isCircling = false;
+            timerStatus.textContent = "Ready to circle!";
+            setDirection('forward');
+            startBtn.disabled = false;
+            pauseBtn.disabled = true;
+            updateDisplay();
+        }
+
+        function completeExercise() {
+            clearInterval(timerInterval);
+            clearInterval(directionInterval);
+            isCircling = false;
+            timerStatus.textContent = "🎉 Excellent work! Your shoulders feel amazing! ✨";
+            startBtn.disabled = true;
+            pauseBtn.disabled = true;
+            
+            // Celebration effect
+            document.body.style.background = "linear-gradient(135deg, #a855f7, #7c3aed)";
+            setTimeout(() => {
+                document.body.style.background = "linear-gradient(135deg, #f3e8ff 0%, #e9d5ff 25%, #c4b5fd 50%, #a78bfa 75%, #8b5cf6 100%)";
+            }, 3000);
+        }
+
+        // Initialize display
+        updateDisplay();
+        setDirection('forward');
+    </script>
+</body>
+</html> 

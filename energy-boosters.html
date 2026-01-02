@@ -1,0 +1,959 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Energy Boosters - Chair Yoga Exercises | Ease & Breathe</title>
+    
+    <style>
+        /* CSS Custom Properties */
+        :root {
+            /* Primary Colors - Soft Greens */
+            --sage-50: #f8faf8;
+            --sage-100: #e8f5e8;
+            --sage-200: #d1ead1;
+            --sage-300: #a3d5a3;
+            --sage-400: #72c272;
+            --sage-500: #4ade80;
+            --sage-600: #22c55e;
+            --sage-700: #16a34a;
+            --sage-800: #15803d;
+            --sage-900: #14532d;
+
+            /* Neutral Colors - Warm Grays */
+            --gray-50: #fafafa;
+            --gray-100: #f5f5f5;
+            --gray-200: #e5e5e5;
+            --gray-300: #d4d4d4;
+            --gray-400: #a3a3a3;
+            --gray-500: #737373;
+            --gray-600: #525252;
+            --gray-700: #404040;
+            --gray-800: #262626;
+            --gray-900: #171717;
+
+            /* Typography */
+            --font-primary: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            --font-secondary: 'Poppins', sans-serif;
+            --container-max-width: 1200px;
+        }
+
+        /* Global Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-primary);
+            line-height: 1.6;
+            color: var(--gray-700);
+            background: linear-gradient(135deg, 
+                var(--sage-50) 0%, 
+                var(--gray-50) 25%, 
+                var(--sage-50) 50%, 
+                var(--gray-50) 75%, 
+                var(--sage-50) 100%);
+            min-height: 100vh;
+        }
+
+        /* Navigation Styles */
+        .nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--sage-200);
+            z-index: 1000;
+            padding: 1rem 0;
+        }
+
+        .nav-container {
+            max-width: var(--container-max-width);
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .nav-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .nav-logo {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .nav-logo-image {
+            width: 50px;
+            height: 50px;
+            object-fit: contain;
+        }
+
+        .nav-logo-text h1 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--sage-700);
+            font-family: var(--font-secondary);
+        }
+
+        .nav-logo-text p {
+            font-size: 0.9rem;
+            color: var(--gray-500);
+        }
+
+        .auth-btn {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.75rem 1.5rem;
+            background: var(--sage-600);
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .auth-btn:hover {
+            background: var(--sage-700);
+            transform: translateY(-2px);
+        }
+
+        /* Hero Section */
+        .energy-hero {
+            background: linear-gradient(135deg, 
+                rgba(255, 193, 7, 0.1) 0%,
+                rgba(255, 152, 0, 0.1) 25%,
+                rgba(34, 197, 94, 0.1) 50%,
+                rgba(59, 130, 246, 0.1) 75%,
+                rgba(168, 85, 247, 0.1) 100%);
+            padding: 8rem 2rem 4rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            margin-top: 70px;
+        }
+        
+        .energy-hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255, 193, 7, 0.1) 0%, transparent 70%);
+            animation: energyPulse 4s ease-in-out infinite;
+        }
+        
+        @keyframes energyPulse {
+            0%, 100% { transform: scale(1) rotate(0deg); opacity: 0.3; }
+            50% { transform: scale(1.1) rotate(180deg); opacity: 0.6; }
+        }
+        
+        .energy-title {
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            font-weight: 800;
+            background: linear-gradient(135deg, #ff6b35, #f7931e, #22c55e, #3b82f6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 1rem;
+            position: relative;
+            z-index: 2;
+            font-family: var(--font-secondary);
+        }
+        
+        .energy-subtitle {
+            font-size: 1.25rem;
+            color: var(--gray-600);
+            max-width: 600px;
+            margin: 0 auto 2rem;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .energy-stats {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-top: 2rem;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .energy-stat {
+            text-align: center;
+            padding: 1.5rem;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 1rem;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(34, 197, 94, 0.2);
+            min-width: 120px;
+        }
+        
+        .energy-stat-number {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--sage-600);
+            font-family: var(--font-secondary);
+        }
+        
+        .energy-stat-label {
+            font-size: 0.9rem;
+            color: var(--gray-600);
+            margin-top: 0.5rem;
+        }
+
+        /* Main Content */
+        .main-content {
+            max-width: var(--container-max-width);
+            margin: 0 auto;
+            padding: 4rem 2rem;
+        }
+
+        .intro-section {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .intro-title {
+            font-size: 2.5rem;
+            color: var(--gray-800);
+            margin-bottom: 1rem;
+            font-family: var(--font-secondary);
+            font-weight: 700;
+        }
+
+        .intro-description {
+            max-width: 700px;
+            margin: 0 auto;
+            color: var(--gray-600);
+            line-height: 1.8;
+            font-size: 1.1rem;
+        }
+        
+        .exercise-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+            gap: 2rem;
+            margin: 4rem 0;
+        }
+        
+        .exercise-card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 1.5rem;
+            padding: 2rem;
+            border: 2px solid rgba(255, 193, 7, 0.3);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+        }
+        
+        .exercise-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 193, 7, 0.1), transparent);
+            transition: left 0.6s ease;
+        }
+        
+        .exercise-card:hover {
+            transform: translateY(-8px);
+            border-color: rgba(255, 152, 0, 0.5);
+            box-shadow: 0 12px 40px rgba(255, 152, 0, 0.15);
+        }
+        
+        .exercise-card:hover::before {
+            left: 100%;
+        }
+        
+        .exercise-type {
+            display: inline-block;
+            background: linear-gradient(135deg, #fbbf24, #f59e0b);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 2rem;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .exercise-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--gray-800);
+            margin-bottom: 1rem;
+            font-family: var(--font-secondary);
+        }
+        
+        .exercise-description {
+            color: var(--gray-600);
+            line-height: 1.7;
+            margin-bottom: 1.5rem;
+            font-size: 1rem;
+        }
+        
+        .exercise-details {
+            display: flex;
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .exercise-detail {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.9rem;
+            color: var(--gray-500);
+            background: var(--gray-50);
+            padding: 0.5rem 1rem;
+            border-radius: 1rem;
+        }
+        
+
+        
+        .start-exercise-btn {
+            width: 100%;
+            background: linear-gradient(135deg, #22c55e, #16a34a);
+            color: white;
+            border: none;
+            padding: 1rem;
+            border-radius: 1rem;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: inherit;
+        }
+        
+        .start-exercise-btn:hover {
+            background: linear-gradient(135deg, #16a34a, #15803d);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 25px rgba(34, 197, 94, 0.4);
+        }
+        
+        .tips-section {
+            background: linear-gradient(135deg, rgba(34, 197, 94, 0.05), rgba(59, 130, 246, 0.05));
+            padding: 4rem 2rem;
+            border-radius: 2rem;
+            margin: 4rem 0;
+            border: 1px solid rgba(34, 197, 94, 0.15);
+        }
+        
+        .tips-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--sage-700);
+            text-align: center;
+            margin-bottom: 3rem;
+            font-family: var(--font-secondary);
+        }
+        
+        .tips-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        
+        .tip-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 1rem;
+            border-left: 4px solid var(--sage-500);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease;
+        }
+
+        .tip-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .tip-icon {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            display: block;
+        }
+        
+        .tip-title {
+            font-weight: 700;
+            color: var(--gray-800);
+            margin-bottom: 0.75rem;
+            font-size: 1.1rem;
+            font-family: var(--font-secondary);
+        }
+        
+        .tip-text {
+            color: var(--gray-600);
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        /* Footer */
+        .footer {
+            background: linear-gradient(135deg, var(--sage-800), var(--sage-900));
+            color: white;
+            padding: 3rem 2rem 2rem;
+            margin-top: 4rem;
+        }
+
+        .footer-container {
+            max-width: var(--container-max-width);
+            margin: 0 auto;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h4 {
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+            color: var(--sage-100);
+            font-family: var(--font-secondary);
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-links a {
+            color: var(--sage-200);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: white;
+        }
+
+        .footer-description {
+            color: var(--sage-200);
+            margin: 1rem 0;
+            line-height: 1.6;
+        }
+
+        .newsletter-form {
+            display: flex;
+            gap: 0.5rem;
+            margin-top: 1rem;
+        }
+
+        .newsletter-input {
+            flex: 1;
+            padding: 0.75rem;
+            border: none;
+            border-radius: 0.5rem;
+            font-size: 0.9rem;
+        }
+
+        .newsletter-btn {
+            background: var(--sage-600);
+            color: white;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 0.5rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+
+        .newsletter-btn:hover {
+            background: var(--sage-500);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .energy-title {
+                font-size: 2.5rem;
+            }
+            
+            .energy-stats {
+                flex-direction: column;
+                align-items: center;
+                gap: 1rem;
+            }
+            
+            .exercise-grid {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+            
+            .exercise-details {
+                flex-direction: column;
+                gap: 0.75rem;
+            }
+
+            .nav-content {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .tips-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .newsletter-form {
+                flex-direction: column;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .energy-hero {
+                padding: 6rem 1rem 3rem;
+            }
+
+            .main-content {
+                padding: 2rem 1rem;
+            }
+
+            .exercise-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .tips-section {
+                padding: 2rem 1rem;
+            }
+        }
+
+        /* Animation for page load */
+        .animate-in {
+            opacity: 0;
+            transform: translateY(20px);
+            animation: slideInUp 0.8s ease forwards;
+        }
+
+        @keyframes slideInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Modal Styles */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.8);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 10000;
+            padding: 1rem;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 1.5rem;
+            max-width: 500px;
+            width: 100%;
+            text-align: center;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+
+        .modal-content h3 {
+            color: var(--sage-700);
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+            font-family: var(--font-secondary);
+        }
+
+        .modal-content p {
+            color: var(--gray-600);
+            margin-bottom: 2rem;
+            line-height: 1.6;
+        }
+
+        .modal-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+        }
+
+        .modal-btn {
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 0.75rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: inherit;
+        }
+
+        .modal-btn-primary {
+            background: var(--sage-600);
+            color: white;
+        }
+
+        .modal-btn-primary:hover {
+            background: var(--sage-700);
+            transform: translateY(-2px);
+        }
+
+        .modal-btn-secondary {
+            background: var(--gray-200);
+            color: var(--gray-700);
+        }
+
+        .modal-btn-secondary:hover {
+            background: var(--gray-300);
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="nav">
+        <div class="nav-container">
+            <div class="nav-content">
+                <div class="nav-logo">
+                    <img src="Images/CYLogo.png" alt="Ease & Breathe" class="nav-logo-image">
+                    <div class="nav-logo-text">
+                        <h1>Ease & Breathe</h1>
+                        <p>Gentle Chair Yoga</p>
+                    </div>
+                </div>
+                <div class="nav-actions">
+                    <button onclick="history.back()" class="auth-btn" style="background: var(--gray-200); color: var(--gray-700); border: none; cursor: pointer;">
+                        <span class="auth-icon">←</span>
+                        <span class="auth-text">Back</span>
+                    </button>
+                    <a href="index.html" class="auth-btn">
+                        <span class="auth-icon">🏠</span>
+                        <span class="auth-text">Home</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Energy Hero Section -->
+    <section class="energy-hero">
+        <h1 class="energy-title">⚡ Energy Boosters</h1>
+        <p class="energy-subtitle">
+            Wake up your body and refresh your mind with these energizing chair exercises! 
+            Perfect for mid-day slumps, morning wake-ups, or anytime you need a natural burst of energy.
+        </p>
+        
+        <div class="energy-stats">
+            <div class="energy-stat">
+                <div class="energy-stat-number">8</div>
+                <div class="energy-stat-label">Energizing Exercises</div>
+            </div>
+            <div class="energy-stat">
+                <div class="energy-stat-number">15-30</div>
+                <div class="energy-stat-label">Minutes Total</div>
+            </div>
+            <div class="energy-stat">
+                <div class="energy-stat-number">All</div>
+                <div class="energy-stat-label">Fitness Levels</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Introduction -->
+        <div class="intro-section animate-in">
+            <h2 class="intro-title">Why Energy Boosters Work</h2>
+            <p class="intro-description">
+                These gentle movements increase blood circulation, activate your nervous system, and release natural endorphins. 
+                They're designed to be simple, safe, and effective - giving you sustained energy without strain.
+            </p>
+        </div>
+
+        <!-- Exercise Grid -->
+        <div class="exercise-grid">
+            <!-- Light Cardio Exercises -->
+            <div class="exercise-card animate-in" style="animation-delay: 0.1s;">
+                <span class="exercise-type">Light Cardio</span>
+                <h3 class="exercise-title">Seated Marching</h3>
+                <p class="exercise-description">
+                    Lift your knees alternately while seated, swinging your arms gently. This simple movement gets your heart pumping and blood flowing throughout your body.
+                </p>
+                <div class="exercise-details">
+                    <div class="exercise-detail">
+                        <span>⏱️</span>
+                        <span>2-3 minutes</span>
+                    </div>
+                    <div class="exercise-detail">
+                        <span>🔥</span>
+                        <span>Low intensity</span>
+                    </div>
+                </div>
+                <button class="start-exercise-btn" onclick="startExercise('Seated Marching')">Start Exercise</button>
+            </div>
+
+            <div class="exercise-card animate-in" style="animation-delay: 0.2s;">
+                <span class="exercise-type">Light Cardio</span>
+                <h3 class="exercise-title">Chair Dancing</h3>
+                <p class="exercise-description">
+                    Move your upper body to an imaginary rhythm, swaying side to side and moving your arms. Let loose and have fun while energizing your entire system!
+                </p>
+                <div class="exercise-details">
+                    <div class="exercise-detail">
+                        <span>⏱️</span>
+                        <span>3-5 minutes</span>
+                    </div>
+                    <div class="exercise-detail">
+                        <span>🎵</span>
+                        <span>Add music!</span>
+                    </div>
+                </div>
+                <button class="start-exercise-btn" onclick="startExercise('Chair Dancing')">Start Exercise</button>
+            </div>
+
+            <!-- Dynamic Stretches -->
+            <div class="exercise-card animate-in" style="animation-delay: 0.3s;">
+                <span class="exercise-type">Dynamic Stretch</span>
+                <h3 class="exercise-title">Seated Sun Salutation</h3>
+                <p class="exercise-description">
+                    A flowing sequence of arm movements that stretch your entire upper body while energizing your spine. Breathe deeply as you move through each position.
+                </p>
+                <div class="exercise-details">
+                    <div class="exercise-detail">
+                        <span>⏱️</span>
+                        <span>5 minutes</span>
+                    </div>
+                    <div class="exercise-detail">
+                        <span>🧘‍♀️</span>
+                        <span>Mind-body</span>
+                    </div>
+                </div>
+                <button class="start-exercise-btn" onclick="startExercise('Seated Sun Salutation')">Start Exercise</button>
+            </div>
+
+            <div class="exercise-card animate-in" style="animation-delay: 0.4s;">
+                <span class="exercise-type">Dynamic Stretch</span>
+                <h3 class="exercise-title">Shoulder & Arm Circles</h3>
+                <p class="exercise-description">
+                    Large, sweeping circles with your arms and shoulders to wake up your upper body. Start small and gradually make bigger circles to increase energy flow.
+                </p>
+                <div class="exercise-details">
+                    <div class="exercise-detail">
+                        <span>⏱️</span>
+                        <span>2-3 minutes</span>
+                    </div>
+                    <div class="exercise-detail">
+                        <span>💪</span>
+                        <span>Upper body</span>
+                    </div>
+                </div>
+                <button class="start-exercise-btn" onclick="startExercise('Shoulder & Arm Circles')">Start Exercise</button>
+            </div>
+
+            <div class="exercise-card animate-in" style="animation-delay: 0.5s;">
+                <span class="exercise-type">Dynamic Stretch</span>
+                <h3 class="exercise-title">Seated Spinal Twist</h3>
+                <p class="exercise-description">
+                    Gentle rotation from side to side, engaging your core and energizing your spine. Feel the energy flow through your entire torso with each twist.
+                </p>
+                <div class="exercise-details">
+                    <div class="exercise-detail">
+                        <span>⏱️</span>
+                        <span>3-4 minutes</span>
+                    </div>
+                    <div class="exercise-detail">
+                        <span>🌀</span>
+                        <span>Core activation</span>
+                    </div>
+                </div>
+                <button class="start-exercise-btn" onclick="startExercise('Seated Spinal Twist')">Start Exercise</button>
+            </div>
+
+            <!-- Breathing Techniques -->
+            <div class="exercise-card animate-in" style="animation-delay: 0.6s;">
+                <span class="exercise-type">Breathing</span>
+                <h3 class="exercise-title">Energizing Breath</h3>
+                <p class="exercise-description">
+                    Quick, shallow breaths followed by deep inhales to oxygenate your blood and instantly boost alertness. Also known as "Breath of Fire" in yoga.
+                </p>
+                <div class="exercise-details">
+                    <div class="exercise-detail">
+                        <span>⏱️</span>
+                        <span>1-2 minutes</span>
+                    </div>
+                    <div class="exercise-detail">
+                        <span>🫁</span>
+                        <span>High energy</span>
+                    </div>
+                </div>
+                <button class="start-exercise-btn" onclick="startExercise('Energizing Breath')">Start Exercise</button>
+            </div>
+
+            <div class="exercise-card animate-in" style="animation-delay: 0.7s;">
+                <span class="exercise-type">Breathing</span>
+                <h3 class="exercise-title">Morning Breath Sequence</h3>
+                <p class="exercise-description">
+                    A series of deep breaths with arm movements to fully oxygenate your body and wake up your mind. Perfect way to start your day feeling refreshed.
+                </p>
+                <div class="exercise-details">
+                    <div class="exercise-detail">
+                        <span>⏱️</span>
+                        <span>3-5 minutes</span>
+                    </div>
+                    <div class="exercise-detail">
+                        <span>☀️</span>
+                        <span>Morning perfect</span>
+                    </div>
+                </div>
+                <button class="start-exercise-btn" onclick="startExercise('Morning Breath Sequence')">Start Exercise</button>
+            </div>
+
+            <div class="exercise-card animate-in" style="animation-delay: 0.8s;">
+                <span class="exercise-type">Full Body</span>
+                <h3 class="exercise-title">Quick Energy Reset</h3>
+                <p class="exercise-description">
+                    A 5-minute combination of gentle movements, stretches, and breathing designed to reset your energy levels and mental clarity in minutes.
+                </p>
+                <div class="exercise-details">
+                    <div class="exercise-detail">
+                        <span>⏱️</span>
+                        <span>5 minutes</span>
+                    </div>
+                    <div class="exercise-detail">
+                        <span>⚡</span>
+                        <span>Complete routine</span>
+                    </div>
+                </div>
+                <button class="start-exercise-btn" onclick="startExercise('Quick Energy Reset')">Start Exercise</button>
+            </div>
+        </div>
+
+        <!-- Tips Section -->
+        <div class="tips-section animate-in" style="animation-delay: 0.9s;">
+            <h2 class="tips-title">💡 Energy Boosting Tips</h2>
+            <div class="tips-grid">
+                <div class="tip-card">
+                    <div class="tip-icon">☀️</div>
+                    <div class="tip-title">Best Times to Practice</div>
+                    <div class="tip-text">Morning (7-9 AM), mid-afternoon (2-4 PM), or whenever you feel sluggish. Avoid right before bedtime.</div>
+                </div>
+                <div class="tip-card">
+                    <div class="tip-icon">💧</div>
+                    <div class="tip-title">Stay Hydrated</div>
+                    <div class="tip-text">Drink water before and after your energy session. Dehydration is a major cause of fatigue and low energy.</div>
+                </div>
+                <div class="tip-card">
+                    <div class="tip-icon">🎵</div>
+                    <div class="tip-title">Add Music</div>
+                    <div class="tip-text">Upbeat, positive music can enhance the energizing effects of these exercises and make them more enjoyable.</div>
+                </div>
+                <div class="tip-card">
+                    <div class="tip-icon">🌱</div>
+                    <div class="tip-title">Start Small</div>
+                    <div class="tip-text">Begin with 2-3 exercises and gradually build up. Consistency is more important than duration.</div>
+                </div>
+                <div class="tip-card">
+                    <div class="tip-icon">🧘‍♀️</div>
+                    <div class="tip-title">Mind-Body Connection</div>
+                    <div class="tip-text">Focus on how the movements make you feel. Notice the energy building throughout your body.</div>
+                </div>
+                <div class="tip-card">
+                    <div class="tip-icon">⚠️</div>
+                    <div class="tip-title">Listen to Your Body</div>
+                    <div class="tip-text">If you feel dizzy or uncomfortable, slow down or take a break. These exercises should feel energizing, not exhausting.</div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>Ease & Breathe</h4>
+                    <p class="footer-description">
+                        Energize your day with gentle, accessible exercises designed for everyone.
+                    </p>
+                </div>
+                <div class="footer-section">
+                    <h4>More Exercises</h4>
+                    <ul class="footer-links">
+                        <li><a href="index.html#exercises">All Categories</a></li>
+                        <li><a href="#">Sleep & Relaxation</a></li>
+                        <li><a href="#">Pain Relief</a></li>
+                        <li><a href="#">Flexibility</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Support</h4>
+                    <ul class="footer-links">
+                        <li><a href="index.html#community">Community</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Stay Energized</h4>
+                    <p>Join our community for daily energy tips and new exercises.</p>
+                    <div class="newsletter-form">
+                        <input type="email" placeholder="Enter your email" class="newsletter-input">
+                        <button class="newsletter-btn">Subscribe</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Exercise interaction - Navigate to individual exercise pages in same tab
+        function startExercise(exerciseName) {
+            // Create URL-friendly exercise name
+            const exerciseUrl = exerciseName.toLowerCase()
+                .replace(/&/g, 'and')
+                .replace(/[^a-z0-9]+/g, '-')
+                .replace(/-+/g, '-')
+                .replace(/^-|-$/g, '');
+            
+            // Navigate to exercise page in same tab
+            window.location.href = `exercise-${exerciseUrl}.html`;
+        }
+        
+        // Smooth animations on load
+        document.addEventListener('DOMContentLoaded', function() {
+            // Add staggered animation classes
+            const animateElements = document.querySelectorAll('.animate-in');
+            animateElements.forEach((element, index) => {
+                element.style.animationDelay = `${index * 0.1}s`;
+            });
+        });
+
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html> 

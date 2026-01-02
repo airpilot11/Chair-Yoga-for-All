@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Core Strength Exercises | Ease & Breathe</title>
+    
+    <style>
+        /* CSS Custom Properties */
+        :root {
+            --orange-50: #fff7ed;
+            --orange-100: #ffedd5;
+            --orange-200: #fed7aa;
+            --orange-300: #fdba74;
+            --orange-400: #fb923c;
+            --orange-500: #f97316;
+            --orange-600: #ea580c;
+            --orange-700: #c2410c;
+            --orange-800: #9a3412;
+            --orange-900: #7c2d12;
+
+            --amber-50: #fffbeb;
+            --amber-100: #fef3c7;
+            --amber-200: #fde68a;
+            --amber-300: #fcd34d;
+            --amber-400: #fbbf24;
+            --amber-500: #f59e0b;
+            --amber-600: #d97706;
+            --amber-700: #b45309;
+            --amber-800: #92400e;
+            --amber-900: #78350f;
+
+            --red-50: #fef2f2;
+            --red-100: #fee2e2;
+            --red-200: #fecaca;
+            --red-300: #fca5a5;
+            --red-400: #f87171;
+            --red-500: #ef4444;
+            --red-600: #dc2626;
+            --red-700: #b91c1c;
+            --red-800: #991b1b;
+            --red-900: #7f1d1d;
+
+            --gray-50: #fafafa;
+            --gray-100: #f5f5f5;
+            --gray-200: #e5e5e5;
+            --gray-300: #d4d4d4;
+            --gray-400: #a3a3a3;
+            --gray-500: #737373;
+            --gray-600: #525252;
+            --gray-700: #404040;
+            --gray-800: #262626;
+            --gray-900: #171717;
+
+            --font-primary: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            --font-secondary: 'Poppins', sans-serif;
+            --container-max-width: 1200px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-primary);
+            line-height: 1.6;
+            color: var(--gray-700);
+            background: linear-gradient(135deg, 
+                var(--orange-50) 0%, 
+                var(--amber-50) 25%, 
+                var(--orange-50) 50%, 
+                var(--amber-50) 75%, 
+                var(--orange-50) 100%);
+            min-height: 100vh;
+        }
+
+        /* Navigation */
+        .nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--orange-200);
+            z-index: 1000;
+            padding: 1rem 0;
+        }
+
+        .nav-container {
+            max-width: var(--container-max-width);
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .nav-logo {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .nav-logo h1 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--orange-700);
+            font-family: var(--font-secondary);
+        }
+
+        .nav-logo p {
+            font-size: 0.9rem;
+            color: var(--gray-600);
+        }
+
+        .nav-actions {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .nav-btn {
+            padding: 0.75rem 1.5rem;
+            background: var(--orange-500);
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            font-family: inherit;
+        }
+
+        .nav-btn:hover {
+            background: var(--orange-600);
+            transform: translateY(-2px);
+        }
+
+        .nav-btn.secondary {
+            background: var(--gray-200);
+            color: var(--gray-700);
+        }
+
+        .nav-btn.secondary:hover {
+            background: var(--gray-300);
+        }
+
+        /* Hero Section */
+        .core-hero {
+            background: linear-gradient(135deg, 
+                rgba(251, 146, 60, 0.15) 0%, 
+                rgba(245, 158, 11, 0.15) 50%,
+                rgba(251, 146, 60, 0.15) 100%);
+            padding: 8rem 2rem 4rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            margin-top: 70px;
+        }
+        
+        .core-hero::before {
+            content: '💪 🔄 💪 🔄 💪';
+            position: absolute;
+            top: 20%;
+            left: -10%;
+            font-size: 2rem;
+            opacity: 0.3;
+            animation: coreFloat 8s ease-in-out infinite;
+        }
+
+        .core-hero::after {
+            content: '🌟 ✨ 🌟 ✨ 🌟';
+            position: absolute;
+            bottom: 20%;
+            right: -10%;
+            font-size: 2rem;
+            opacity: 0.3;
+            animation: coreFloat 8s ease-in-out infinite reverse;
+        }
+        
+        @keyframes coreFloat {
+            0%, 100% { transform: translateY(0px) scale(1); opacity: 0.3; }
+            50% { transform: translateY(-25px) scale(1.1); opacity: 0.6; }
+        }
+        
+        .core-title {
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            font-weight: 800;
+            background: linear-gradient(135deg, #f97316, #f59e0b, #ea580c, #fb923c);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 1rem;
+            position: relative;
+            z-index: 2;
+            font-family: var(--font-secondary);
+        }
+        
+        .core-subtitle {
+            font-size: 1.25rem;
+            color: var(--gray-600);
+            max-width: 600px;
+            margin: 0 auto 2rem;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .core-stats {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-top: 2rem;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .core-stat {
+            text-align: center;
+            padding: 1.5rem;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 1rem;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(249, 115, 22, 0.2);
+            min-width: 120px;
+        }
+        
+        .core-stat-number {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--orange-600);
+            font-family: var(--font-secondary);
+        }
+        
+        .core-stat-label {
+            font-size: 0.9rem;
+            color: var(--gray-600);
+            margin-top: 0.5rem;
+        }
+
+        /* Main Content */
+        .main-content {
+            max-width: var(--container-max-width);
+            margin: 0 auto;
+            padding: 4rem 2rem;
+        }
+
+        .intro-section {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .intro-title {
+            font-size: 2.5rem;
+            color: var(--gray-800);
+            margin-bottom: 1rem;
+            font-family: var(--font-secondary);
+            font-weight: 700;
+        }
+
+        .intro-description {
+            max-width: 700px;
+            margin: 0 auto;
+            color: var(--gray-600);
+            line-height: 1.8;
+            font-size: 1.1rem;
+        }
+        
+        .exercise-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+            gap: 2rem;
+            margin: 4rem 0;
+        }
+        
+        .exercise-card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 1.5rem;
+            padding: 2rem;
+            border: 2px solid rgba(249, 115, 22, 0.3);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+        }
+        
+        .exercise-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(249, 115, 22, 0.1), transparent);
+            transition: left 0.6s ease;
+        }
+        
+        .exercise-card:hover {
+            transform: translateY(-8px);
+            border-color: rgba(234, 88, 12, 0.5);
+            box-shadow: 0 12px 40px rgba(249, 115, 22, 0.15);
+        }
+        
+        .exercise-card:hover::before {
+            left: 100%;
+        }
+        
+        .exercise-type {
+            display: inline-block;
+            padding: 0.5rem 1rem;
+            background: linear-gradient(135deg, var(--orange-400), var(--amber-400));
+            color: white;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            font-family: var(--font-secondary);
+        }
+        
+        .exercise-title {
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: var(--gray-800);
+            margin-bottom: 1rem;
+            font-family: var(--font-secondary);
+        }
+        
+        .exercise-description {
+            color: var(--gray-600);
+            line-height: 1.7;
+            margin-bottom: 1.5rem;
+            font-size: 1rem;
+        }
+        
+        .exercise-details {
+            display: flex;
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+        }
+        
+        .exercise-detail {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--gray-600);
+            font-size: 0.9rem;
+        }
+        
+        .exercise-detail span:first-child {
+            font-size: 1.1rem;
+        }
+        
+        .start-exercise-btn {
+            width: 100%;
+            padding: 1rem 2rem;
+            background: linear-gradient(135deg, var(--orange-500), var(--amber-500));
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: var(--font-secondary);
+            box-shadow: 0 4px 15px rgba(249, 115, 22, 0.3);
+        }
+        
+        .start-exercise-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(249, 115, 22, 0.4);
+            background: linear-gradient(135deg, var(--orange-600), var(--amber-600));
+        }
+
+        /* Tips Section */
+        .tips-section {
+            margin-top: 4rem;
+            padding: 3rem 2rem;
+            background: rgba(255, 255, 255, 0.6);
+            border-radius: 2rem;
+            border: 2px solid rgba(249, 115, 22, 0.2);
+        }
+        
+        .tips-title {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--gray-800);
+            text-align: center;
+            margin-bottom: 2rem;
+            font-family: var(--font-secondary);
+        }
+        
+        .tips-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+        
+        .tip-card {
+            padding: 1.5rem;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 1rem;
+            border: 1px solid rgba(249, 115, 22, 0.2);
+            transition: transform 0.3s ease;
+        }
+
+        .tip-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .tip-icon {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            display: block;
+        }
+        
+        .tip-title {
+            font-weight: 700;
+            color: var(--gray-800);
+            margin-bottom: 0.75rem;
+            font-size: 1.1rem;
+            font-family: var(--font-secondary);
+        }
+        
+        .tip-text {
+            color: var(--gray-600);
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .core-title {
+                font-size: 2.5rem;
+            }
+            
+            .core-stats {
+                flex-direction: column;
+                align-items: center;
+                gap: 1rem;
+            }
+            
+            .exercise-grid {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+            
+            .exercise-details {
+                flex-direction: column;
+                gap: 0.75rem;
+            }
+
+            .nav-container {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .tips-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Animation for page load */
+        .animate-in {
+            opacity: 0;
+            transform: translateY(20px);
+            animation: slideInUp 0.8s ease forwards;
+        }
+
+        @keyframes slideInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="nav">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <div>
+                    <h1>💪 Core Strength</h1>
+                    <p>Abdominal & Back Exercises</p>
+                </div>
+            </div>
+            <div class="nav-actions">
+                <button onclick="history.back()" class="nav-btn secondary">← Back</button>
+                <a href="index.html" class="nav-btn">🏠 Home</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Core Hero Section -->
+    <section class="core-hero">
+        <h1 class="core-title">💪 Core Strength</h1>
+        <p class="core-subtitle">
+            Build abdominal and back strength safely from your chair. 
+            Strengthen your core muscles to improve posture, balance, and overall stability.
+        </p>
+        
+        <div class="core-stats">
+            <div class="core-stat">
+                <div class="core-stat-number">6</div>
+                <div class="core-stat-label">Core Routines</div>
+            </div>
+            <div class="core-stat">
+                <div class="core-stat-number">8-15</div>
+                <div class="core-stat-label">Minutes Each</div>
+            </div>
+            <div class="core-stat">
+                <div class="core-stat-number">Stronger</div>
+                <div class="core-stat-label">Core</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Introduction -->
+        <div class="intro-section animate-in">
+            <h2 class="intro-title">Why Core Strength Matters</h2>
+            <p class="intro-description">
+                A strong core is the foundation of good posture, balance, and movement. 
+                These gentle seated exercises target your abdominal and back muscles without strain, 
+                helping you build stability, improve posture, and reduce back pain. 
+                Perfect for daily practice from the comfort of your chair.
+            </p>
+        </div>
+
+        <!-- Exercise Grid -->
+        <div class="exercise-grid">
+            <!-- Foundation -->
+            <div class="exercise-card animate-in" style="animation-delay: 0.1s;">
+                <span class="exercise-type">Foundation</span>
+                <h3 class="exercise-title">Seated Core Activation</h3>
+                <p class="exercise-description">
+                    Learn to engage your core muscles properly with this foundational exercise. Build awareness and connection to your abdominal muscles.
+                </p>
+                <div class="exercise-details">
+                    <div class="exercise-detail">
+                        <span>⏱️</span>
+                        <span>8-10 minutes</span>
+                    </div>
+                    <div class="exercise-detail">
+                        <span>💪</span>
+                        <span>Core awareness</span>
+                    </div>
+                </div>
+                <button class="start-exercise-btn" onclick="startExercise('Seated Core Activation')">Start Exercise</button>
+            </div>
+
+            <!-- Abdominal Strength -->
+            <div class="exercise-card animate-in" style="animation-delay: 0.2s;">
+                <span class="exercise-type">Abdominal Strength</span>
+                <h3 class="exercise-title">Seated Crunches</h3>
+                <p class="exercise-description">
+                    Gentle crunches from your chair that strengthen your abdominal muscles. Perfect for building core strength safely and effectively.
+                </p>
+                <div class="exercise-details">
+                    <div class="exercise-detail">
+                        <span>⏱️</span>
+                        <span>10-12 minutes</span>
+                    </div>
+                    <div class="exercise-detail">
+                        <span>💪</span>
+                        <span>Abdominal strength</span>
+                    </div>
+                </div>
+                <button class="start-exercise-btn" onclick="startExercise('Seated Crunches')">Start Exercise</button>
+            </div>
+
+            <!-- Back Strength -->
+            <div class="exercise-card animate-in" style="animation-delay: 0.3s;">
+                <span class="exercise-type">Back Strength</span>
+                <h3 class="exercise-title">Seated Back Extensions</h3>
+                <p class="exercise-description">
+                    Strengthen your back muscles with gentle extensions from your chair. Improves posture and reduces back tension.
+                </p>
+                <div class="exercise-details">
+                    <div class="exercise-detail">
+                        <span>⏱️</span>
+                        <span>8-10 minutes</span>
+                    </div>
+                    <div class="exercise-detail">
+                        <span>💪</span>
+                        <span>Back strength</span>
+                    </div>
+                </div>
+                <button class="start-exercise-btn" onclick="startExercise('Seated Back Extensions')">Start Exercise</button>
+            </div>
+
+            <!-- Core Stability -->
+            <div class="exercise-card animate-in" style="animation-delay: 0.4s;">
+                <span class="exercise-type">Core Stability</span>
+                <h3 class="exercise-title">Rotational Core Work</h3>
+                <p class="exercise-description">
+                    Build rotational strength and stability with gentle twisting movements. Enhances functional movement and core coordination.
+                </p>
+                <div class="exercise-details">
+                    <div class="exercise-detail">
+                        <span>⏱️</span>
+                        <span>10-12 minutes</span>
+                    </div>
+                    <div class="exercise-detail">
+                        <span>🔄</span>
+                        <span>Rotational strength</span>
+                    </div>
+                </div>
+                <button class="start-exercise-btn" onclick="startExercise('Rotational Core Work')">Start Exercise</button>
+            </div>
+
+            <!-- Core Endurance -->
+            <div class="exercise-card animate-in" style="animation-delay: 0.5s;">
+                <span class="exercise-type">Core Endurance</span>
+                <h3 class="exercise-title">Seated Plank Variations</h3>
+                <p class="exercise-description">
+                    Modified plank exercises from your chair that build core endurance and stability. Challenges your core in a safe, supported position.
+                </p>
+                <div class="exercise-details">
+                    <div class="exercise-detail">
+                        <span>⏱️</span>
+                        <span>10-15 minutes</span>
+                    </div>
+                    <div class="exercise-detail">
+                        <span>💪</span>
+                        <span>Core endurance</span>
+                    </div>
+                </div>
+                <button class="start-exercise-btn" onclick="startExercise('Seated Plank Variations')">Start Exercise</button>
+            </div>
+
+            <!-- Complete Routine -->
+            <div class="exercise-card animate-in" style="animation-delay: 0.6s;">
+                <span class="exercise-type">Complete Routine</span>
+                <h3 class="exercise-title">Total Core Flow</h3>
+                <p class="exercise-description">
+                    A comprehensive routine combining all core exercises into one flowing sequence. Perfect for maintaining overall core strength and stability.
+                </p>
+                <div class="exercise-details">
+                    <div class="exercise-detail">
+                        <span>⏱️</span>
+                        <span>15 minutes</span>
+                    </div>
+                    <div class="exercise-detail">
+                        <span>🌟</span>
+                        <span>Complete routine</span>
+                    </div>
+                </div>
+                <button class="start-exercise-btn" onclick="startExercise('Total Core Flow')">Start Exercise</button>
+            </div>
+        </div>
+
+        <!-- Tips Section -->
+        <div class="tips-section animate-in" style="animation-delay: 0.7s;">
+            <h2 class="tips-title">💪 Core Strength Tips</h2>
+            <div class="tips-grid">
+                <div class="tip-card">
+                    <div class="tip-icon">🪑</div>
+                    <div class="tip-title">Start Seated</div>
+                    <div class="tip-text">All core exercises are performed safely from a chair. Use the back of your chair for support when needed.</div>
+                </div>
+                <div class="tip-card">
+                    <div class="tip-icon">🎯</div>
+                    <div class="tip-title">Focus on Form</div>
+                    <div class="tip-text">Proper form is more important than number of repetitions. Move slowly and with control for maximum benefit.</div>
+                </div>
+                <div class="tip-card">
+                    <div class="tip-icon">🫁</div>
+                    <div class="tip-title">Breathe Properly</div>
+                    <div class="tip-text">Exhale during the exertion phase (when contracting) and inhale during the release. Don't hold your breath.</div>
+                </div>
+                <div class="tip-card">
+                    <div class="tip-icon">📈</div>
+                    <div class="tip-title">Progress Gradually</div>
+                    <div class="tip-text">Start with fewer repetitions and gradually increase as your core strength improves. Listen to your body.</div>
+                </div>
+                <div class="tip-card">
+                    <div class="tip-icon">🔄</div>
+                    <div class="tip-title">Consistency Counts</div>
+                    <div class="tip-text">Regular practice is key for core strength. Even 10 minutes daily is more effective than longer sessions weekly.</div>
+                </div>
+                <div class="tip-card">
+                    <div class="tip-icon">💚</div>
+                    <div class="tip-title">Stay Gentle</div>
+                    <div class="tip-text">If you feel any pain or discomfort, stop immediately. Core exercises should challenge but never hurt.</div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // Exercise interaction - Navigate to individual exercise pages in same tab
+        function startExercise(exerciseName) {
+            // Create URL-friendly exercise name
+            const exerciseUrl = exerciseName.toLowerCase()
+                .replace(/&/g, 'and')
+                .replace(/[^a-z0-9]+/g, '-')
+                .replace(/-+/g, '-')
+                .replace(/^-|-$/g, '');
+            
+            // Navigate to exercise page in same tab
+            window.location.href = `core-exercise-${exerciseUrl}.html`;
+        }
+    </script>
+</body>
+</html>
+

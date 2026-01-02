@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zen Meditation (Zazen) - Interactive Practice | Ease & Breathe</title>
+    <link rel="stylesheet" href="app/globals.css">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        body {
+            background: linear-gradient(135deg, var(--sage-50) 0%, var(--lavender-50) 100%);
+            min-height: 100vh;
+        }
+
+        /* Main Content */
+        .main-content {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 6rem 2rem 4rem;
+        }
+
+        /* Exercise Header */
+        .exercise-header {
+            text-align: center;
+            margin-bottom: 3rem;
+            padding: 3rem 2rem;
+            background: linear-gradient(135deg, 
+                rgba(102, 126, 234, 0.1) 0%,
+                rgba(118, 75, 162, 0.1) 50%,
+                rgba(139, 92, 246, 0.1) 100%);
+            border-radius: 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .exercise-type-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 0.5rem 1.5rem;
+            border-radius: 2rem;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .exercise-title {
+            font-size: clamp(2.5rem, 5vw, 3.5rem);
+            font-weight: 800;
+            color: var(--gray-800);
+            margin-bottom: 1rem;
+            font-family: var(--font-secondary);
+        }
+
+        .exercise-subtitle {
+            font-size: 1.25rem;
+            color: var(--gray-600);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Instructions Section */
+        .instructions-section {
+            background: white;
+            border-radius: 1.5rem;
+            padding: 2.5rem;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            margin-bottom: 2rem;
+        }
+
+        .instructions-section h2 {
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: var(--gray-800);
+            margin-bottom: 1.5rem;
+            font-family: var(--font-secondary);
+        }
+
+        .instruction-item {
+            margin-bottom: 1.5rem;
+            padding: 1.5rem;
+            background: var(--sage-50);
+            border-radius: 1rem;
+            border-left: 4px solid var(--sage-500);
+        }
+
+        .instruction-item h3 {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--gray-800);
+            margin-bottom: 0.75rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .instruction-item p {
+            color: var(--gray-700);
+            line-height: 1.8;
+            margin: 0;
+        }
+
+        .instruction-icon {
+            font-size: 1.5rem;
+        }
+
+        /* Timer Section */
+        .exercise-timer {
+            background: white;
+            border-radius: 1.5rem;
+            padding: 2.5rem;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        .timer-title {
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: var(--gray-800);
+            margin-bottom: 1.5rem;
+            font-family: var(--font-secondary);
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: var(--gray-200);
+            border-radius: 4px;
+            overflow: hidden;
+            margin-bottom: 1.5rem;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            width: 0%;
+            transition: width 1s linear;
+            border-radius: 4px;
+        }
+
+        .timer-display {
+            font-size: 4rem;
+            font-weight: 700;
+            color: var(--sage-600);
+            font-family: var(--font-secondary);
+            margin: 1.5rem 0;
+            min-height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .timer-status {
+            font-size: 1.1rem;
+            color: var(--gray-600);
+            margin-bottom: 1.5rem;
+            min-height: 30px;
+        }
+
+        .timer-controls {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 1rem;
+        }
+
+        .timer-btn {
+            padding: 0.75rem 2rem;
+            border: none;
+            border-radius: 1rem;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: inherit;
+            background: linear-gradient(135deg, var(--sage-500), var(--lavender-500));
+            color: white;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .timer-btn:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .timer-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .timer-btn.secondary {
+            background: var(--gray-100);
+            color: var(--gray-700);
+            box-shadow: none;
+        }
+
+        .timer-btn.secondary:hover:not(:disabled) {
+            background: var(--gray-200);
+        }
+
+        /* Breathing Guide */
+        .breathing-guide {
+            background: white;
+            border-radius: 1.5rem;
+            padding: 2.5rem;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        .breathing-guide h2 {
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: var(--gray-800);
+            margin-bottom: 1.5rem;
+            font-family: var(--font-secondary);
+        }
+
+        .breathing-circle-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 2rem 0;
+            min-height: 250px;
+        }
+
+        .breathing-circle {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--sage-400), var(--lavender-400));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.25rem;
+            font-weight: 600;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+            transition: all 4s ease-in-out;
+        }
+
+        .breathing-circle.inhale {
+            transform: scale(1.3);
+            background: linear-gradient(135deg, var(--sage-500), var(--lavender-500));
+        }
+
+        .breathing-circle.exhale {
+            transform: scale(1);
+            background: linear-gradient(135deg, var(--sage-300), var(--lavender-300));
+        }
+
+        /* Posture Guide */
+        .posture-guide {
+            background: white;
+            border-radius: 1.5rem;
+            padding: 2.5rem;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            margin-bottom: 2rem;
+        }
+
+        .posture-guide h2 {
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: var(--gray-800);
+            margin-bottom: 1.5rem;
+            font-family: var(--font-secondary);
+        }
+
+        .posture-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .posture-item {
+            padding: 1.5rem;
+            background: var(--sage-50);
+            border-radius: 1rem;
+            border-left: 4px solid var(--sage-500);
+        }
+
+        .posture-item h4 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--gray-800);
+            margin-bottom: 0.5rem;
+        }
+
+        .posture-item p {
+            color: var(--gray-700);
+            font-size: 0.95rem;
+            line-height: 1.6;
+            margin: 0;
+        }
+
+        /* Tips Section */
+        .tips-section {
+            background: white;
+            border-radius: 1.5rem;
+            padding: 2.5rem;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .tips-section h2 {
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: var(--gray-800);
+            margin-bottom: 1.5rem;
+            font-family: var(--font-secondary);
+        }
+
+        .tips-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .tips-list li {
+            padding: 1rem;
+            margin-bottom: 0.75rem;
+            background: var(--sage-50);
+            border-radius: 0.75rem;
+            border-left: 4px solid var(--sage-500);
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+        }
+
+        .tips-list li::before {
+            content: '💡';
+            font-size: 1.25rem;
+            flex-shrink: 0;
+        }
+
+        /* Back Button */
+        .back-home-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.75rem 1.5rem;
+            background: linear-gradient(135deg, var(--sage-500), var(--sage-600));
+            color: white;
+            text-decoration: none;
+            border-radius: 1.25rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(34, 197, 94, 0.3);
+            font-size: 1rem;
+            border: 2px solid transparent;
+        }
+
+        .back-home-btn:hover {
+            background: linear-gradient(135deg, var(--sage-600), var(--sage-700));
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(34, 197, 94, 0.4);
+            border-color: var(--sage-400);
+        }
+
+        @media (max-width: 768px) {
+            .timer-display {
+                font-size: 3rem;
+            }
+
+            .breathing-circle {
+                width: 150px;
+                height: 150px;
+            }
+
+            .main-content {
+                padding: 5rem 1rem 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="nav">
+        <div class="nav-container">
+            <div class="nav-content">
+                <div class="nav-logo">
+                    <img src="Images/CYLogo.png" alt="Ease & Breathe" class="nav-logo-image">
+                    <div class="nav-logo-text">
+                        <h1>Ease & Breathe</h1>
+                        <p>Gentle Chair Yoga</p>
+                    </div>
+                </div>
+                <div class="nav-actions">
+                    <a href="meditation-breathing-hub.html" class="back-home-btn">
+                        <span>←</span>
+                        <span>Back</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Exercise Header -->
+        <div class="exercise-header">
+            <div class="exercise-type-badge">🌸 Zen Meditation</div>
+            <h1 class="exercise-title">Zazen Practice</h1>
+            <p class="exercise-subtitle">Traditional seated meditation focusing on posture, breath, and direct experience of reality without conceptual thinking.</p>
+        </div>
+
+        <!-- Instructions Section -->
+        <section class="instructions-section">
+            <h2>📖 How to Practice Zazen</h2>
+            
+            <div class="instruction-item">
+                <h3>
+                    <span class="instruction-icon">🧘</span>
+                    Proper Posture
+                </h3>
+                <p>Sit comfortably with your back straight but relaxed. If in a chair, keep both feet flat on the floor. Your spine should be naturally aligned, not rigid. Allow your shoulders to relax and your hands to rest in the cosmic mudra position (left hand on right, thumbs lightly touching).</p>
+            </div>
+
+            <div class="instruction-item">
+                <h3>
+                    <span class="instruction-icon">👁️</span>
+                    Eye Position
+                </h3>
+                <p>Keep your eyes half-open, gazing downward at about a 45-degree angle. This helps maintain alertness while reducing visual distractions. Your gaze should be soft and unfocused, not staring at anything specific.</p>
+            </div>
+
+            <div class="instruction-item">
+                <h3>
+                    <span class="instruction-icon">🫁</span>
+                    Breath Awareness
+                </h3>
+                <p>Focus your attention on your breath at the hara (lower abdomen, about two inches below the navel). Breathe naturally through your nose. Don't try to control or manipulate your breath - simply observe it as it is. Each breath is unique.</p>
+            </div>
+
+            <div class="instruction-item">
+                <h3>
+                    <span class="instruction-icon">🧠</span>
+                    Mind State
+                </h3>
+                <p>Maintain alert, relaxed attention. When thoughts arise (and they will), simply notice them without judgment and return to your breath. Don't engage with thoughts or try to suppress them. Let them come and go like clouds in the sky.</p>
+            </div>
+
+            <div class="instruction-item">
+                <h3>
+                    <span class="instruction-icon">⏱️</span>
+                    Practice Duration
+                </h3>
+                <p>Start with 5-10 minutes and gradually increase to 20-30 minutes or longer. Consistency is more important than duration. It's better to practice daily for 10 minutes than once a week for an hour.</p>
+            </div>
+        </section>
+
+        <!-- Timer Section -->
+        <section class="exercise-timer">
+            <h2 class="timer-title">⏱️ Meditation Timer</h2>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+            <div class="timer-display" id="timerDisplay">10:00</div>
+            <div class="timer-status" id="timerStatus">Ready to begin your Zazen practice...</div>
+            <div class="timer-controls">
+                <button class="timer-btn" id="startBtn" onclick="startMeditation()">🧘 Begin Zazen</button>
+                <button class="timer-btn secondary" id="pauseBtn" onclick="pauseTimer()" disabled>⏸️ Pause</button>
+                <button class="timer-btn secondary" id="resetBtn" onclick="resetTimer()">🔄 Reset</button>
+            </div>
+            <div class="timer-controls" style="margin-top: 1rem;">
+                <button class="timer-btn secondary" onclick="setTimer(5)">5 min</button>
+                <button class="timer-btn secondary" onclick="setTimer(10)">10 min</button>
+                <button class="timer-btn secondary" onclick="setTimer(15)">15 min</button>
+                <button class="timer-btn secondary" onclick="setTimer(20)">20 min</button>
+                <button class="timer-btn secondary" onclick="setTimer(30)">30 min</button>
+            </div>
+            <p style="font-size: 0.9rem; color: var(--gray-600); margin-top: 1rem;">Recommended: Start with 10 minutes and gradually increase</p>
+        </section>
+
+        <!-- Breathing Guide -->
+        <section class="breathing-guide" id="breathingGuide" style="display: none;">
+            <h2>🫁 Breathing Guide</h2>
+            <div class="breathing-circle-container">
+                <div class="breathing-circle" id="breathingCircle">
+                    <div id="breathingText">Breathe</div>
+                </div>
+            </div>
+            <p style="color: var(--gray-600);">Follow the circle - expand on inhale, contract on exhale</p>
+        </section>
+
+        <!-- Posture Guide -->
+        <section class="posture-guide">
+            <h2>🎯 Key Posture Points</h2>
+            <div class="posture-grid">
+                <div class="posture-item">
+                    <h4>Back & Spine</h4>
+                    <p>Keep your back naturally straight. Imagine a string gently pulling the crown of your head upward. Your spine should feel elongated but not rigid.</p>
+                </div>
+                <div class="posture-item">
+                    <h4>Hands (Cosmic Mudra)</h4>
+                    <p>Place your left hand on your right hand, palms up. Lightly touch your thumbs together, forming an oval. Rest your hands in your lap.</p>
+                </div>
+                <div class="posture-item">
+                    <h4>Head & Neck</h4>
+                    <p>Keep your head balanced on top of your spine. Your chin should be slightly tucked in. Your ears should align with your shoulders.</p>
+                </div>
+                <div class="posture-item">
+                    <h4>Breath Focus</h4>
+                    <p>Direct your attention to the hara (lower abdomen). Feel the breath naturally expanding and contracting in this area without forcing it.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tips Section -->
+        <section class="tips-section">
+            <h2>💡 Practice Tips</h2>
+            <ul class="tips-list">
+                <li>Don't worry about "doing it right" - there's no perfect meditation. Each session is unique.</li>
+                <li>If you find yourself getting lost in thought, that's normal. Simply notice and return to your breath.</li>
+                <li>Physical discomfort may arise. Make small adjustments if needed, but try to maintain stillness.</li>
+                <li>Consistency matters more than duration. Even 5 minutes daily is beneficial.</li>
+                <li>Be patient with yourself. Meditation is a practice, not a destination.</li>
+                <li>After your session, take a moment to notice how you feel before moving on to your next activity.</li>
+            </ul>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Ease & Breathe</h3>
+                <p>Making wellness accessible to everyone through gentle chair yoga and mindful practices.</p>
+            </div>
+            <div class="footer-section">
+                <h4>Quick Links</h4>
+                <a href="index.html">Home</a>
+                <a href="meditation-breathing-hub.html">Meditation Hub</a>
+                <a href="wellness-hub.html">Wellness Hub</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Ease & Breathe. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        let timerInterval = null;
+        let timeRemaining = 600; // 10 minutes in seconds
+        let totalTime = 600;
+        let isPaused = false;
+        let breathingInterval = null;
+        let isBreathingActive = false;
+
+        // DOM elements
+        const timerDisplay = document.getElementById('timerDisplay');
+        const timerStatus = document.getElementById('timerStatus');
+        const progressFill = document.getElementById('progressFill');
+        const startBtn = document.getElementById('startBtn');
+        const pauseBtn = document.getElementById('pauseBtn');
+        const resetBtn = document.getElementById('resetBtn');
+        const breathingGuide = document.getElementById('breathingGuide');
+        const breathingCircle = document.getElementById('breathingCircle');
+        const breathingText = document.getElementById('breathingText');
+
+        // Set timer duration
+        function setTimer(minutes) {
+            if (timerInterval) {
+                clearInterval(timerInterval);
+            }
+            if (breathingInterval) {
+                clearInterval(breathingInterval);
+            }
+            
+            totalTime = minutes * 60;
+            timeRemaining = totalTime;
+            isPaused = false;
+            updateTimerDisplay();
+            updateProgress();
+            startBtn.disabled = false;
+            pauseBtn.disabled = true;
+            breathingGuide.style.display = 'none';
+            isBreathingActive = false;
+            timerStatus.textContent = `Timer set to ${minutes} minutes. Ready to begin...`;
+        }
+
+        // Start meditation
+        function startMeditation() {
+            if (timerInterval) return;
+            
+            startBtn.disabled = true;
+            pauseBtn.disabled = false;
+            isPaused = false;
+            
+            timerStatus.textContent = 'Meditation in progress. Focus on your breath at the hara...';
+            breathingGuide.style.display = 'block';
+            startBreathingGuide();
+            
+            timerInterval = setInterval(() => {
+                if (!isPaused) {
+                    timeRemaining--;
+                    updateTimerDisplay();
+                    updateProgress();
+                    
+                    if (timeRemaining <= 0) {
+                        stopMeditation();
+                        timerStatus.textContent = '✨ Meditation complete! Take a moment to notice how you feel.';
+                        timerStatus.style.color = 'var(--sage-600)';
+                        timerStatus.style.fontWeight = '600';
+                    }
+                }
+            }, 1000);
+        }
+
+        // Pause timer
+        function pauseTimer() {
+            isPaused = !isPaused;
+            pauseBtn.textContent = isPaused ? '▶️ Resume' : '⏸️ Pause';
+            timerStatus.textContent = isPaused ? 'Meditation paused. Click Resume to continue.' : 'Meditation in progress. Focus on your breath at the hara...';
+            
+            if (isPaused) {
+                pauseBreathingGuide();
+            } else {
+                resumeBreathingGuide();
+            }
+        }
+
+        // Reset timer
+        function resetTimer() {
+            if (timerInterval) {
+                clearInterval(timerInterval);
+                timerInterval = null;
+            }
+            
+            if (breathingInterval) {
+                clearInterval(breathingInterval);
+                breathingInterval = null;
+            }
+            
+            timeRemaining = totalTime;
+            isPaused = false;
+            updateTimerDisplay();
+            updateProgress();
+            startBtn.disabled = false;
+            pauseBtn.disabled = true;
+            pauseBtn.textContent = '⏸️ Pause';
+            breathingGuide.style.display = 'none';
+            isBreathingActive = false;
+            timerStatus.textContent = 'Ready to begin your Zazen practice...';
+            timerStatus.style.color = 'var(--gray-600)';
+            timerStatus.style.fontWeight = '400';
+        }
+
+        // Stop meditation (when timer reaches zero)
+        function stopMeditation() {
+            if (timerInterval) {
+                clearInterval(timerInterval);
+                timerInterval = null;
+            }
+            
+            if (breathingInterval) {
+                clearInterval(breathingInterval);
+                breathingInterval = null;
+            }
+            
+            startBtn.disabled = false;
+            pauseBtn.disabled = true;
+            isBreathingActive = false;
+        }
+
+        // Update timer display
+        function updateTimerDisplay() {
+            const minutes = Math.floor(timeRemaining / 60);
+            const seconds = timeRemaining % 60;
+            timerDisplay.textContent = `${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
+        }
+
+        // Update progress bar
+        function updateProgress() {
+            const progress = ((totalTime - timeRemaining) / totalTime) * 100;
+            progressFill.style.width = progress + '%';
+        }
+
+        // Breathing guide functions
+        function startBreathingGuide() {
+            isBreathingActive = true;
+            let isInhaling = true;
+            
+            if (breathingInterval) {
+                clearInterval(breathingInterval);
+            }
+            
+            breathingInterval = setInterval(() => {
+                if (isPaused || !isBreathingActive) return;
+                
+                if (isInhaling) {
+                    breathingCircle.classList.remove('exhale');
+                    breathingCircle.classList.add('inhale');
+                    breathingText.textContent = 'Breathe In';
+                    isInhaling = false;
+                } else {
+                    breathingCircle.classList.remove('inhale');
+                    breathingCircle.classList.add('exhale');
+                    breathingText.textContent = 'Breathe Out';
+                    isInhaling = true;
+                }
+            }, 4000); // 4 seconds for inhale, 4 seconds for exhale
+        }
+
+        function pauseBreathingGuide() {
+            // Animation pauses automatically when isPaused is true
+        }
+
+        function resumeBreathingGuide() {
+            // Animation resumes automatically when isPaused is false
+        }
+
+        // Initialize
+        updateTimerDisplay();
+        updateProgress();
+    </script>
+</body>
+</html>
+

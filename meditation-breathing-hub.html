@@ -1,0 +1,756 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meditation & Breathing Hub - Guided Sessions & Techniques | Ease & Breathe</title>
+    <link rel="stylesheet" href="app/globals.css">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Body Background with Flowing Gradient */
+        body {
+            background: 
+                linear-gradient(135deg, 
+                    rgba(102, 126, 234, 0.6) 0%, 
+                    rgba(110, 100, 200, 0.6) 10%,
+                    rgba(118, 75, 162, 0.6) 20%,
+                    rgba(125, 80, 180, 0.6) 30%,
+                    rgba(132, 85, 210, 0.6) 40%,
+                    rgba(139, 92, 246, 0.6) 50%,
+                    rgba(132, 85, 210, 0.6) 60%,
+                    rgba(125, 80, 180, 0.6) 70%,
+                    rgba(118, 75, 162, 0.6) 80%,
+                    rgba(110, 100, 200, 0.6) 90%,
+                    rgba(102, 126, 234, 0.6) 100%),
+                linear-gradient(225deg, 
+                    rgba(139, 92, 246, 0.3) 0%,
+                    rgba(118, 75, 162, 0.3) 50%,
+                    rgba(102, 126, 234, 0.3) 100%);
+            background-size: 500% 500%, 300% 300%;
+            background-attachment: fixed;
+            min-height: 100vh;
+            animation: flowingGradient 25s ease-in-out infinite, waterfallFlow 30s linear infinite;
+        }
+
+        @keyframes flowingGradient {
+            0% {
+                background-position: 0% 50%, 0% 0%;
+            }
+            25% {
+                background-position: 100% 50%, 25% 25%;
+            }
+            50% {
+                background-position: 200% 50%, 50% 50%;
+            }
+            75% {
+                background-position: 100% 50%, 75% 75%;
+            }
+            100% {
+                background-position: 0% 50%, 0% 0%;
+            }
+        }
+
+        @keyframes waterfallFlow {
+            0% {
+                background-position: 0% 0%, 0% 100%;
+            }
+            100% {
+                background-position: 0% 0%, 0% 0%;
+            }
+        }
+
+        /* Meditation Hub Specific Styles */
+        .meditation-hero {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #8b5cf6 100%);
+            color: white;
+            padding: 8rem 2rem 2rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 40vh;
+        }
+
+        .hero-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            max-width: 800px;
+        }
+
+        .meditation-hero h1 {
+            margin-bottom: 0.25rem;
+            display: block;
+            width: 100%;
+            font-size: 3rem;
+            font-weight: 700;
+        }
+
+        .meditation-hero p {
+            display: block;
+            width: 100%;
+            max-width: 600px;
+            margin: 0 auto;
+            font-size: 1.2rem;
+            line-height: 1.6;
+        }
+
+        .meditation-hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="20" cy="20" r="2" fill="rgba(255,255,255,0.1)"/><circle cx="80" cy="40" r="1.5" fill="rgba(255,255,255,0.1)"/><circle cx="40" cy="80" r="1" fill="rgba(255,255,255,0.1)"/></svg>');
+            animation: float 20s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .meditation-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            padding: 4rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .meditation-card.featured {
+            grid-column: 1 / -1;
+            grid-row: 1;
+            width: 100%;
+            margin: 0;
+            padding: 1.5rem 3rem;
+            max-height: 400px;
+            overflow-y: auto;
+        }
+
+        .meditation-card:not(.featured) {
+            grid-row: 2;
+        }
+
+        .meditation-card {
+            background: white;
+            border-radius: 1.5rem;
+            padding: 2.5rem;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+            position: relative;
+            overflow: hidden;
+            width: 100%;
+        }
+
+        .meditation-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+            border-color: #667eea;
+        }
+
+        .meditation-card.featured {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            grid-column: 1 / -1;
+        }
+
+        .meditation-card.featured:hover {
+            border-color: #fbbf24;
+        }
+
+        .card-icon {
+            font-size: 2.5rem;
+            margin-bottom: 0.75rem;
+            display: block;
+        }
+
+        .card-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            font-family: var(--font-secondary);
+        }
+
+        .card-description {
+            color: var(--gray-600);
+            margin-bottom: 1rem;
+            line-height: 1.5;
+            font-size: 0.95rem;
+        }
+
+        .meditation-card.featured .card-description {
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        .card-features {
+            list-style: none;
+            margin-bottom: 1rem;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 0.25rem 1.5rem;
+        }
+
+        .card-features li {
+            padding: 0.25rem 0;
+            color: var(--gray-700);
+            position: relative;
+            padding-left: 1.5rem;
+            font-size: 0.9rem;
+            line-height: 1.4;
+        }
+
+        .card-features li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: #10b981;
+            font-weight: bold;
+        }
+
+        .meditation-card.featured .card-features li {
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        .meditation-card.featured .card-features li::before {
+            color: #fbbf24;
+        }
+
+        .card-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.75rem 1.5rem;
+            background: #667eea;
+            color: white;
+            text-decoration: none;
+            border-radius: 0.75rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            font-family: inherit;
+        }
+
+        .card-btn:hover {
+            background: #5a67d8;
+            transform: translateY(-2px);
+        }
+
+        .meditation-card.featured .card-btn {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .meditation-card.featured .card-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+            border-color: rgba(255, 255, 255, 0.5);
+        }
+
+        .meditation-techniques {
+            background: transparent;
+            padding: 4rem 2rem;
+        }
+
+        .techniques-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .techniques-header h2 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--gray-800);
+            margin-bottom: 1rem;
+        }
+
+        .techniques-header p {
+            font-size: 1.1rem;
+            color: var(--gray-600);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .techniques-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .technique-item {
+            background: white;
+            border-radius: 1rem;
+            padding: 2rem;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .technique-item:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .technique-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .technique-title {
+            font-weight: 600;
+            color: var(--gray-800);
+            margin-bottom: 0.5rem;
+            font-size: 1.2rem;
+        }
+
+        .technique-desc {
+            color: var(--gray-600);
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+
+        .breathing-exercises {
+            padding: 4rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .breathing-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .breathing-header h2 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--gray-800);
+            margin-bottom: 1rem;
+        }
+
+        .breathing-header p {
+            font-size: 1.1rem;
+            color: var(--gray-600);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .breathing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .breathing-card {
+            background: white;
+            border-radius: 1rem;
+            padding: 1.5rem;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            border-left: 4px solid #667eea;
+        }
+
+        .breathing-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .breathing-icon {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .breathing-title {
+            font-weight: 600;
+            color: var(--gray-800);
+            margin-bottom: 0.5rem;
+        }
+
+        .breathing-desc {
+            color: var(--gray-600);
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        .breathing-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 1rem;
+            background: #667eea;
+            color: white;
+            text-decoration: none;
+            border-radius: 0.5rem;
+            font-weight: 500;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+
+        .breathing-btn:hover {
+            background: #5a67d8;
+            transform: translateY(-1px);
+        }
+
+        /* Back Home Button Styles */
+        .back-home-btn {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.75rem 1.5rem;
+            background: #667eea;
+            color: white;
+            text-decoration: none;
+            border-radius: 0.75rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 8px rgba(102, 126, 234, 0.3);
+        }
+
+        .back-home-btn:hover {
+            background: #5a67d8;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-icon {
+            font-size: 1.2rem;
+        }
+
+        .btn-text {
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 768px) {
+            .meditation-grid {
+                grid-template-columns: 1fr;
+                padding: 2rem 1rem;
+            }
+            
+            .meditation-card.featured {
+                grid-column: span 1;
+            }
+            
+            .techniques-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 1024px) {
+            .meditation-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .meditation-card.featured {
+                grid-column: span 2;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="nav">
+        <div class="nav-container">
+            <div class="nav-content">
+                <div class="nav-logo">
+                    <img src="Images/CYLogo.png" alt="Ease & Breathe" class="nav-logo-image">
+                    <div class="nav-logo-text">
+                        <h1>Ease & Breathe</h1>
+                        <p>Gentle Chair Yoga</p>
+                    </div>
+                </div>
+                <div class="nav-actions">
+                    <a href="wellness-hub.html" class="back-home-btn">
+                        <span class="btn-icon">🏠</span>
+                        <span class="btn-text">Back to Wellness Hub</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="meditation-hero">
+        <div class="hero-content">
+            <h1>🧘 Meditation & Breathing</h1>
+            <p>Discover inner peace through guided meditation, mindful breathing techniques, and transformative practices for mental clarity and emotional balance.</p>
+        </div>
+    </section>
+
+    <!-- Meditation Activities Grid -->
+    <section class="meditation-grid">
+        <!-- Featured: Mindfulness Meditation -->
+        <div class="meditation-card featured">
+            <span class="card-icon">🧘‍♀️</span>
+            <h3 class="card-title">Mindfulness Meditation</h3>
+            <p class="card-description">The foundation of all meditation practices. Learn to be present, observe your thoughts without judgment, and cultivate awareness of the present moment.</p>
+            <ul class="card-features">
+                <li>Present moment awareness</li>
+                <li>Thought observation without judgment</li>
+                <li>Body scan techniques</li>
+                <li>Breath-focused attention</li>
+                <li>Emotional regulation skills</li>
+                <li>Stress reduction practices</li>
+            </ul>
+            <button onclick="startMindfulnessMeditation()" class="card-btn">Begin Mindfulness →</button>
+        </div>
+
+        <!-- Zen Meditation -->
+        <div class="meditation-card">
+            <span class="card-icon">🌸</span>
+            <h3 class="card-title">Zen Meditation (Zazen)</h3>
+            <p class="card-description">Traditional seated meditation focusing on posture, breath, and the direct experience of reality without conceptual thinking.</p>
+            <ul class="card-features">
+                <li>Proper meditation posture</li>
+                <li>Breath-focused attention</li>
+                <li>Non-conceptual awareness</li>
+                <li>Present moment realization</li>
+            </ul>
+            <button onclick="startZenMeditation()" class="card-btn">Practice Zen →</button>
+        </div>
+
+        <!-- Loving-Kindness Meditation -->
+        <div class="meditation-card">
+            <span class="card-icon">💝</span>
+            <h3 class="card-title">Loving-Kindness Meditation</h3>
+            <p class="card-description">Cultivate compassion and love for yourself and others through this heart-opening meditation practice.</p>
+            <ul class="card-features">
+                <li>Self-compassion development</li>
+                <li>Empathy cultivation</li>
+                <li>Forgiveness practices</li>
+                <li>Positive emotional states</li>
+            </ul>
+            <button onclick="startLovingKindness()" class="card-btn">Practice Loving-Kindness →</button>
+        </div>
+
+        <!-- Body Scan Meditation -->
+        <div class="meditation-card">
+            <span class="card-icon">👁️</span>
+            <h3 class="card-title">Body Scan Meditation</h3>
+            <p class="card-description">Develop body awareness and release tension through systematic attention to different parts of your body.</p>
+            <ul class="card-features">
+                <li>Body awareness development</li>
+                <li>Tension release techniques</li>
+                <li>Physical sensation observation</li>
+                <li>Relaxation response activation</li>
+            </ul>
+            <button onclick="startBodyScan()" class="card-btn">Start Body Scan →</button>
+        </div>
+    </section>
+
+    <!-- Meditation Techniques Section -->
+    <section class="meditation-techniques">
+        <div class="techniques-header">
+            <h2>🎯 Core Meditation Techniques</h2>
+            <p>Master these fundamental techniques to build a strong meditation foundation</p>
+        </div>
+        
+        <div class="techniques-grid">
+            <div class="technique-item">
+                <span class="technique-icon">🫁</span>
+                <h4 class="technique-title">Breath Awareness</h4>
+                <p class="technique-desc">Focus your attention on the natural rhythm of your breath. Notice the inhale, exhale, and the spaces between.</p>
+            </div>
+            
+            <div class="technique-item">
+                <span class="technique-icon">👁️</span>
+                <h4 class="technique-title">Body Scanning</h4>
+                <p class="technique-desc">Systematically bring awareness to each part of your body, from head to toe, noticing sensations without judgment.</p>
+            </div>
+            
+            <div class="technique-item">
+                <span class="technique-icon">🧠</span>
+                <h4 class="technique-title">Thought Observation</h4>
+                <p class="technique-desc">Watch your thoughts come and go like clouds in the sky, without getting caught up in their content.</p>
+            </div>
+            
+            <div class="technique-item">
+                <span class="technique-icon">💝</span>
+                <h4 class="technique-title">Loving-Kindness</h4>
+                <p class="technique-desc">Cultivate feelings of love, compassion, and goodwill toward yourself and others through intentional phrases.</p>
+            </div>
+            
+            <div class="technique-item">
+                <span class="technique-icon">🎵</span>
+                <h4 class="technique-title">Mantra Repetition</h4>
+                <p class="technique-desc">Use sacred sounds or meaningful phrases to focus the mind and access deeper states of consciousness.</p>
+            </div>
+            
+            <div class="technique-item">
+                <span class="technique-icon">🌊</span>
+                <h4 class="technique-title">Open Awareness</h4>
+                <p class="technique-desc">Rest in open, spacious awareness, allowing all experiences to arise and pass without preference.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Breathing Exercises Section -->
+    <section id="breathing-techniques" class="breathing-exercises">
+        <div class="breathing-header">
+            <h2>🫁 Breathing Techniques</h2>
+            <p>Complementary breathing exercises to enhance your meditation practice</p>
+        </div>
+        
+        <div class="breathing-grid">
+            <div class="breathing-card">
+                <span class="breathing-icon">🌬️</span>
+                <h4 class="breathing-title">4-7-8 Breathing</h4>
+                <p class="breathing-desc">Inhale for 4 counts, hold for 7, exhale for 8. Perfect for relaxation and sleep.</p>
+                <button onclick="start478Breathing()" class="breathing-btn">Start Practice →</button>
+            </div>
+            
+            <div class="breathing-card">
+                <span class="breathing-icon">⚡</span>
+                <h4 class="breathing-title">Box Breathing</h4>
+                <p class="breathing-desc">Equal inhale, hold, exhale, hold (4-4-4-4). Great for stress management and focus.</p>
+                <button onclick="startBoxBreathing()" class="breathing-btn">Start Practice →</button>
+            </div>
+            
+            <div class="breathing-card">
+                <span class="breathing-icon">😌</span>
+                <h4 class="breathing-title">Progressive Relaxation</h4>
+                <p class="breathing-desc">Deep breathing combined with muscle relaxation for complete stress relief.</p>
+                <button onclick="startProgressiveRelaxation()" class="breathing-btn">Start Practice →</button>
+            </div>
+            
+            <div class="breathing-card">
+                <span class="breathing-icon">🌅</span>
+                <h4 class="breathing-title">Alternate Nostril</h4>
+                <p class="breathing-desc">Balance your nervous system and calm the mind through alternating nostril breathing.</p>
+                <button onclick="startAlternateNostril()" class="breathing-btn">Start Practice →</button>
+            </div>
+            
+            <div class="breathing-card">
+                <span class="breathing-icon">🔥</span>
+                <h4 class="breathing-title">Kapalabhati</h4>
+                <p class="breathing-desc">Energizing breath of fire to invigorate the mind and body.</p>
+                <button onclick="startKapalabhati()" class="breathing-btn">Start Practice →</button>
+            </div>
+            
+            <div class="breathing-card">
+                <span class="breathing-icon">🌙</span>
+                <h4 class="breathing-title">Moon Breathing</h4>
+                <p class="breathing-desc">Cooling, calming breath technique for emotional balance and inner peace.</p>
+                <button onclick="startMoonBreathing()" class="breathing-btn">Start Practice →</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Ease & Breathe</h3>
+                <p>Making wellness accessible to everyone through gentle chair yoga and mindful practices.</p>
+            </div>
+            <div class="footer-section">
+                <h4>Quick Links</h4>
+                <a href="index.html">Home</a>
+                <a href="locations.html">Locations</a>
+            </div>
+            <div class="footer-section">
+                <h4>Wellness</h4>
+                <a href="wellness-hub.html">Wellness Hub</a>
+                <a href="#exercises">Exercises</a>
+                <a href="#community">Community</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Ease & Breathe. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        // Meditation and Breathing Functions
+        function startMindfulnessMeditation() {
+            window.location.href = 'mindfulness-meditation.html';
+        }
+
+        function startLovingKindness() {
+            window.location.href = 'loving-kindness-meditation.html';
+        }
+
+        function startBodyScan() {
+            window.location.href = 'body-scan-meditation.html';
+        }
+
+
+
+        function startZenMeditation() {
+            window.location.href = 'zen-meditation.html';
+        }
+
+        // Breathing Exercise Functions
+        function start478Breathing() {
+            window.location.href = '4-7-8-breathing.html';
+        }
+
+        function startBoxBreathing() {
+            window.location.href = 'box-breathing.html';
+        }
+
+        function startProgressiveRelaxation() {
+            window.location.href = 'progressive-relaxation.html';
+        }
+
+        function startAlternateNostril() {
+            window.location.href = 'alternate-nostril-breathing.html';
+        }
+
+        function startKapalabhati() {
+            window.location.href = 'kapalabhati-breathing.html';
+        }
+
+        function startMoonBreathing() {
+            window.location.href = 'moon-breathing.html';
+        }
+
+        // Handle scrolling to breathing techniques section when arriving from main page
+        document.addEventListener('DOMContentLoaded', function() {
+            // Check if URL has hash for breathing techniques
+            if (window.location.hash === '#breathing-techniques') {
+                setTimeout(function() {
+                    const breathingSection = document.getElementById('breathing-techniques');
+                    if (breathingSection) {
+                        breathingSection.scrollIntoView({ 
+                            behavior: 'smooth', 
+                            block: 'start' 
+                        });
+                        // Update URL without triggering scroll again
+                        history.replaceState(null, null, '#breathing-techniques');
+                    }
+                }, 100);
+            }
+        });
+
+        // Also handle hash changes (in case user navigates back/forward)
+        window.addEventListener('hashchange', function() {
+            if (window.location.hash === '#breathing-techniques') {
+                const breathingSection = document.getElementById('breathing-techniques');
+                if (breathingSection) {
+                    breathingSection.scrollIntoView({ 
+                        behavior: 'smooth', 
+                        block: 'start' 
+                    });
+                }
+            }
+        });
+    </script>
+</body>
+</html> 

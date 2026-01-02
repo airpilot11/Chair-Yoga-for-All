@@ -1,0 +1,878 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Seated Backbend Journey | Ease & Breathe Flexibility</title>
+    
+    <style>
+        /* CSS Custom Properties */
+        :root {
+            --flexibility-green: #059669;
+            --deep-emerald: #047857;
+            --soft-mint: #10b981;
+            --gentle-sage: #6ee7b7;
+            --light-spring: #d1fae5;
+            --accent-gold: #f59e0b;
+            --warm-orange: #f97316;
+            --gray-50: #fafafa;
+            --gray-600: #525252;
+            --gray-700: #404040;
+            --gray-800: #262626;
+            --font-primary: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            --font-secondary: 'Poppins', sans-serif;
+            --container-max-width: 1000px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-primary);
+            line-height: 1.6;
+            color: var(--gray-700);
+            background: linear-gradient(135deg, 
+                #059669 0%, 
+                #047857 25%, 
+                #10b981 50%, 
+                #6ee7b7 75%, 
+                #d1fae5 100%);
+            min-height: 100vh;
+            animation: gentleFlow 15s ease-in-out infinite;
+        }
+
+        @keyframes gentleFlow {
+            0%, 100% { filter: brightness(1); }
+            50% { filter: brightness(1.05); }
+        }
+
+        /* Navigation */
+        .nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(5, 150, 105, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--gentle-sage);
+            z-index: 1000;
+            padding: 1rem 0;
+        }
+
+        .nav-container {
+            max-width: var(--container-max-width);
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .nav-logo h1 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: white;
+            font-family: var(--font-secondary);
+        }
+
+        .nav-logo p {
+            font-size: 0.9rem;
+            color: var(--light-spring);
+        }
+
+        .nav-actions {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .nav-btn {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.75rem 1.5rem;
+            background: var(--soft-mint);
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            font-family: inherit;
+        }
+
+        .nav-btn:hover {
+            background: var(--deep-emerald);
+            transform: translateY(-2px);
+        }
+
+        .nav-btn.secondary {
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+        }
+
+        /* Main Content */
+        .main-content {
+            max-width: var(--container-max-width);
+            margin: 0 auto;
+            padding: 6rem 2rem 4rem;
+        }
+
+        /* Exercise Header */
+        .exercise-header {
+            text-align: center;
+            margin-bottom: 3rem;
+            padding: 3rem 2rem;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 2rem;
+            border: 2px solid var(--gentle-sage);
+            position: relative;
+            overflow: hidden;
+            backdrop-filter: blur(10px);
+        }
+
+        .heart-animation {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            width: 60px;
+            height: 60px;
+            background: var(--light-spring);
+            border-radius: 50%;
+            animation: heartFloat 8s ease-in-out infinite;
+            box-shadow: 0 0 20px rgba(209, 250, 229, 0.6);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+        }
+
+        @keyframes heartFloat {
+            0%, 100% { 
+                transform: scale(1) translateY(0px); 
+                box-shadow: 0 0 20px rgba(209, 250, 229, 0.6);
+            }
+            50% { 
+                transform: scale(1.15) translateY(-10px); 
+                box-shadow: 0 0 40px rgba(209, 250, 229, 0.8);
+            }
+        }
+
+        .exercise-title {
+            font-size: clamp(2.5rem, 5vw, 3.5rem);
+            font-weight: 800;
+            color: white;
+            margin-bottom: 1rem;
+            font-family: var(--font-secondary);
+            position: relative;
+            z-index: 2;
+        }
+
+        .exercise-subtitle {
+            font-size: 1.25rem;
+            color: var(--light-spring);
+            max-width: 600px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Chest & Back Visualization */
+        .chest-scan {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 3rem 2rem;
+            border-radius: 2rem;
+            margin: 3rem 0;
+            text-align: center;
+            box-shadow: 0 8px 30px rgba(5, 150, 105, 0.3);
+            border: 2px solid var(--gentle-sage);
+            backdrop-filter: blur(10px);
+        }
+
+        .chest-figure {
+            width: 320px;
+            height: 380px;
+            margin: 2rem auto;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .chest-outline {
+            width: 140px;
+            height: 360px;
+            border: 3px solid var(--light-spring);
+            border-radius: 70px;
+            position: relative;
+            transition: all 2s ease;
+            background: transparent;
+        }
+
+        .chest-part {
+            position: absolute;
+            width: 85px;
+            height: 55px;
+            background: var(--deep-emerald);
+            border-radius: 42.5px;
+            opacity: 0.9;
+            transition: all 1s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.75rem;
+            color: white;
+            font-weight: 700;
+            text-align: center;
+            line-height: 1.2;
+            box-shadow: 0 2px 8px rgba(4, 120, 87, 0.3);
+        }
+
+        .chest-part.active {
+            background: var(--accent-gold);
+            opacity: 1;
+            box-shadow: 0 0 15px rgba(245, 158, 11, 0.8);
+            animation: chestGlow 2s ease-in-out infinite;
+            color: white;
+            width: 85px;
+        }
+
+        @keyframes chestGlow {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        .part-upper-chest { 
+            left: 50%;
+            top: 30px;
+            transform: translateX(-50%);
+        }
+        
+        .part-shoulders { 
+            left: 50%;
+            top: 90px;
+            transform: translateX(-50%);
+        }
+        
+        .part-chest-center { 
+            left: 50%;
+            top: 150px;
+            transform: translateX(-50%);
+        }
+        
+        .part-upper-back { 
+            left: 50%;
+            top: 210px;
+            transform: translateX(-50%);
+        }
+        
+        .part-mid-back { 
+            left: 50%;
+            top: 270px;
+            transform: translateX(-50%);
+        }
+
+        .breathing-circle {
+            width: 180px;
+            height: 180px;
+            border: 3px solid var(--gentle-sage);
+            border-radius: 50%;
+            margin: 2rem auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: white;
+            transition: all 0.3s ease;
+            position: relative;
+            font-weight: 700;
+            text-align: center;
+            line-height: 1.2;
+            transform: scale(1);
+        }
+
+        .breathing-circle.inhale {
+            transform: scale(1.3);
+            border-color: var(--accent-gold);
+            background: rgba(245, 158, 11, 0.1);
+            transition: all 4s ease;
+        }
+
+        .breathing-circle.hold {
+            transform: scale(1.3);
+            border-color: var(--accent-gold);
+            background: rgba(245, 158, 11, 0.1);
+            transition: all 0.1s ease;
+        }
+
+        .breathing-circle.exhale {
+            transform: scale(1);
+            border-color: var(--warm-orange);
+            background: rgba(249, 115, 22, 0.1);
+            transition: all 6s ease;
+        }
+
+        /* Backbend Movement Phases */
+        .backbend-phases {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .backbend-phase {
+            padding: 1.5rem;
+            background: rgba(255, 255, 255, 0.05);
+            border: 2px solid transparent;
+            border-radius: 1rem;
+            text-align: center;
+            transition: all 0.5s ease;
+            cursor: pointer;
+        }
+
+        .backbend-phase:hover {
+            background: rgba(255, 255, 255, 0.1);
+            transform: translateY(-3px);
+        }
+
+        .backbend-phase.active {
+            border-color: var(--accent-gold);
+            background: rgba(245, 158, 11, 0.1);
+            transform: scale(1.05);
+            box-shadow: 0 4px 20px rgba(245, 158, 11, 0.3);
+        }
+
+        .phase-icon {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .phase-name {
+            font-weight: 600;
+            color: white;
+            font-size: 0.9rem;
+        }
+
+        /* Exercise Content */
+        .exercise-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .exercise-instructions {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 2.5rem;
+            border-radius: 1.5rem;
+            box-shadow: 0 4px 20px rgba(5, 150, 105, 0.2);
+            border: 2px solid var(--gentle-sage);
+            backdrop-filter: blur(10px);
+        }
+
+        .exercise-timer {
+            background: linear-gradient(135deg, var(--deep-emerald), var(--flexibility-green));
+            color: white;
+            padding: 2.5rem;
+            border-radius: 1.5rem;
+            text-align: center;
+            box-shadow: 0 4px 20px rgba(5, 150, 105, 0.3);
+        }
+
+        .section-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: white;
+            margin-bottom: 1.5rem;
+            font-family: var(--font-secondary);
+        }
+
+        .timer-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            font-family: var(--font-secondary);
+        }
+
+        .instruction-list {
+            list-style: none;
+            counter-reset: step-counter;
+            margin-bottom: 2rem;
+        }
+
+        .instruction-list li {
+            margin-bottom: 1rem;
+            padding: 1rem;
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 0.75rem;
+            border-left: 4px solid var(--gentle-sage);
+            position: relative;
+            counter-increment: step-counter;
+            color: white;
+            font-weight: 500;
+        }
+
+        .instruction-list li::before {
+            content: counter(step-counter);
+            position: absolute;
+            left: -15px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: var(--gentle-sage);
+            color: var(--deep-emerald);
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        /* Timer Display */
+        .timer-display {
+            font-size: 4rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            font-family: var(--font-secondary);
+        }
+
+        .timer-controls {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            margin-bottom: 2rem;
+        }
+
+        .timer-btn {
+            padding: 1rem 2rem;
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            border: none;
+            border-radius: 0.75rem;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: inherit;
+        }
+
+        .timer-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateY(-2px);
+        }
+
+        .timer-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .timer-status {
+            font-size: 1.1rem;
+            margin-bottom: 1rem;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 4px;
+            overflow: hidden;
+            margin-bottom: 1rem;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: var(--accent-gold);
+            width: 0%;
+            transition: width 1s linear;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .exercise-content {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .timer-controls {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .timer-display {
+                font-size: 3rem;
+            }
+
+            .backbend-phases {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="nav">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <h1>💙 Seated Backbend Journey</h1>
+                <p>Flexibility Exercise</p>
+            </div>
+            <div class="nav-actions">
+                <button onclick="history.back()" class="nav-btn secondary">← Back</button>
+                <a href="index.html" class="nav-btn">🏠 Return Home</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Exercise Header -->
+        <section class="exercise-header">
+            <div class="heart-animation">💙</div>
+            <h1 class="exercise-title">💙 Seated Backbend Journey</h1>
+            <p class="exercise-subtitle">
+                Gentle heart-opening exercises to counteract forward posture. 
+                Improves chest flexibility and breathing capacity.
+            </p>
+        </section>
+
+        <!-- Chest & Back Visualization -->
+        <section class="chest-scan">
+            <h2 class="section-title">💙 Heart Opening Guide</h2>
+            <div class="chest-figure" id="chestFigure">
+                <div class="chest-outline">
+                    <div class="chest-part part-upper-chest" id="chest-upper-chest">Upper Chest</div>
+                    <div class="chest-part part-shoulders" id="chest-shoulders">Shoulders</div>
+                    <div class="chest-part part-chest-center" id="chest-chest-center">Chest Center</div>
+                    <div class="chest-part part-upper-back" id="chest-upper-back">Upper Back</div>
+                    <div class="chest-part part-mid-back" id="chest-mid-back">Mid Back</div>
+                </div>
+            </div>
+            
+            <div class="breathing-circle" id="breathingCircle">
+                <span id="breathText">Ready to Breathe<br>💙</span>
+            </div>
+            
+            <div class="backbend-phases">
+                <div class="backbend-phase" id="phase1">
+                    <div class="phase-icon">🧘</div>
+                    <div class="phase-name">Setup</div>
+                </div>
+                <div class="backbend-phase" id="phase2">
+                    <div class="phase-icon">⬆️</div>
+                    <div class="phase-name">Chest Lift</div>
+                </div>
+                <div class="backbend-phase" id="phase3">
+                    <div class="phase-icon">🤗</div>
+                    <div class="phase-name">Shoulder Open</div>
+                </div>
+                <div class="backbend-phase" id="phase4">
+                    <div class="phase-icon">💙</div>
+                    <div class="phase-name">Heart Open</div>
+                </div>
+                <div class="backbend-phase" id="phase5">
+                    <div class="phase-icon">🌊</div>
+                    <div class="phase-name">Gentle Flow</div>
+                </div>
+                <div class="backbend-phase" id="phase6">
+                    <div class="phase-icon">✨</div>
+                    <div class="phase-name">Relax</div>
+                </div>
+            </div>
+            
+            <p style="color: white; margin-top: 1.5rem; font-size: 1.2rem; font-weight: 700; text-align: center; background: rgba(0, 0, 0, 0.8); padding: 1rem; border-radius: 1rem; border: 2px solid var(--accent-gold);">
+                <strong style="color: var(--accent-gold);">Current Focus:</strong> <span id="currentFocus" style="color: white;">Preparing for heart opening...</span>
+            </p>
+        </section>
+
+        <!-- Exercise Content -->
+        <div class="exercise-content">
+            <!-- Instructions -->
+            <div class="exercise-instructions">
+                <h2 class="section-title">💙 Backbend Journey Sequence</h2>
+                <ol class="instruction-list">
+                    <li>Sit tall with your spine straight, feet flat on the floor, and hands on your thighs.</li>
+                    <li>Take 3 deep breaths - inhale for 4, hold for 4, exhale for 6.</li>
+                    <li>Gently lift your chest forward and upward, opening your heart center.</li>
+                    <li>Draw your shoulders back and down, opening across your collarbones.</li>
+                    <li>Place your hands behind your back, interlacing fingers if possible, and gently press palms together.</li>
+                    <li>Lift your chest more, feeling the stretch across your front body.</li>
+                    <li>Hold for a few breaths, then release and flow gently between positions.</li>
+                    <li>Finish by bringing hands to heart center and taking deep, heart-opening breaths.</li>
+                </ol>
+
+                <div style="background: rgba(255, 255, 255, 0.15); padding: 1.5rem; border-radius: 1rem; border-left: 4px solid var(--gentle-sage); color: white; font-weight: 500;">
+                    <strong style="color: var(--accent-gold);">💙 Heart Opening Tip:</strong> Move slowly and breathe deeply throughout. Focus on opening your heart space rather than forcing a deep backbend. Gentle progress is key.
+                </div>
+            </div>
+
+            <!-- Timer -->
+            <div class="exercise-timer">
+                <h2 class="timer-title">⏱️ Mobility Timer</h2>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+                <div class="timer-display" id="timerDisplay">10:00</div>
+                <div class="timer-status" id="timerStatus">Ready for heart opening...</div>
+                <div class="timer-controls">
+                    <button class="timer-btn" id="startBtn" onclick="startExercise()">💙 Begin Journey</button>
+                    <button class="timer-btn" id="pauseBtn" onclick="pauseTimer()" disabled>⏸️ Pause</button>
+                    <button class="timer-btn" id="resetBtn" onclick="resetTimer()">🔄 Reset</button>
+                </div>
+                <p style="font-size: 0.9rem; opacity: 0.9;">Recommended: 10 minutes for complete heart opening</p>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        let timerInterval;
+        let timeRemaining = 600; // 10 minutes
+        let totalTime = 600;
+        let currentPhase = 0;
+
+        // Exercise phases configuration
+        const phases = [
+            { name: 'Gentle Setup', duration: 60, chestPart: 'upper-chest', focus: 'Preparing for heart opening' },
+            { name: 'Chest Lift', duration: 120, chestPart: 'chest-center', focus: 'Opening upper chest' },
+            { name: 'Shoulder Opening', duration: 120, chestPart: 'shoulders', focus: 'Shoulder and collarbone release' },
+            { name: 'Heart Opening', duration: 180, chestPart: 'upper-back', focus: 'Deep heart center opening' },
+            { name: 'Gentle Flow', duration: 90, chestPart: 'mid-back', focus: 'Flowing with breath' },
+            { name: 'Final Relaxation', duration: 30, chestPart: 'chest-center', focus: 'Complete heart opening' }
+        ];
+
+        // DOM elements
+        const timerDisplay = document.getElementById('timerDisplay');
+        const timerStatus = document.getElementById('timerStatus');
+        const progressFill = document.getElementById('progressFill');
+        const startBtn = document.getElementById('startBtn');
+        const pauseBtn = document.getElementById('pauseBtn');
+        const resetBtn = document.getElementById('resetBtn');
+        const breathingCircle = document.getElementById('breathingCircle');
+        const breathText = document.getElementById('breathText');
+        const currentFocus = document.getElementById('currentFocus');
+
+        // Start exercise
+        function startExercise() {
+            if (timerInterval) return;
+            
+            startBtn.disabled = true;
+            pauseBtn.disabled = false;
+            
+            timerInterval = setInterval(updateTimer, 1000);
+            
+            updateBreathing();
+            updateChestPhase();
+        }
+
+        // Pause timer
+        function pauseTimer() {
+            clearInterval(timerInterval);
+            timerInterval = null;
+            
+            startBtn.disabled = false;
+            pauseBtn.disabled = true;
+            
+            timerStatus.textContent = 'Exercise paused...';
+        }
+
+        // Reset timer
+        function resetTimer() {
+            clearInterval(timerInterval);
+            timerInterval = null;
+            
+            timeRemaining = totalTime;
+            currentPhase = 0;
+            
+            startBtn.disabled = false;
+            pauseBtn.disabled = true;
+            
+            updateDisplay();
+            resetChestPhases();
+            resetBreathing();
+            
+            timerStatus.textContent = 'Ready for heart opening...';
+            currentFocus.textContent = 'Preparing for heart opening...';
+        }
+
+        // Update timer
+        function updateTimer() {
+            timeRemaining--;
+            
+            if (timeRemaining <= 0) {
+                completeExercise();
+                return;
+            }
+            
+            updateDisplay();
+            updateChestPhase();
+        }
+
+        // Update display
+        function updateDisplay() {
+            const minutes = Math.floor(timeRemaining / 60);
+            const seconds = timeRemaining % 60;
+            timerDisplay.textContent = `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+            
+            const progress = ((totalTime - timeRemaining) / totalTime) * 100;
+            progressFill.style.width = `${progress}%`;
+        }
+
+        // Update chest phase
+        function updateChestPhase() {
+            const elapsedTime = totalTime - timeRemaining;
+            let phaseTime = 0;
+            
+            for (let i = 0; i < phases.length; i++) {
+                phaseTime += phases[i].duration;
+                if (elapsedTime <= phaseTime) {
+                    if (currentPhase !== i) {
+                        currentPhase = i;
+                        updatePhaseDisplay();
+                        updateChestPart();
+                    }
+                    break;
+                }
+            }
+        }
+
+        // Update phase display
+        function updatePhaseDisplay() {
+            resetChestPhases();
+            
+            const currentPhaseElement = document.getElementById(`phase${currentPhase + 1}`);
+            if (currentPhaseElement) {
+                currentPhaseElement.classList.add('active');
+            }
+            
+            currentFocus.textContent = phases[currentPhase].focus;
+            timerStatus.textContent = `${phases[currentPhase].name}...`;
+        }
+
+        // Update chest part visualization
+        function updateChestPart() {
+            resetChestParts();
+            
+            const currentChestPart = document.getElementById(`chest-${phases[currentPhase].chestPart}`);
+            if (currentChestPart) {
+                currentChestPart.classList.add('active');
+            }
+        }
+
+        // Reset chest phases
+        function resetChestPhases() {
+            for (let i = 1; i <= 6; i++) {
+                const phaseElement = document.getElementById(`phase${i}`);
+                if (phaseElement) {
+                    phaseElement.classList.remove('active');
+                }
+            }
+        }
+
+        // Reset chest parts
+        function resetChestParts() {
+            const chestParts = ['upper-chest', 'chest-center', 'shoulders', 'upper-back', 'mid-back'];
+            chestParts.forEach(part => {
+                const chestPart = document.getElementById(`chest-${part}`);
+                if (chestPart) {
+                    chestPart.classList.remove('active');
+                }
+            });
+        }
+
+        // Update breathing animation
+        function updateBreathing() {
+            if (!timerInterval) return;
+            
+            function breathingCycle() {
+                // Reset to normal size first
+                breathingCircle.classList.remove('inhale', 'hold', 'exhale');
+                breathText.innerHTML = 'INHALE<br>💙';
+                
+                // Inhale for 4 seconds - circle grows over 4 seconds
+                setTimeout(() => {
+                    breathingCircle.classList.add('inhale');
+                }, 100);
+                
+                setTimeout(() => {
+                    if (!timerInterval) return; // Check if exercise is still running
+                    
+                    // Hold for 4 seconds - circle stays at full size
+                    breathingCircle.classList.remove('inhale');
+                    breathingCircle.classList.add('hold');
+                    breathText.innerHTML = 'HOLD<br>💙';
+                    
+                    setTimeout(() => {
+                        if (!timerInterval) return; // Check if exercise is still running
+                        
+                        // Exhale for 6 seconds - circle shrinks over 6 seconds
+                        breathingCircle.classList.remove('hold');
+                        breathingCircle.classList.add('exhale');
+                        breathText.innerHTML = 'EXHALE<br>💙';
+                        
+                        setTimeout(() => {
+                            if (!timerInterval) return; // Check if exercise is still running
+                            
+                            // Start next cycle
+                            breathingCycle();
+                        }, 6000);
+                    }, 4000);
+                }, 4000);
+            }
+            
+            // Start the first cycle
+            breathingCycle();
+        }
+
+        // Reset breathing
+        function resetBreathing() {
+            breathingCircle.classList.remove('inhale', 'exhale', 'hold');
+            breathText.innerHTML = 'Ready to Breathe<br>💙';
+        }
+
+        // Complete exercise
+        function completeExercise() {
+            clearInterval(timerInterval);
+            timerInterval = null;
+            
+            timerDisplay.textContent = 'Complete!';
+            timerStatus.textContent = 'Great job! Your heart should feel more open and your posture improved.';
+            progressFill.style.width = '100%';
+            
+            startBtn.disabled = true;
+            pauseBtn.disabled = true;
+            
+            // Mark all phases as completed
+            for (let i = 1; i <= 6; i++) {
+                const phaseElement = document.getElementById(`phase${i}`);
+                if (phaseElement) {
+                    phaseElement.classList.add('active');
+                }
+            }
+            
+            // Mark all chest parts as completed
+            const chestParts = ['upper-chest', 'chest-center', 'shoulders', 'upper-back', 'mid-back'];
+            chestParts.forEach(part => {
+                const chestPart = document.getElementById(`chest-${part}`);
+                if (chestPart) {
+                    chestPart.classList.add('active');
+                }
+            });
+            
+            currentFocus.textContent = 'Complete heart opening achieved!';
+            breathText.innerHTML = 'Complete!<br>💙';
+            breathingCircle.style.background = 'rgba(245, 158, 11, 0.2)';
+        }
+
+        // Initialize page
+        document.addEventListener('DOMContentLoaded', function() {
+            updateDisplay();
+        });
+    </script>
+</body>
+</html>
+

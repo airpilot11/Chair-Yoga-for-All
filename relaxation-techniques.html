@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Relaxation Techniques | Ease & Breathe</title>
+    
+    <style>
+        :root {
+            --deep-blue-50: #eff6ff;
+            --deep-blue-100: #dbeafe;
+            --deep-blue-500: #3b82f6;
+            --deep-blue-600: #2563eb;
+            --deep-blue-700: #1d4ed8;
+            --purple-50: #faf5ff;
+            --purple-500: #a855f7;
+            --gray-50: #fafafa;
+            --gray-600: #525252;
+            --gray-700: #404040;
+            --gray-800: #262626;
+            --font-primary: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            --font-secondary: 'Poppins', sans-serif;
+            --container-max-width: 1200px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-primary);
+            line-height: 1.6;
+            color: var(--gray-700);
+            background: linear-gradient(135deg, 
+                var(--deep-blue-50) 0%, 
+                var(--purple-50) 25%, 
+                var(--deep-blue-50) 50%, 
+                var(--purple-50) 75%, 
+                var(--deep-blue-50) 100%);
+            min-height: 100vh;
+            padding: 2rem;
+        }
+
+        /* Navigation */
+        .nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--deep-blue-200);
+            z-index: 1000;
+            padding: 1rem 0;
+        }
+
+        .nav-container {
+            max-width: var(--container-max-width);
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .nav-logo h1 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--deep-blue-700);
+            font-family: var(--font-secondary);
+        }
+
+        .nav-actions {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .nav-btn {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.75rem 1.5rem;
+            background: var(--deep-blue-600);
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            font-family: inherit;
+        }
+
+        .nav-btn:hover {
+            background: var(--deep-blue-700);
+            transform: translateY(-2px);
+        }
+
+        .nav-btn.secondary {
+            background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+            color: white;
+            box-shadow: 0 4px 15px rgba(59, 130, 246, 0.3);
+        }
+
+        .nav-btn.secondary:hover {
+            background: linear-gradient(135deg, #2563eb, #7c3aed);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(59, 130, 246, 0.4);
+        }
+
+        .container {
+            max-width: var(--container-max-width);
+            margin: 0 auto;
+            padding-top: 6rem;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--gray-800);
+            margin-bottom: 1rem;
+            font-family: var(--font-secondary);
+        }
+
+        .header p {
+            font-size: 1.1rem;
+            color: var(--gray-600);
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .content-section {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 1.5rem;
+            padding: 2.5rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+        }
+
+        .content-section h2 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--deep-blue-700);
+            margin-bottom: 1.5rem;
+            font-family: var(--font-secondary);
+        }
+
+        .content-section p {
+            color: var(--gray-600);
+            line-height: 1.8;
+            margin-bottom: 1rem;
+        }
+
+        .exercises-section {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 1.5rem;
+            padding: 2.5rem;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+        }
+
+        .exercises-section h2 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--deep-blue-700);
+            margin-bottom: 1.5rem;
+            font-family: var(--font-secondary);
+        }
+
+        .exercise-list {
+            list-style: none;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .exercise-item {
+            background: var(--gray-50);
+            padding: 1.5rem;
+            border-radius: 1rem;
+            border-left: 4px solid var(--deep-blue-500);
+            transition: all 0.3s ease;
+        }
+
+        .exercise-item:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 4px 15px rgba(59, 130, 246, 0.2);
+        }
+
+        .exercise-item h3 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--gray-800);
+            margin-bottom: 0.5rem;
+        }
+
+        .exercise-item p {
+            font-size: 0.9rem;
+            color: var(--gray-600);
+            margin: 0;
+        }
+
+        @media (max-width: 768px) {
+            .nav-container {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .header h1 {
+                font-size: 2rem;
+            }
+
+            .container {
+                padding-top: 5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="nav">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <h1>🧘 Relaxation Techniques</h1>
+            </div>
+            <div class="nav-actions">
+                <a href="index.html" class="nav-btn secondary">← Back</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="header">
+            <h1>🧘 Relaxation Techniques</h1>
+            <p>Discover effective methods to calm your mind and body, reduce stress, and prepare for restful sleep.</p>
+        </div>
+
+        <div class="content-section">
+            <h2>Understanding Relaxation Techniques</h2>
+            <p>Relaxation techniques are practices that help reduce stress and anxiety by activating the body's natural relaxation response. These methods can lower blood pressure, reduce muscle tension, and calm the mind.</p>
+            <p>Regular practice of relaxation techniques can improve sleep quality, enhance mood, and increase overall well-being.</p>
+        </div>
+
+        <div class="content-section">
+            <h2>Types of Relaxation Techniques</h2>
+            <p><strong>1. Breathing Exercises:</strong> Deep, controlled breathing helps activate the parasympathetic nervous system, promoting calm and relaxation.</p>
+            <p><strong>2. Progressive Muscle Relaxation:</strong> Systematically tensing and releasing different muscle groups to reduce physical tension.</p>
+            <p><strong>3. Meditation & Mindfulness:</strong> Focusing your attention and awareness to achieve mental clarity and emotional calm.</p>
+            <p><strong>4. Gentle Movement:</strong> Slow, mindful stretches and movements that release physical tension and promote relaxation.</p>
+            <p><strong>5. Visualization:</strong> Using mental imagery to create peaceful, calming scenes that help the mind and body relax.</p>
+        </div>
+
+        <div class="exercises-section">
+            <h2>Sleep & Relaxation Exercises</h2>
+            <ul class="exercise-list">
+                <li class="exercise-item">
+                    <h3>4-7-8 Sleep Breathing</h3>
+                    <p>A powerful breathing technique that naturally calms your nervous system.</p>
+                </li>
+                <li class="exercise-item">
+                    <h3>Progressive Relaxation Breathing</h3>
+                    <p>Combine gentle breathing with progressive muscle relaxation.</p>
+                </li>
+                <li class="exercise-item">
+                    <h3>Evening Neck & Shoulder Release</h3>
+                    <p>Slow, mindful stretches to release the day's tension.</p>
+                </li>
+                <li class="exercise-item">
+                    <h3>Seated Bedtime Yoga Flow</h3>
+                    <p>A slow, flowing sequence of gentle seated poses.</p>
+                </li>
+                <li class="exercise-item">
+                    <h3>Body Scan Meditation</h3>
+                    <p>A guided meditation that systematically relaxes each part of your body.</p>
+                </li>
+                <li class="exercise-item">
+                    <h3>Gratitude & Sleep Visualization</h3>
+                    <p>Combine gratitude practice with peaceful visualizations.</p>
+                </li>
+                <li class="exercise-item">
+                    <h3>Gentle Spinal Waves</h3>
+                    <p>Slow, wavelike movements through your spine to release tension.</p>
+                </li>
+                <li class="exercise-item">
+                    <h3>Ultimate Sleep Preparation</h3>
+                    <p>A comprehensive 20-minute routine combining breathing, stretches, and meditation.</p>
+                </li>
+            </ul>
+        </div>
+    </div>
+</body>
+</html>
+

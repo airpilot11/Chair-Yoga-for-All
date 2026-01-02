@@ -1,0 +1,946 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign In / Sign Up - Ease & Breathe</title>
+    <link rel="stylesheet" href="app/globals.css">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --font-primary: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            --font-secondary: 'Poppins', sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            height: 100%;
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(135deg, 
+                #0a0a1a 0%, 
+                #1a0a2e 20%,
+                #16213e 40%,
+                #0f3460 60%,
+                #533483 80%,
+                #0a0a1a 100%);
+            background-attachment: fixed;
+            background-size: cover;
+            background-repeat: no-repeat;
+            overflow-x: hidden;
+        }
+
+        body {
+            font-family: var(--font-primary);
+            background: linear-gradient(135deg, 
+                #0a0a1a 0%, 
+                #1a0a2e 20%,
+                #16213e 40%,
+                #0f3460 60%,
+                #533483 80%,
+                #0a0a1a 100%);
+            background-attachment: fixed;
+            background-size: cover;
+            background-repeat: no-repeat;
+            min-height: 100vh;
+            height: 100%;
+            margin: 0;
+            padding: 4rem 2rem 2rem;
+            display: flex;
+            align-items: flex-start;
+            justify-content: center;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Galaxy Background with Shimmering Stars */
+        html::before,
+        body::before {
+            content: '';
+            position: fixed;
+            top: -50px;
+            left: -50px;
+            right: -50px;
+            bottom: -50px;
+            width: calc(100vw + 100px);
+            height: calc(100vh + 100px);
+            min-height: calc(100% + 100px);
+            background-image: 
+                radial-gradient(2px 2px at 20% 30%, rgba(255, 255, 255, 1), transparent),
+                radial-gradient(2px 2px at 60% 70%, rgba(255, 255, 255, 1), transparent),
+                radial-gradient(1.5px 1.5px at 50% 50%, rgba(255, 255, 255, 0.9), transparent),
+                radial-gradient(1.5px 1.5px at 80% 10%, rgba(255, 255, 255, 0.9), transparent),
+                radial-gradient(2px 2px at 90% 40%, rgba(255, 255, 255, 1), transparent),
+                radial-gradient(1px 1px at 33% 60%, rgba(255, 255, 255, 0.8), transparent),
+                radial-gradient(1px 1px at 55% 80%, rgba(255, 255, 255, 0.8), transparent),
+                radial-gradient(2px 2px at 15% 90%, rgba(255, 255, 255, 1), transparent),
+                radial-gradient(1.5px 1.5px at 70% 20%, rgba(255, 255, 255, 0.9), transparent),
+                radial-gradient(1px 1px at 40% 50%, rgba(255, 255, 255, 0.8), transparent),
+                radial-gradient(1.5px 1.5px at 25% 15%, rgba(255, 255, 255, 0.9), transparent),
+                radial-gradient(2px 2px at 75% 55%, rgba(255, 255, 255, 1), transparent),
+                radial-gradient(1px 1px at 45% 25%, rgba(255, 255, 255, 0.8), transparent),
+                radial-gradient(1px 1px at 85% 75%, rgba(255, 255, 255, 0.8), transparent),
+                radial-gradient(2px 2px at 10% 65%, rgba(255, 255, 255, 1), transparent),
+                radial-gradient(1.5px 1.5px at 65% 35%, rgba(255, 255, 255, 0.9), transparent),
+                radial-gradient(1px 1px at 35% 85%, rgba(255, 255, 255, 0.8), transparent),
+                radial-gradient(2px 2px at 95% 20%, rgba(255, 255, 255, 1), transparent),
+                radial-gradient(1px 1px at 5% 45%, rgba(255, 255, 255, 0.8), transparent),
+                radial-gradient(1.5px 1.5px at 55% 5%, rgba(255, 255, 255, 0.9), transparent),
+                radial-gradient(1px 1px at 12% 25%, rgba(255, 255, 255, 0.8), transparent),
+                radial-gradient(2px 2px at 88% 60%, rgba(255, 255, 255, 1), transparent),
+                radial-gradient(1px 1px at 30% 75%, rgba(255, 255, 255, 0.8), transparent),
+                radial-gradient(1.5px 1.5px at 68% 8%, rgba(255, 255, 255, 0.9), transparent),
+                radial-gradient(1px 1px at 42% 92%, rgba(255, 255, 255, 0.8), transparent),
+                radial-gradient(2px 2px at 78% 38%, rgba(255, 255, 255, 1), transparent),
+                radial-gradient(1.5px 1.5px at 22% 48%, rgba(255, 255, 255, 0.9), transparent),
+                radial-gradient(1px 1px at 58% 68%, rgba(255, 255, 255, 0.8), transparent),
+                radial-gradient(2px 2px at 92% 82%, rgba(255, 255, 255, 1), transparent),
+                /* Additional stars for more density */
+                radial-gradient(1px 1px at 8% 12%, rgba(255, 255, 255, 0.7), transparent),
+                radial-gradient(1.5px 1.5px at 18% 45%, rgba(255, 255, 255, 0.85), transparent),
+                radial-gradient(1px 1px at 28% 8%, rgba(255, 255, 255, 0.7), transparent),
+                radial-gradient(2px 2px at 38% 52%, rgba(255, 255, 255, 1), transparent),
+                radial-gradient(1px 1px at 48% 18%, rgba(255, 255, 255, 0.7), transparent),
+                radial-gradient(1.5px 1.5px at 58% 62%, rgba(255, 255, 255, 0.85), transparent),
+                radial-gradient(1px 1px at 68% 28%, rgba(255, 255, 255, 0.7), transparent),
+                radial-gradient(2px 2px at 78% 72%, rgba(255, 255, 255, 1), transparent),
+                radial-gradient(1px 1px at 88% 38%, rgba(255, 255, 255, 0.7), transparent),
+                radial-gradient(1.5px 1.5px at 98% 58%, rgba(255, 255, 255, 0.85), transparent),
+                radial-gradient(1px 1px at 3% 22%, rgba(255, 255, 255, 0.7), transparent),
+                radial-gradient(1.5px 1.5px at 13% 42%, rgba(255, 255, 255, 0.85), transparent),
+                radial-gradient(1px 1px at 23% 62%, rgba(255, 255, 255, 0.7), transparent),
+                radial-gradient(2px 2px at 33% 82%, rgba(255, 255, 255, 1), transparent),
+                radial-gradient(1px 1px at 43% 2%, rgba(255, 255, 255, 0.7), transparent),
+                radial-gradient(1.5px 1.5px at 53% 32%, rgba(255, 255, 255, 0.85), transparent),
+                radial-gradient(1px 1px at 63% 52%, rgba(255, 255, 255, 0.7), transparent),
+                radial-gradient(2px 2px at 73% 12%, rgba(255, 255, 255, 1), transparent),
+                radial-gradient(1px 1px at 83% 32%, rgba(255, 255, 255, 0.7), transparent),
+                radial-gradient(1.5px 1.5px at 93% 52%, rgba(255, 255, 255, 0.85), transparent),
+                radial-gradient(1px 1px at 7% 72%, rgba(255, 255, 255, 0.7), transparent),
+                radial-gradient(1.5px 1.5px at 17% 92%, rgba(255, 255, 255, 0.85), transparent),
+                radial-gradient(1px 1px at 27% 2%, rgba(255, 255, 255, 0.7), transparent),
+                radial-gradient(2px 2px at 37% 22%, rgba(255, 255, 255, 1), transparent),
+                radial-gradient(1px 1px at 47% 42%, rgba(255, 255, 255, 0.7), transparent),
+                radial-gradient(1.5px 1.5px at 57% 62%, rgba(255, 255, 255, 0.85), transparent),
+                radial-gradient(1px 1px at 67% 82%, rgba(255, 255, 255, 0.7), transparent),
+                radial-gradient(2px 2px at 77% 2%, rgba(255, 255, 255, 1), transparent),
+                radial-gradient(1px 1px at 87% 22%, rgba(255, 255, 255, 0.7), transparent),
+                radial-gradient(1.5px 1.5px at 97% 42%, rgba(255, 255, 255, 0.85), transparent),
+                radial-gradient(1px 1px at 11% 88%, rgba(255, 255, 255, 0.7), transparent),
+                radial-gradient(1.5px 1.5px at 21% 68%, rgba(255, 255, 255, 0.85), transparent),
+                radial-gradient(1px 1px at 31% 48%, rgba(255, 255, 255, 0.7), transparent),
+                radial-gradient(2px 2px at 41% 28%, rgba(255, 255, 255, 1), transparent),
+                radial-gradient(1px 1px at 51% 8%, rgba(255, 255, 255, 0.7), transparent),
+                radial-gradient(1.5px 1.5px at 61% 48%, rgba(255, 255, 255, 0.85), transparent),
+                radial-gradient(1px 1px at 71% 68%, rgba(255, 255, 255, 0.7), transparent),
+                radial-gradient(2px 2px at 81% 88%, rgba(255, 255, 255, 1), transparent),
+                radial-gradient(1px 1px at 91% 8%, rgba(255, 255, 255, 0.7), transparent),
+                radial-gradient(1.5px 1.5px at 1% 48%, rgba(255, 255, 255, 0.85), transparent),
+                radial-gradient(1px 1px at 16% 78%, rgba(255, 255, 255, 0.7), transparent),
+                radial-gradient(1.5px 1.5px at 26% 98%, rgba(255, 255, 255, 0.85), transparent),
+                radial-gradient(1px 1px at 36% 18%, rgba(255, 255, 255, 0.7), transparent),
+                radial-gradient(2px 2px at 46% 38%, rgba(255, 255, 255, 1), transparent),
+                radial-gradient(1px 1px at 56% 58%, rgba(255, 255, 255, 0.7), transparent),
+                radial-gradient(1.5px 1.5px at 66% 78%, rgba(255, 255, 255, 0.85), transparent),
+                radial-gradient(1px 1px at 76% 98%, rgba(255, 255, 255, 0.7), transparent),
+                radial-gradient(2px 2px at 86% 18%, rgba(255, 255, 255, 1), transparent),
+                radial-gradient(1px 1px at 96% 38%, rgba(255, 255, 255, 0.7), transparent),
+                radial-gradient(1.5px 1.5px at 6% 58%, rgba(255, 255, 255, 0.85), transparent),
+                radial-gradient(1px 1px at 14% 14%, rgba(255, 255, 255, 0.7), transparent),
+                radial-gradient(1.5px 1.5px at 24% 34%, rgba(255, 255, 255, 0.85), transparent),
+                radial-gradient(1px 1px at 34% 54%, rgba(255, 255, 255, 0.7), transparent),
+                radial-gradient(2px 2px at 44% 74%, rgba(255, 255, 255, 1), transparent),
+                radial-gradient(1px 1px at 54% 94%, rgba(255, 255, 255, 0.7), transparent),
+                radial-gradient(1.5px 1.5px at 64% 14%, rgba(255, 255, 255, 0.85), transparent),
+                radial-gradient(1px 1px at 74% 34%, rgba(255, 255, 255, 0.7), transparent),
+                radial-gradient(2px 2px at 84% 54%, rgba(255, 255, 255, 1), transparent),
+                radial-gradient(1px 1px at 94% 74%, rgba(255, 255, 255, 0.7), transparent),
+                radial-gradient(1.5px 1.5px at 4% 94%, rgba(255, 255, 255, 0.85), transparent),
+                /* Even more stars for dense starfield */
+                radial-gradient(1px 1px at 2% 16%, rgba(255, 255, 255, 0.6), transparent),
+                radial-gradient(1px 1px at 9% 26%, rgba(255, 255, 255, 0.65), transparent),
+                radial-gradient(1.5px 1.5px at 19% 36%, rgba(255, 255, 255, 0.8), transparent),
+                radial-gradient(1px 1px at 29% 46%, rgba(255, 255, 255, 0.6), transparent),
+                radial-gradient(2px 2px at 39% 56%, rgba(255, 255, 255, 1), transparent),
+                radial-gradient(1px 1px at 49% 66%, rgba(255, 255, 255, 0.65), transparent),
+                radial-gradient(1.5px 1.5px at 59% 76%, rgba(255, 255, 255, 0.8), transparent),
+                radial-gradient(1px 1px at 69% 86%, rgba(255, 255, 255, 0.6), transparent),
+                radial-gradient(2px 2px at 79% 96%, rgba(255, 255, 255, 1), transparent),
+                radial-gradient(1px 1px at 89% 6%, rgba(255, 255, 255, 0.65), transparent),
+                radial-gradient(1.5px 1.5px at 99% 16%, rgba(255, 255, 255, 0.8), transparent),
+                radial-gradient(1px 1px at 6% 56%, rgba(255, 255, 255, 0.6), transparent),
+                radial-gradient(1px 1px at 16% 66%, rgba(255, 255, 255, 0.65), transparent),
+                radial-gradient(1.5px 1.5px at 26% 76%, rgba(255, 255, 255, 0.8), transparent),
+                radial-gradient(1px 1px at 36% 86%, rgba(255, 255, 255, 0.6), transparent),
+                radial-gradient(2px 2px at 46% 96%, rgba(255, 255, 255, 1), transparent),
+                radial-gradient(1px 1px at 56% 6%, rgba(255, 255, 255, 0.65), transparent),
+                radial-gradient(1.5px 1.5px at 66% 16%, rgba(255, 255, 255, 0.8), transparent),
+                radial-gradient(1px 1px at 76% 26%, rgba(255, 255, 255, 0.6), transparent),
+                radial-gradient(2px 2px at 86% 36%, rgba(255, 255, 255, 1), transparent),
+                radial-gradient(1px 1px at 96% 46%, rgba(255, 255, 255, 0.65), transparent),
+                radial-gradient(1.5px 1.5px at 1% 36%, rgba(255, 255, 255, 0.8), transparent),
+                radial-gradient(1px 1px at 11% 46%, rgba(255, 255, 255, 0.6), transparent),
+                radial-gradient(1px 1px at 21% 56%, rgba(255, 255, 255, 0.65), transparent),
+                radial-gradient(1.5px 1.5px at 31% 66%, rgba(255, 255, 255, 0.8), transparent),
+                radial-gradient(1px 1px at 41% 76%, rgba(255, 255, 255, 0.6), transparent),
+                radial-gradient(2px 2px at 51% 86%, rgba(255, 255, 255, 1), transparent),
+                radial-gradient(1px 1px at 61% 96%, rgba(255, 255, 255, 0.65), transparent),
+                radial-gradient(1.5px 1.5px at 71% 6%, rgba(255, 255, 255, 0.8), transparent),
+                radial-gradient(1px 1px at 81% 16%, rgba(255, 255, 255, 0.6), transparent),
+                radial-gradient(2px 2px at 91% 26%, rgba(255, 255, 255, 1), transparent),
+                radial-gradient(1px 1px at 4% 76%, rgba(255, 255, 255, 0.65), transparent),
+                radial-gradient(1.5px 1.5px at 14% 86%, rgba(255, 255, 255, 0.8), transparent),
+                radial-gradient(1px 1px at 24% 96%, rgba(255, 255, 255, 0.6), transparent),
+                radial-gradient(1px 1px at 34% 6%, rgba(255, 255, 255, 0.65), transparent),
+                radial-gradient(1.5px 1.5px at 44% 16%, rgba(255, 255, 255, 0.8), transparent),
+                radial-gradient(1px 1px at 54% 26%, rgba(255, 255, 255, 0.6), transparent),
+                radial-gradient(2px 2px at 64% 36%, rgba(255, 255, 255, 1), transparent),
+                radial-gradient(1px 1px at 74% 46%, rgba(255, 255, 255, 0.65), transparent),
+                radial-gradient(1.5px 1.5px at 84% 56%, rgba(255, 255, 255, 0.8), transparent),
+                radial-gradient(1px 1px at 94% 66%, rgba(255, 255, 255, 0.6), transparent),
+                radial-gradient(2px 2px at 7% 96%, rgba(255, 255, 255, 1), transparent),
+                radial-gradient(1px 1px at 17% 6%, rgba(255, 255, 255, 0.65), transparent),
+                radial-gradient(1.5px 1.5px at 27% 16%, rgba(255, 255, 255, 0.8), transparent),
+                radial-gradient(1px 1px at 37% 26%, rgba(255, 255, 255, 0.6), transparent),
+                radial-gradient(1px 1px at 47% 36%, rgba(255, 255, 255, 0.65), transparent),
+                radial-gradient(1.5px 1.5px at 57% 46%, rgba(255, 255, 255, 0.8), transparent),
+                radial-gradient(1px 1px at 67% 56%, rgba(255, 255, 255, 0.6), transparent),
+                radial-gradient(2px 2px at 77% 66%, rgba(255, 255, 255, 1), transparent),
+                radial-gradient(1px 1px at 87% 76%, rgba(255, 255, 255, 0.65), transparent),
+                radial-gradient(1.5px 1.5px at 97% 86%, rgba(255, 255, 255, 0.8), transparent),
+                radial-gradient(1px 1px at 3% 66%, rgba(255, 255, 255, 0.6), transparent),
+                radial-gradient(1px 1px at 13% 76%, rgba(255, 255, 255, 0.65), transparent),
+                radial-gradient(1.5px 1.5px at 23% 86%, rgba(255, 255, 255, 0.8), transparent),
+                radial-gradient(1px 1px at 33% 96%, rgba(255, 255, 255, 0.6), transparent),
+                radial-gradient(2px 2px at 43% 6%, rgba(255, 255, 255, 1), transparent),
+                radial-gradient(1px 1px at 53% 16%, rgba(255, 255, 255, 0.65), transparent),
+                radial-gradient(1.5px 1.5px at 63% 26%, rgba(255, 255, 255, 0.8), transparent),
+                radial-gradient(1px 1px at 73% 36%, rgba(255, 255, 255, 0.6), transparent),
+                radial-gradient(1px 1px at 83% 46%, rgba(255, 255, 255, 0.65), transparent),
+                radial-gradient(1.5px 1.5px at 93% 56%, rgba(255, 255, 255, 0.8), transparent),
+                radial-gradient(2px 2px at 5% 46%, rgba(255, 255, 255, 1), transparent),
+                radial-gradient(1px 1px at 15% 56%, rgba(255, 255, 255, 0.65), transparent),
+                radial-gradient(1.5px 1.5px at 25% 66%, rgba(255, 255, 255, 0.8), transparent),
+                radial-gradient(1px 1px at 35% 76%, rgba(255, 255, 255, 0.6), transparent),
+                radial-gradient(1px 1px at 45% 86%, rgba(255, 255, 255, 0.65), transparent),
+                radial-gradient(1.5px 1.5px at 55% 96%, rgba(255, 255, 255, 0.8), transparent),
+                radial-gradient(1px 1px at 65% 6%, rgba(255, 255, 255, 0.6), transparent),
+                radial-gradient(2px 2px at 75% 16%, rgba(255, 255, 255, 1), transparent),
+                radial-gradient(1px 1px at 85% 26%, rgba(255, 255, 255, 0.65), transparent),
+                radial-gradient(1.5px 1.5px at 95% 36%, rgba(255, 255, 255, 0.8), transparent),
+                radial-gradient(1px 1px at 2% 56%, rgba(255, 255, 255, 0.6), transparent),
+                radial-gradient(1px 1px at 12% 66%, rgba(255, 255, 255, 0.65), transparent),
+                radial-gradient(1.5px 1.5px at 22% 76%, rgba(255, 255, 255, 0.8), transparent),
+                radial-gradient(1px 1px at 32% 86%, rgba(255, 255, 255, 0.6), transparent),
+                radial-gradient(2px 2px at 42% 96%, rgba(255, 255, 255, 1), transparent),
+                radial-gradient(1px 1px at 52% 6%, rgba(255, 255, 255, 0.65), transparent),
+                radial-gradient(1.5px 1.5px at 62% 16%, rgba(255, 255, 255, 0.8), transparent),
+                radial-gradient(1px 1px at 72% 26%, rgba(255, 255, 255, 0.6), transparent),
+                radial-gradient(1px 1px at 82% 36%, rgba(255, 255, 255, 0.65), transparent),
+                radial-gradient(1.5px 1.5px at 92% 46%, rgba(255, 255, 255, 0.8), transparent),
+                radial-gradient(2px 2px at 9% 86%, rgba(255, 255, 255, 1), transparent),
+                radial-gradient(1px 1px at 19% 96%, rgba(255, 255, 255, 0.65), transparent),
+                radial-gradient(1.5px 1.5px at 29% 6%, rgba(255, 255, 255, 0.8), transparent),
+                radial-gradient(1px 1px at 39% 16%, rgba(255, 255, 255, 0.6), transparent),
+                radial-gradient(1px 1px at 49% 26%, rgba(255, 255, 255, 0.65), transparent),
+                radial-gradient(1.5px 1.5px at 59% 36%, rgba(255, 255, 255, 0.8), transparent),
+                radial-gradient(1px 1px at 69% 46%, rgba(255, 255, 255, 0.6), transparent),
+                radial-gradient(2px 2px at 79% 56%, rgba(255, 255, 255, 1), transparent),
+                radial-gradient(1px 1px at 89% 66%, rgba(255, 255, 255, 0.65), transparent),
+                radial-gradient(1.5px 1.5px at 99% 76%, rgba(255, 255, 255, 0.8), transparent);
+            background-repeat: repeat;
+            background-size: 200% 200%;
+            opacity: 1;
+            animation: shimmer 3s ease-in-out infinite;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        @keyframes shimmer {
+            0%, 100% { 
+                opacity: 0.8;
+                filter: brightness(1);
+            }
+            50% { 
+                opacity: 1;
+                filter: brightness(1.5);
+            }
+        }
+
+
+        .auth-container {
+            max-width: 480px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            border-radius: 2rem;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3), 0 0 40px rgba(139, 92, 246, 0.2);
+            padding: 3rem;
+            position: relative;
+            overflow: hidden;
+            z-index: 10;
+        }
+
+        .auth-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--sage-500), var(--lavender-500), var(--mint));
+        }
+
+        .auth-header {
+            text-align: center;
+            margin-bottom: 2.5rem;
+        }
+
+        .auth-logo {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 1.5rem;
+            background: linear-gradient(135deg, var(--sage-100), var(--lavender-100));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            box-shadow: 0 8px 20px rgba(34, 197, 94, 0.2);
+        }
+
+        .auth-title {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--gray-800);
+            margin-bottom: 0.5rem;
+            font-family: var(--font-secondary);
+        }
+
+        .auth-subtitle {
+            color: var(--gray-600);
+            font-size: 1rem;
+        }
+
+        .auth-tabs {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            border-bottom: 2px solid var(--sage-100);
+        }
+
+        .auth-tab {
+            flex: 1;
+            padding: 1rem;
+            background: none;
+            border: none;
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--gray-500);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            font-family: inherit;
+        }
+
+        .auth-tab.active {
+            color: var(--sage-700);
+        }
+
+        .auth-tab.active::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--sage-500), var(--lavender-500));
+            border-radius: 2px 2px 0 0;
+        }
+
+        .auth-content {
+            display: none;
+        }
+
+        .auth-content.active {
+            display: block;
+        }
+
+        .oauth-section {
+            margin-bottom: 2rem;
+        }
+
+        .oauth-title {
+            text-align: center;
+            color: var(--gray-600);
+            font-size: 0.9rem;
+            margin-bottom: 1.5rem;
+            position: relative;
+        }
+
+        .oauth-title::before,
+        .oauth-title::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            width: 30%;
+            height: 1px;
+            background: var(--sage-200);
+        }
+
+        .oauth-title::before {
+            left: 0;
+        }
+
+        .oauth-title::after {
+            right: 0;
+        }
+
+        .oauth-buttons {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .oauth-btn {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 1rem;
+            background: rgba(255, 255, 255, 0.8);
+            border: 2px solid var(--sage-200);
+            border-radius: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: inherit;
+            text-decoration: none;
+            color: var(--gray-700);
+        }
+
+        .oauth-btn:hover {
+            background: rgba(255, 255, 255, 1);
+            border-color: var(--sage-400);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(34, 197, 94, 0.15);
+        }
+
+        .oauth-icon {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: white;
+            width: 48px;
+            height: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+        }
+
+        .oauth-btn span {
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .auth-form {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .form-group label {
+            font-weight: 600;
+            color: var(--gray-700);
+            font-size: 0.95rem;
+        }
+
+        .form-group input {
+            padding: 1rem;
+            border: 2px solid var(--sage-200);
+            border-radius: 0.75rem;
+            font-size: 1rem;
+            font-family: inherit;
+            transition: all 0.3s ease;
+            background: rgba(255, 255, 255, 0.8);
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: var(--sage-500);
+            background: rgba(255, 255, 255, 1);
+            box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.1);
+        }
+
+        .form-options {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.9rem;
+        }
+
+        .checkbox-label {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            cursor: pointer;
+            color: var(--gray-600);
+        }
+
+        .checkbox-label input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+            accent-color: var(--sage-500);
+        }
+
+        .forgot-password {
+            color: var(--sage-600);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .forgot-password:hover {
+            color: var(--sage-700);
+        }
+
+        .submit-btn {
+            padding: 1rem 2rem;
+            background: linear-gradient(135deg, var(--sage-500), var(--sage-600));
+            color: white;
+            border: none;
+            border-radius: 0.75rem;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: inherit;
+            box-shadow: 0 4px 15px rgba(34, 197, 94, 0.3);
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(34, 197, 94, 0.4);
+        }
+
+        .submit-btn:active {
+            transform: translateY(0);
+        }
+
+        .back-link {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            margin-top: 2rem;
+            color: var(--gray-600);
+            text-decoration: none;
+            font-size: 0.95rem;
+            transition: color 0.3s ease;
+        }
+
+        .back-link:hover {
+            color: var(--sage-700);
+        }
+
+        .error-message {
+            background: rgba(239, 68, 68, 0.1);
+            color: #dc2626;
+            padding: 1rem;
+            border-radius: 0.75rem;
+            border: 1px solid rgba(239, 68, 68, 0.2);
+            margin-bottom: 1rem;
+            display: none;
+            font-size: 0.9rem;
+        }
+
+        .error-message.show {
+            display: block;
+        }
+
+        .success-message {
+            background: rgba(34, 197, 94, 0.1);
+            color: #059669;
+            padding: 1rem;
+            border-radius: 0.75rem;
+            border: 1px solid rgba(34, 197, 94, 0.2);
+            margin-bottom: 1rem;
+            display: none;
+            font-size: 0.9rem;
+        }
+
+        .success-message.show {
+            display: block;
+        }
+
+        @media (max-width: 640px) {
+            .auth-container {
+                padding: 2rem 1.5rem;
+            }
+
+            .oauth-buttons {
+                grid-template-columns: 1fr;
+            }
+
+            .auth-title {
+                font-size: 1.75rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="auth-container">
+        <div class="auth-header">
+            <div class="auth-logo">🧘</div>
+            <h1 class="auth-title" id="pageTitle">Welcome Back</h1>
+            <p class="auth-subtitle" id="pageSubtitle">Sign in to continue your wellness journey</p>
+        </div>
+
+        <div class="auth-tabs">
+            <button class="auth-tab active" id="signInTab" onclick="switchTab('signin')">Sign In</button>
+            <button class="auth-tab" id="signUpTab" onclick="switchTab('signup')">Sign Up</button>
+        </div>
+
+        <!-- Sign In Content -->
+        <div class="auth-content active" id="signInContent">
+            <div class="oauth-section">
+                <p class="oauth-title">Sign in with</p>
+                <div class="oauth-buttons">
+                    <button class="oauth-btn" onclick="signInWithProvider('google')">
+                        <div class="oauth-icon" style="background: linear-gradient(135deg, #4285F4, #34A853);">G</div>
+                        <span>Google</span>
+                    </button>
+                    <button class="oauth-btn" onclick="signInWithProvider('yahoo')">
+                        <div class="oauth-icon" style="background: linear-gradient(135deg, #6001D2, #7B00FF);">Y</div>
+                        <span>Yahoo</span>
+                    </button>
+                    <button class="oauth-btn" onclick="signInWithProvider('outlook')">
+                        <div class="oauth-icon" style="background: linear-gradient(135deg, #0078D4, #00A4EF);">O</div>
+                        <span>Outlook</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="error-message" id="signInError"></div>
+            <div class="success-message" id="signInSuccess"></div>
+
+            <form class="auth-form" id="signInForm" onsubmit="handleSignIn(event)">
+                <div class="form-group">
+                    <label for="signInEmail">Email Address</label>
+                    <input type="email" id="signInEmail" name="email" required placeholder="your.email@example.com">
+                </div>
+                <div class="form-group">
+                    <label for="signInPassword">Password</label>
+                    <input type="password" id="signInPassword" name="password" required placeholder="Enter your password">
+                </div>
+                <div class="form-options">
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="rememberMe">
+                        <span>Remember me</span>
+                    </label>
+                    <a href="#" class="forgot-password" onclick="handleForgotPassword(event)">Forgot password?</a>
+                </div>
+                <button type="submit" class="submit-btn">Sign In</button>
+            </form>
+        </div>
+
+        <!-- Sign Up Content -->
+        <div class="auth-content" id="signUpContent">
+            <div class="oauth-section">
+                <p class="oauth-title">Sign up with</p>
+                <div class="oauth-buttons">
+                    <button class="oauth-btn" onclick="signUpWithProvider('google')">
+                        <div class="oauth-icon" style="background: linear-gradient(135deg, #4285F4, #34A853);">G</div>
+                        <span>Google</span>
+                    </button>
+                    <button class="oauth-btn" onclick="signUpWithProvider('yahoo')">
+                        <div class="oauth-icon" style="background: linear-gradient(135deg, #6001D2, #7B00FF);">Y</div>
+                        <span>Yahoo</span>
+                    </button>
+                    <button class="oauth-btn" onclick="signUpWithProvider('outlook')">
+                        <div class="oauth-icon" style="background: linear-gradient(135deg, #0078D4, #00A4EF);">O</div>
+                        <span>Outlook</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="error-message" id="signUpError"></div>
+            <div class="success-message" id="signUpSuccess"></div>
+
+            <form class="auth-form" id="signUpForm" onsubmit="handleSignUp(event)">
+                <div class="form-group">
+                    <label for="signUpEmail">Email Address</label>
+                    <input type="email" id="signUpEmail" name="email" required placeholder="your.email@example.com">
+                </div>
+                <div class="form-group">
+                    <label for="signUpPassword">Password</label>
+                    <input type="password" id="signUpPassword" name="password" required placeholder="Create a password" minlength="8">
+                    <small style="color: var(--gray-500); font-size: 0.85rem;">Must be at least 8 characters</small>
+                </div>
+                <div class="form-group">
+                    <label for="confirmPassword">Confirm Password</label>
+                    <input type="password" id="confirmPassword" name="confirmPassword" required placeholder="Confirm your password">
+                </div>
+                <div class="form-options">
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="agreeTerms" required>
+                        <span>I agree to the <a href="#" style="color: var(--sage-600);">Terms & Conditions</a></span>
+                    </label>
+                </div>
+                <button type="submit" class="submit-btn">Create Account</button>
+            </form>
+        </div>
+
+        <a href="index.html" class="back-link">
+            <span>←</span>
+            <span>Back to Home</span>
+        </a>
+    </div>
+
+
+    <script>
+        // Check URL parameters to determine if user came from sign in or sign up
+        const urlParams = new URLSearchParams(window.location.search);
+        const mode = urlParams.get('mode') || 'signin';
+
+        // Initialize page based on mode
+        if (mode === 'signup') {
+            switchTab('signup');
+        }
+
+        function switchTab(tab) {
+            // Update tabs
+            document.getElementById('signInTab').classList.toggle('active', tab === 'signin');
+            document.getElementById('signUpTab').classList.toggle('active', tab === 'signup');
+
+            // Update content
+            document.getElementById('signInContent').classList.toggle('active', tab === 'signin');
+            document.getElementById('signUpContent').classList.toggle('active', tab === 'signup');
+
+            // Update title and subtitle
+            if (tab === 'signin') {
+                document.getElementById('pageTitle').textContent = 'Welcome Back';
+                document.getElementById('pageSubtitle').textContent = 'Sign in to continue your wellness journey';
+            } else {
+                document.getElementById('pageTitle').textContent = 'Join Us';
+                document.getElementById('pageSubtitle').textContent = 'Create your account and start your wellness journey';
+            }
+
+            // Clear messages
+            clearMessages();
+        }
+
+        function clearMessages() {
+            document.getElementById('signInError').classList.remove('show');
+            document.getElementById('signInSuccess').classList.remove('show');
+            document.getElementById('signUpError').classList.remove('show');
+            document.getElementById('signUpSuccess').classList.remove('show');
+        }
+
+        function showError(elementId, message) {
+            const errorEl = document.getElementById(elementId);
+            errorEl.textContent = message;
+            errorEl.classList.add('show');
+            setTimeout(() => {
+                errorEl.classList.remove('show');
+            }, 5000);
+        }
+
+        function showSuccess(elementId, message) {
+            const successEl = document.getElementById(elementId);
+            successEl.textContent = message;
+            successEl.classList.add('show');
+            setTimeout(() => {
+                successEl.classList.remove('show');
+            }, 3000);
+        }
+
+        // OAuth Sign In
+        function signInWithProvider(provider) {
+            console.log(`Signing in with ${provider}...`);
+            // In a real application, this would redirect to OAuth provider
+            // For demo purposes, we'll simulate it
+            showSuccess('signInSuccess', `Redirecting to ${provider}...`);
+            
+            // Simulate OAuth flow (replace with actual OAuth implementation)
+            setTimeout(() => {
+                // Store user session
+                const userData = {
+                    email: `user@${provider}.com`,
+                    name: `${provider} User`,
+                    provider: provider,
+                    loginTime: new Date().toISOString()
+                };
+                localStorage.setItem('chairYogaUser', JSON.stringify(userData));
+                
+                // Redirect to home page
+                window.location.href = 'index.html';
+            }, 1500);
+        }
+
+        // OAuth Sign Up
+        function signUpWithProvider(provider) {
+            console.log(`Signing up with ${provider}...`);
+            // In a real application, this would redirect to OAuth provider
+            showSuccess('signUpSuccess', `Redirecting to ${provider}...`);
+            
+            // Simulate OAuth flow (replace with actual OAuth implementation)
+            setTimeout(() => {
+                // Store user session
+                const userData = {
+                    email: `user@${provider}.com`,
+                    name: `${provider} User`,
+                    provider: provider,
+                    signupTime: new Date().toISOString()
+                };
+                localStorage.setItem('chairYogaUser', JSON.stringify(userData));
+                
+                // Redirect to home page
+                window.location.href = 'index.html';
+            }, 1500);
+        }
+
+        // Email/Password Sign In
+        function handleSignIn(event) {
+            event.preventDefault();
+            clearMessages();
+
+            const email = document.getElementById('signInEmail').value;
+            const password = document.getElementById('signInPassword').value;
+            const rememberMe = document.getElementById('rememberMe').checked;
+
+            // Validate email
+            if (!email || !email.includes('@')) {
+                showError('signInError', 'Please enter a valid email address');
+                return;
+            }
+
+            // Check if user exists in localStorage (demo)
+            const storedUsers = JSON.parse(localStorage.getItem('chairYogaUsers') || '[]');
+            const user = storedUsers.find(u => u.email === email);
+
+            if (!user) {
+                showError('signInError', 'No account found with this email. Please sign up first.');
+                return;
+            }
+
+            if (user.password !== password) {
+                showError('signInError', 'Incorrect password. Please try again.');
+                return;
+            }
+
+            // Store user session
+            const userData = {
+                email: user.email,
+                name: user.name || user.email.split('@')[0],
+                loginTime: new Date().toISOString(),
+                rememberMe: rememberMe
+            };
+            localStorage.setItem('chairYogaUser', JSON.stringify(userData));
+
+            showSuccess('signInSuccess', 'Signing in...');
+            
+            setTimeout(() => {
+                window.location.href = 'index.html';
+            }, 1000);
+        }
+
+        // Email/Password Sign Up
+        function handleSignUp(event) {
+            event.preventDefault();
+            clearMessages();
+
+            const email = document.getElementById('signUpEmail').value;
+            const password = document.getElementById('signUpPassword').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+            const agreeTerms = document.getElementById('agreeTerms').checked;
+
+            // Validate email
+            if (!email || !email.includes('@')) {
+                showError('signUpError', 'Please enter a valid email address');
+                return;
+            }
+
+            // Validate password
+            if (password.length < 8) {
+                showError('signUpError', 'Password must be at least 8 characters long');
+                return;
+            }
+
+            // Check password match
+            if (password !== confirmPassword) {
+                showError('signUpError', 'Passwords do not match');
+                return;
+            }
+
+            // Check terms
+            if (!agreeTerms) {
+                showError('signUpError', 'Please agree to the Terms & Conditions');
+                return;
+            }
+
+            // Check if user already exists
+            const storedUsers = JSON.parse(localStorage.getItem('chairYogaUsers') || '[]');
+            if (storedUsers.find(u => u.email === email)) {
+                showError('signUpError', 'An account with this email already exists. Please sign in instead.');
+                return;
+            }
+
+            // Create new user
+            const newUser = {
+                email: email,
+                password: password, // In production, this should be hashed
+                name: email.split('@')[0],
+                signupTime: new Date().toISOString()
+            };
+
+            storedUsers.push(newUser);
+            localStorage.setItem('chairYogaUsers', JSON.stringify(storedUsers));
+
+            // Store user session
+            const userData = {
+                email: newUser.email,
+                name: newUser.name,
+                signupTime: newUser.signupTime
+            };
+            localStorage.setItem('chairYogaUser', JSON.stringify(userData));
+
+            showSuccess('signUpSuccess', 'Account created successfully! Redirecting...');
+            
+            setTimeout(() => {
+                window.location.href = 'index.html';
+            }, 1500);
+        }
+
+        function handleForgotPassword(event) {
+            event.preventDefault();
+            const email = document.getElementById('signInEmail').value;
+            
+            if (!email) {
+                showError('signInError', 'Please enter your email address first');
+                return;
+            }
+
+            showSuccess('signInSuccess', 'Password reset link sent to your email!');
+            // In production, this would send an actual password reset email
+        }
+    </script>
+</body>
+</html>
+

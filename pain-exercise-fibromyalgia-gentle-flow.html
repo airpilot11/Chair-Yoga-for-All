@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fibromyalgia Gentle Flow | Ease & Breathe Pain Relief</title>
+    <style>
+        :root {
+            --soft-blue-900: #1e3a8a;
+            --soft-blue-800: #1e40af;
+            --soft-blue-700: #1d4ed8;
+            --soft-blue-600: #2563eb;
+            --soft-blue-500: #3b82f6;
+            --soft-blue-400: #60a5fa;
+            --gentle-gray-300: #d1d5db;
+            --gentle-gray-200: #e5e7eb;
+            --gentle-gray-100: #f3f4f6;
+            --warm-white-100: #fefefe;
+            --warm-white-200: #fafafa;
+            --warm-white-300: #f5f5f5;
+            --gold-400: #fbbf24;
+            --gold-200: #fde68a;
+            --gray-800: #262626;
+            --gray-700: #404040;
+            --gray-100: #f5f5f5;
+            --font-primary: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            --font-secondary: 'Poppins', sans-serif;
+            --container-max-width: 1000px;
+        }
+        body {
+            font-family: var(--font-primary);
+            line-height: 1.6;
+            color: var(--gray-100);
+            background: linear-gradient(135deg, var(--soft-blue-900) 0%, var(--soft-blue-700) 60%, var(--gentle-gray-200) 100%);
+            min-height: 100vh;
+            animation: gentleBreathing 26s ease-in-out infinite;
+        }
+        @keyframes gentleBreathing {
+            0%, 100% { filter: brightness(1) saturate(1); }
+            25% { filter: brightness(1.01) saturate(1.02); }
+            50% { filter: brightness(1.02) saturate(1.05); }
+            75% { filter: brightness(1.01) saturate(1.02); }
+        }
+        .nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(30, 58, 138, 0.98);
+            backdrop-filter: blur(10px);
+            border-bottom: 2px solid var(--gold-400);
+            z-index: 1000;
+            padding: 1rem 0;
+        }
+        .nav-container {
+            max-width: var(--container-max-width);
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .nav-logo h1 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--gold-400);
+            font-family: var(--font-secondary);
+        }
+        .nav-logo p {
+            font-size: 0.9rem;
+            color: var(--gray-100);
+        }
+        .nav-actions {
+            display: flex;
+            gap: 1rem;
+        }
+        .nav-btn {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.75rem 1.5rem;
+            background: var(--gold-400);
+            color: var(--gray-800);
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            font-family: inherit;
+        }
+        .nav-btn:hover {
+            background: var(--gentle-gray-300);
+            color: var(--gray-800);
+            transform: translateY(-2px);
+        }
+        .nav-btn.secondary {
+            background: rgba(255,255,255,0.1);
+            color: var(--gray-100);
+        }
+        .main-content {
+            max-width: var(--container-max-width);
+            margin: 0 auto;
+            padding: 6rem 2rem 4rem;
+        }
+        .exercise-header {
+            text-align: center;
+            margin-bottom: 3rem;
+            padding: 3rem 2rem;
+            background: rgba(29, 78, 216, 0.15);
+            border-radius: 2rem 2rem 2rem 2rem;
+            border: 2.5px solid var(--gold-400);
+            position: relative;
+            overflow: hidden;
+            backdrop-filter: blur(8px);
+        }
+        .gentle-animation {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            width: 60px;
+            height: 60px;
+            background: var(--gentle-gray-300);
+            border-radius: 50%;
+            animation: gentleGlow 22s ease-in-out infinite;
+            box-shadow: 0 0 24px rgba(209, 213, 219, 0.4);
+        }
+        .gentle-animation::before {
+            content: '';
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            width: 8px;
+            height: 8px;
+            background: rgba(0, 0, 0, 0.15);
+            border-radius: 50%;
+        }
+        @keyframes gentleGlow {
+            0%, 100% { transform: scale(1) rotate(0deg); box-shadow: 0 0 24px rgba(209, 213, 219, 0.4); }
+            16.66% { transform: scale(1.02) rotate(60deg); box-shadow: 0 0 26px rgba(209, 213, 219, 0.45); }
+            33.33% { transform: scale(1.04) rotate(120deg); box-shadow: 0 0 28px rgba(209, 213, 219, 0.5); }
+            50% { transform: scale(1.06) rotate(180deg); box-shadow: 0 0 30px rgba(209, 213, 219, 0.55); }
+            66.66% { transform: scale(1.04) rotate(240deg); box-shadow: 0 0 28px rgba(209, 213, 219, 0.5); }
+            83.33% { transform: scale(1.02) rotate(300deg); box-shadow: 0 0 26px rgba(209, 213, 219, 0.45); }
+        }
+        .exercise-title {
+            font-size: clamp(2.5rem, 5vw, 3.5rem);
+            font-weight: 800;
+            color: var(--gold-400);
+            margin-bottom: 1rem;
+            font-family: var(--font-secondary);
+            position: relative;
+            z-index: 2;
+        }
+        .exercise-subtitle {
+            font-size: 1.25rem;
+            color: var(--gray-100);
+            max-width: 600px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+        .gentle-visual {
+            background: rgba(29, 78, 216, 0.15);
+            padding: 3rem 2rem;
+            border-radius: 2rem 2rem 2rem 2rem;
+            margin: 3rem 0;
+            text-align: center;
+            box-shadow: 0 8px 30px rgba(30, 58, 138, 0.13);
+            border: 2.5px solid var(--gold-400);
+            backdrop-filter: blur(8px);
+        }
+        .gentle-sequence {
+            display: flex;
+            justify-content: space-around;
+            margin: 2rem 0;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+        .gentle-step {
+            text-align: center;
+            padding: 1rem;
+            background: rgba(96, 165, 250, 0.1);
+            border-radius: 1.5rem;
+            min-width: 120px;
+            border: 2px solid transparent;
+            transition: all 0.3s ease;
+            color: var(--gray-100);
+        }
+        .gentle-step.active {
+            border-color: var(--gold-400);
+            background: rgba(251, 191, 36, 0.15);
+            transform: scale(1.05);
+            color: var(--gray-800);
+        }
+        .gentle-step-icon {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+            color: var(--gentle-gray-300);
+        }
+        .gentle-step-name {
+            font-weight: 600;
+            color: var(--gray-100);
+            font-size: 0.9rem;
+        }
+        .exercise-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+        .exercise-instructions {
+            background: rgba(96, 165, 250, 0.1);
+            padding: 2.5rem;
+            border-radius: 2rem 2rem 2rem 2rem;
+            box-shadow: 0 4px 20px rgba(30, 58, 138, 0.08);
+            border: 2px solid var(--gold-400);
+            backdrop-filter: blur(10px);
+            color: var(--gray-100);
+        }
+        .instruction-list {
+            list-style: none;
+            counter-reset: step-counter;
+            margin-bottom: 2rem;
+        }
+        .instruction-list li {
+            margin-bottom: 1rem;
+            padding: 1rem;
+            background: rgba(29, 78, 216, 0.1);
+            border-radius: 0.75rem;
+            border-left: 4px solid var(--gold-400);
+            position: relative;
+            counter-increment: step-counter;
+            color: var(--gray-100);
+            font-weight: 500;
+        }
+        .instruction-list li::before {
+            content: counter(step-counter);
+            position: absolute;
+            left: -15px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: var(--gold-400);
+            color: var(--gray-800);
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+        .exercise-timer {
+            background: linear-gradient(135deg, var(--soft-blue-700), var(--soft-blue-600));
+            color: var(--gray-100);
+            padding: 2.5rem;
+            border-radius: 2rem 2rem 2rem 2rem;
+            text-align: center;
+            box-shadow: 0 4px 20px rgba(30, 58, 138, 0.13);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 2rem;
+        }
+        .timer-title {
+            font-size: 1.5rem;
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+            font-family: var(--font-secondary);
+            color: var(--gold-400);
+            letter-spacing: 0.5px;
+        }
+        .timer-display {
+            font-size: 3rem;
+            font-weight: 900;
+            margin-bottom: 0.5rem;
+            font-family: var(--font-secondary);
+            letter-spacing: 2px;
+            color: var(--gold-400);
+            text-shadow: 0 2px 16px rgba(0,0,0,0.18);
+        }
+        .timer-status {
+            font-size: 1.1rem;
+            margin-bottom: 1.5rem;
+            color: var(--gold-200);
+            font-weight: 600;
+        }
+        .timer-controls {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            margin-bottom: 2rem;
+            width: 100%;
+        }
+        .timer-btn {
+            padding: 0.9rem 2rem;
+            background: var(--gold-400);
+            color: var(--gray-800);
+            border: none;
+            border-radius: 0.8rem;
+            font-weight: 700;
+            font-size: 1.05rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-family: inherit;
+            box-shadow: 0 2px 12px rgba(251,191,36,0.2);
+            display: flex;
+            align-items: center;
+            gap: 0.7rem;
+        }
+        .timer-btn:active {
+            transform: scale(0.97);
+        }
+        .timer-btn:hover:not(:disabled) {
+            background: var(--gentle-gray-300);
+            color: var(--gray-800);
+        }
+        .timer-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+        .progress-bar {
+            width: 100%;
+            height: 12px;
+            background: rgba(251, 191, 36, 0.2);
+            border-radius: 6px;
+            overflow: hidden;
+            margin-bottom: 1.5rem;
+        }
+        .progress-fill {
+            height: 100%;
+            background: var(--gold-400);
+            width: 0%;
+            transition: width 1s linear;
+        }
+        .timer-recommend {
+            font-size: 1rem;
+            color: var(--gold-200);
+            margin-top: 1.5rem;
+            opacity: 0.95;
+            font-weight: 500;
+        }
+        @media (max-width: 768px) {
+            .exercise-content {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+            .timer-display {
+                font-size: 2rem;
+            }
+            .timer-btn {
+                font-size: 0.95rem;
+                padding: 0.8rem 1.3rem;
+            }
+            .timer-controls {
+                flex-direction: column;
+                gap: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="nav">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <h1>💙 Fibromyalgia Gentle Flow</h1>
+                <p>Gentle Support Exercise</p>
+            </div>
+            <div class="nav-actions">
+                <button onclick="history.back()" class="nav-btn secondary">← Back</button>
+                <a href="index.html" class="nav-btn">🏠 Return Home</a>
+            </div>
+        </div>
+    </nav>
+    <main class="main-content">
+        <section class="exercise-header">
+            <div class="gentle-animation"></div>
+            <h1 class="exercise-title">💙 Fibromyalgia Gentle Flow</h1>
+            <p class="exercise-subtitle">
+                Extra-gentle movements designed for those with fibromyalgia and chronic pain conditions. Focus on comfort and gradual relief.
+            </p>
+        </section>
+        <section class="gentle-visual">
+            <h2 class="section-title">💙 Gentle Support Sequence</h2>
+            <div class="gentle-sequence">
+                <div class="gentle-step" id="step1">
+                    <div class="gentle-step-icon">🧘‍♀️</div>
+                    <div class="gentle-step-name">Gentle Warm-up</div>
+                </div>
+                <div class="gentle-step" id="step2">
+                    <div class="gentle-step-icon">🫂</div>
+                    <div class="gentle-step-name">Breathing Support</div>
+                </div>
+                <div class="gentle-step" id="step3">
+                    <div class="gentle-step-icon">🌊</div>
+                    <div class="gentle-step-name">Gentle Movement</div>
+                </div>
+                <div class="gentle-step" id="step4">
+                    <div class="gentle-step-icon">🤲</div>
+                    <div class="gentle-step-name">Comfort Stretches</div>
+                </div>
+                <div class="gentle-step" id="step5">
+                    <div class="gentle-step-icon">💆‍♀️</div>
+                    <div class="gentle-step-name">Pain Relief</div>
+                </div>
+                <div class="gentle-step" id="step6">
+                    <div class="gentle-step-icon">😌</div>
+                    <div class="gentle-step-name">Final Rest</div>
+                </div>
+            </div>
+            <p style="color: var(--gray-100); margin-top: 1.5rem; font-size: 1.2rem; font-weight: 700; text-align: center; background: rgba(96, 165, 250, 0.1); padding: 1rem; border-radius: 1rem; border: 2px solid var(--gold-400);">
+                <strong style="color: var(--gold-400);">Current Focus:</strong> <span id="currentFocus" style="color: var(--gray-100);">Preparing for gentle support...</span>
+            </p>
+        </section>
+        <div class="exercise-content">
+            <div class="exercise-instructions">
+                <h2 class="section-title">💙 Gentle Support Techniques</h2>
+                <ol class="instruction-list">
+                    <li>Begin with very gentle breathing exercises to help your body relax and prepare for movement.</li>
+                    <li>Practice gentle, slow movements that respect your body's current comfort level.</li>
+                    <li>Include gentle stretches that focus on comfort rather than intensity.</li>
+                    <li>Add gentle pain relief techniques that work with your body's needs.</li>
+                    <li>Practice gentle self-massage and comfort techniques for tender areas.</li>
+                    <li>Finish with complete rest and gentle breathing for maximum comfort.</li>
+                </ol>
+                <div style="background: rgba(29,78,216,0.1); padding: 1.5rem; border-radius: 1rem; border-left: 4px solid var(--gold-400); color: var(--gray-100); font-weight: 500;">
+                    <strong style="color: var(--gold-400);">💙 Gentle Support Tip:</strong> Listen to your body carefully. If any movement causes discomfort, stop immediately. This is about comfort and gentle support, not pushing through pain.
+                </div>
+            </div>
+            <div class="exercise-timer">
+                <h2 class="timer-title">⏰ Support Timer</h2>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+                <div class="timer-display" id="timerDisplay">10:00</div>
+                <div class="timer-status" id="timerStatus">Ready for gentle support...</div>
+                <div class="timer-controls">
+                    <button class="timer-btn" id="startBtn" onclick="startRelief()">
+                        <span>💙</span> Begin Support
+                    </button>
+                    <button class="timer-btn" id="pauseBtn" onclick="pauseTimer()" disabled>
+                        <span>⏸️</span> Pause
+                    </button>
+                    <button class="timer-btn" id="resetBtn" onclick="resetTimer()">
+                        <span>🔄</span> Reset
+                    </button>
+                </div>
+                <div class="timer-recommend">
+                    Recommended: 10 minutes for complete gentle support
+                </div>
+            </div>
+        </div>
+    </main>
+    <script>
+        let timerInterval;
+        let reliefInterval;
+        let timeRemaining = 600; // 10 minutes
+        let totalTime = 600;
+        let isPaused = false;
+        let isRelieving = false;
+        let currentStep = 0;
+        const gentleSteps = [
+            { id: 'step1', name: 'Gentle Warm-up', duration: 90000 },
+            { id: 'step2', name: 'Breathing Support', duration: 120000 },
+            { id: 'step3', name: 'Gentle Movement', duration: 120000 },
+            { id: 'step4', name: 'Comfort Stretches', duration: 120000 },
+            { id: 'step5', name: 'Pain Relief', duration: 90000 },
+            { id: 'step6', name: 'Final Rest', duration: 60000 }
+        ];
+        const timerDisplay = document.getElementById('timerDisplay');
+        const timerStatus = document.getElementById('timerStatus');
+        const startBtn = document.getElementById('startBtn');
+        const pauseBtn = document.getElementById('pauseBtn');
+        const resetBtn = document.getElementById('resetBtn');
+        const progressFill = document.getElementById('progressFill');
+        const currentFocus = document.getElementById('currentFocus');
+        function formatTime(seconds) {
+            const mins = Math.floor(seconds / 60);
+            const secs = seconds % 60;
+            return `${mins}:${secs.toString().padStart(2, '0')}`;
+        }
+        function updateDisplay() {
+            timerDisplay.textContent = formatTime(timeRemaining);
+            const progress = ((totalTime - timeRemaining) / totalTime) * 100;
+            progressFill.style.width = `${progress}%`;
+        }
+        function updateGentleStep(stepIndex) {
+            document.querySelectorAll('.gentle-step').forEach(step => {
+                step.classList.remove('active');
+            });
+            const currentStepElement = document.getElementById(`step${stepIndex + 1}`);
+            if (currentStepElement) {
+                currentStepElement.classList.add('active');
+            }
+            const step = gentleSteps[stepIndex];
+            if (step) {
+                currentFocus.textContent = `Focusing on: ${step.name}`;
+                timerStatus.textContent = `Focus on ${step.name.toLowerCase()}...`;
+            }
+        }
+        function startRelief() {
+            if (!isPaused) {
+                timerStatus.textContent = "Gentle support session started! 💙";
+                isRelieving = true;
+                currentStep = 0;
+                startGentleSequence();
+            } else {
+                timerStatus.textContent = "Support resumed!";
+                isPaused = false;
+                isRelieving = true;
+            }
+            startBtn.disabled = true;
+            pauseBtn.disabled = false;
+            timerInterval = setInterval(() => {
+                timeRemaining--;
+                updateDisplay();
+                if (timeRemaining <= 0) {
+                    completeExercise();
+                }
+            }, 1000);
+        }
+        function startGentleSequence() {
+            if (!isRelieving) return;
+            updateGentleStep(currentStep);
+            setTimeout(() => {
+                if (isRelieving) {
+                    currentStep = (currentStep + 1) % gentleSteps.length;
+                    startGentleSequence();
+                }
+            }, gentleSteps[currentStep].duration);
+        }
+        function pauseTimer() {
+            clearInterval(timerInterval);
+            isPaused = true;
+            isRelieving = false;
+            timerStatus.textContent = "Paused - Resume when ready 😌";
+            startBtn.disabled = false;
+            pauseBtn.disabled = true;
+        }
+        function resetTimer() {
+            clearInterval(timerInterval);
+            timeRemaining = totalTime;
+            isPaused = false;
+            isRelieving = false;
+            currentStep = 0;
+            timerStatus.textContent = "Ready for gentle support...";
+            currentFocus.textContent = "Preparing for gentle support...";
+            document.querySelectorAll('.gentle-step').forEach(step => {
+                step.classList.remove('active');
+            });
+            startBtn.disabled = false;
+            pauseBtn.disabled = true;
+            updateDisplay();
+        }
+        function completeExercise() {
+            clearInterval(timerInterval);
+            isRelieving = false;
+            timerStatus.textContent = "💙 Gentle support complete! You are cared for!";
+            currentFocus.textContent = "Complete gentle support achieved";
+            startBtn.disabled = true;
+            pauseBtn.disabled = true;
+            document.body.style.background = "linear-gradient(135deg, #d1d5db, #fde68a)";
+            setTimeout(() => {
+                document.body.style.background = "linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 60%, #e5e7eb 100%)";
+            }, 3000);
+        }
+        updateDisplay();
+    </script>
+</body>
+</html> 

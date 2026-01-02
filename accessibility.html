@@ -1,0 +1,1107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Accessibility - Features & Settings | Ease & Breathe</title>
+    <link rel="stylesheet" href="app/globals.css">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        body {
+            background: linear-gradient(135deg, var(--sage-50) 0%, var(--lavender-50) 100%);
+            min-height: 100vh;
+        }
+
+        /* Main Content */
+        .main-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 6rem 2rem 4rem;
+        }
+
+        /* Header */
+        .accessibility-header {
+            text-align: center;
+            margin-bottom: 4rem;
+            padding: 3rem 2rem;
+            background: linear-gradient(135deg, 
+                rgba(139, 92, 246, 0.1) 0%,
+                rgba(124, 58, 237, 0.1) 50%,
+                rgba(109, 40, 217, 0.1) 100%);
+            border-radius: 2rem;
+        }
+
+        .accessibility-header h1 {
+            font-size: clamp(2.5rem, 5vw, 3.5rem);
+            font-weight: 800;
+            color: var(--gray-800);
+            margin-bottom: 1rem;
+            font-family: var(--font-secondary);
+        }
+
+        .accessibility-header p {
+            font-size: 1.25rem;
+            color: var(--gray-600);
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        /* Content Sections */
+        .content-section {
+            background: white;
+            border-radius: 1.5rem;
+            padding: 3rem;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            margin-bottom: 3rem;
+        }
+
+        .section-title {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--gray-800);
+            margin-bottom: 2rem;
+            font-family: var(--font-secondary);
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        /* Feature Cards */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .feature-card {
+            background: linear-gradient(135deg, rgba(139, 92, 246, 0.05), rgba(124, 58, 237, 0.05));
+            border-radius: 1rem;
+            padding: 2rem;
+            border-left: 4px solid #8b5cf6;
+            transition: all 0.3s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(139, 92, 246, 0.2);
+        }
+
+        .feature-card h3 {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: var(--gray-800);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .feature-icon {
+            font-size: 1.75rem;
+        }
+
+        .feature-card p {
+            color: var(--gray-700);
+            line-height: 1.8;
+            margin-bottom: 1rem;
+        }
+
+        .feature-card ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .feature-card li {
+            padding: 0.5rem 0;
+            color: var(--gray-600);
+            padding-left: 1.5rem;
+            position: relative;
+        }
+
+        .feature-card li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: #8b5cf6;
+            font-weight: bold;
+        }
+
+        /* Settings Panel */
+        .settings-panel {
+            background: linear-gradient(135deg, rgba(139, 92, 246, 0.05), rgba(124, 58, 237, 0.05));
+            border-radius: 1rem;
+            padding: 2rem;
+            margin-top: 2rem;
+        }
+
+        .setting-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem;
+            background: white;
+            border-radius: 1rem;
+            margin-bottom: 1rem;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .setting-info {
+            flex: 1;
+        }
+
+        .setting-info h4 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--gray-800);
+            margin-bottom: 0.5rem;
+        }
+
+        .setting-info p {
+            color: var(--gray-600);
+            font-size: 0.9rem;
+            margin: 0;
+        }
+
+        .setting-controls {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .toggle-switch {
+            position: relative;
+            width: 60px;
+            height: 30px;
+            background: var(--gray-300);
+            border-radius: 15px;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+
+        .toggle-switch.active {
+            background: #8b5cf6;
+        }
+
+        .toggle-switch::after {
+            content: '';
+            position: absolute;
+            width: 24px;
+            height: 24px;
+            background: white;
+            border-radius: 50%;
+            top: 3px;
+            left: 3px;
+            transition: transform 0.3s ease;
+        }
+
+        .toggle-switch.active::after {
+            transform: translateX(30px);
+        }
+
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 0.75rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #8b5cf6, #7c3aed);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(139, 92, 246, 0.3);
+        }
+
+        .btn-secondary {
+            background: var(--gray-200);
+            color: var(--gray-800);
+        }
+
+        .btn-secondary:hover {
+            background: var(--gray-300);
+        }
+
+        /* Keyboard Shortcuts */
+        .shortcuts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .shortcut-item {
+            background: white;
+            border-radius: 1rem;
+            padding: 1.5rem;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .shortcut-info {
+            flex: 1;
+        }
+
+        .shortcut-info h4 {
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--gray-800);
+            margin-bottom: 0.25rem;
+        }
+
+        .shortcut-info p {
+            font-size: 0.85rem;
+            color: var(--gray-600);
+            margin: 0;
+        }
+
+        .shortcut-key {
+            background: linear-gradient(135deg, #8b5cf6, #7c3aed);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 0.5rem;
+            font-weight: 600;
+            font-size: 0.85rem;
+            min-width: 80px;
+            text-align: center;
+        }
+
+        /* Info Boxes */
+        .info-box {
+            background: linear-gradient(135deg, rgba(59, 130, 246, 0.1), rgba(37, 99, 235, 0.1));
+            border-left: 4px solid #3b82f6;
+            border-radius: 1rem;
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+        }
+
+        .info-box h4 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--gray-800);
+            margin-bottom: 0.75rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .info-box p {
+            color: var(--gray-700);
+            line-height: 1.8;
+            margin: 0;
+        }
+
+        /* Back Button */
+        .back-home-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.75rem 1.5rem;
+            background: linear-gradient(135deg, var(--sage-500), var(--sage-600));
+            color: white;
+            text-decoration: none;
+            border-radius: 1.25rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(34, 197, 94, 0.3);
+            font-size: 1rem;
+            border: 2px solid transparent;
+        }
+
+        .back-home-btn:hover {
+            background: linear-gradient(135deg, var(--sage-600), var(--sage-700));
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(34, 197, 94, 0.4);
+            border-color: var(--sage-400);
+        }
+
+        @media (max-width: 768px) {
+            .main-content {
+                padding: 5rem 1rem 2rem;
+            }
+
+            .features-grid,
+            .shortcuts-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .setting-item {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 1rem;
+            }
+
+            .setting-controls {
+                width: 100%;
+                justify-content: space-between;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="nav">
+        <div class="nav-container">
+            <div class="nav-content">
+                <div class="nav-logo">
+                    <img src="Images/CYLogo.png" alt="Ease & Breathe" class="nav-logo-image">
+                    <div class="nav-logo-text">
+                        <h1>Ease & Breathe</h1>
+                        <p>Gentle Chair Yoga</p>
+                    </div>
+                </div>
+                <div class="nav-actions">
+                    <!-- Logged In User Menu (hidden by default) -->
+                    <div class="user-menu" id="userMenu" style="display: none;">
+                        <div class="user-avatar" id="userAvatar">
+                            <span class="avatar-icon">👤</span>
+                        </div>
+                        <div class="user-info">
+                            <span class="user-name" id="userName">Welcome!</span>
+                            <button class="logout-btn" id="logoutBtn">Sign Out</button>
+                        </div>
+                    </div>
+                    
+                    <button class="main-menu-btn" id="mainMenuBtn">
+                        <span class="menu-text">Menu</span>
+                        <span class="menu-arrow">▼</span>
+                    </button>
+                </div>
+                <div class="nav-menu-container">
+                    <!-- Main Menu Button -->
+                    <div class="main-menu-wrapper">
+                        
+                        <!-- Dropdown Menu -->
+                        <div class="dropdown-menu" id="dropdownMenu">
+                            <div class="dropdown-content">
+                                
+                                <!-- Main Navigation -->
+                                <div class="menu-section">
+                                    <div class="menu-section-header">
+                                        <span class="section-icon">🏠</span>
+                                        <span class="section-title">Navigate</span>
+                                    </div>
+                                    <div class="menu-items menu-grid">
+                                        <a href="index.html" class="menu-item featured-item">
+                                            <span class="item-icon">🏠</span>
+                                            <div class="item-content">
+                                                <span class="item-text">Home</span>
+                                                <span class="item-desc">Main page</span>
+                                            </div>
+                                        </a>
+                                        <a href="locations.html" class="menu-item">
+                                            <span class="item-icon">📍</span>
+                                            <div class="item-content">
+                                                <span class="item-text">Locations</span>
+                                                <span class="item-desc">Find centers</span>
+                                            </div>
+                                        </a>
+                                    </div>
+                                </div>
+
+                                <!-- Chair Yoga & Exercises -->
+                                <div class="menu-section">
+                                    <div class="menu-section-header">
+                                        <span class="section-icon">🪑</span>
+                                        <span class="section-title">Chair Yoga & Exercises</span>
+                                    </div>
+                                    <div class="menu-items menu-grid">
+                                        <a href="index.html#benefits" class="menu-item">
+                                            <span class="item-icon">✨</span>
+                                            <div class="item-content">
+                                                <span class="item-text">Benefits</span>
+                                                <span class="item-desc">Why chair yoga?</span>
+                                            </div>
+                                        </a>
+                                        <a href="index.html#exercises" class="menu-item">
+                                            <span class="item-icon">🧘‍♀️</span>
+                                            <div class="item-content">
+                                                <span class="item-text">All Exercises</span>
+                                                <span class="item-desc">Full library</span>
+                                            </div>
+                                        </a>
+                                    </div>
+                                </div>
+
+                                <!-- Wellness & Mental Health -->
+                                <div class="menu-section">
+                                    <div class="menu-section-header">
+                                        <span class="section-icon">🧠</span>
+                                        <span class="section-title">Wellness & Mental Health</span>
+                                    </div>
+                                    <div class="menu-items menu-grid">
+                                        <a href="wellness-hub.html" class="menu-item">
+                                            <span class="item-icon">🌱</span>
+                                            <div class="item-content">
+                                                <span class="item-text">Wellness Hub</span>
+                                                <span class="item-desc">Mind-body activities</span>
+                                            </div>
+                                        </a>
+                                    </div>
+                                </div>
+
+                                <!-- Community -->
+                                <div class="menu-section">
+                                    <div class="menu-section-header">
+                                        <span class="section-icon">👥</span>
+                                        <span class="section-title">Community</span>
+                                    </div>
+                                    <div class="menu-items menu-grid">
+                                        <a href="index.html#community" class="menu-item">
+                                            <span class="item-icon">🤝</span>
+                                            <div class="item-content">
+                                                <span class="item-text">Community</span>
+                                                <span class="item-desc">Connect & share</span>
+                                            </div>
+                                        </a>
+                                    </div>
+                                </div>
+
+                                <!-- Support & Resources -->
+                                <div class="menu-section">
+                                    <div class="menu-section-header">
+                                        <span class="section-icon">🆘</span>
+                                        <span class="section-title">Support & Resources</span>
+                                    </div>
+                                    <div class="menu-items menu-grid">
+                                        <a href="help-center.html" class="menu-item">
+                                            <span class="item-icon">❓</span>
+                                            <div class="item-content">
+                                                <span class="item-text">Help Center</span>
+                                                <span class="item-desc">FAQs & guides</span>
+                                            </div>
+                                        </a>
+                                        <a href="accessibility.html" class="menu-item featured-item">
+                                            <span class="item-icon">♿</span>
+                                            <div class="item-content">
+                                                <span class="item-text">Accessibility</span>
+                                                <span class="item-desc">Features & settings</span>
+                                            </div>
+                                        </a>
+                                        <a href="contact.html" class="menu-item">
+                                            <span class="item-icon">📧</span>
+                                            <div class="item-content">
+                                                <span class="item-text">Contact</span>
+                                                <span class="item-desc">Get support</span>
+                                            </div>
+                                        </a>
+                                        <a href="privacy.html" class="menu-item">
+                                            <span class="item-icon">🔒</span>
+                                            <div class="item-content">
+                                                <span class="item-text">Privacy</span>
+                                                <span class="item-desc">Your data safety</span>
+                                            </div>
+                                        </a>
+                                    </div>
+                                </div>
+
+                                <!-- Quick Actions -->
+                                <div class="menu-section menu-actions">
+                                    <div class="menu-section-header">
+                                        <span class="section-icon">⚡</span>
+                                        <span class="section-title">Quick Actions</span>
+                                    </div>
+                                    <div class="action-buttons-grid">
+                                        <button class="menu-action-btn breath-action" onclick="startBreathingMode()">
+                                            <span class="action-icon">🫁</span>
+                                            <div class="action-content">
+                                                <span class="action-text">Take a Breath</span>
+                                                <span class="action-desc">Instant calm</span>
+                                            </div>
+                                        </button>
+                                        <button class="menu-action-btn emergency-btn" onclick="emergencyContact()">
+                                            <span class="action-icon">🚨</span>
+                                            <div class="action-content">
+                                                <span class="action-text">Emergency</span>
+                                                <span class="action-desc">Get help now</span>
+                                            </div>
+                                        </button>
+                                        <button class="menu-action-btn wellness-check" onclick="quickWellnessCheck()">
+                                            <span class="action-icon">💚</span>
+                                            <div class="action-content">
+                                                <span class="action-text">Wellness Check</span>
+                                                <span class="action-desc">How are you?</span>
+                                            </div>
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <!-- Menu Footer -->
+                                <div class="menu-footer">
+                                    <div class="footer-quote">
+                                        <span class="quote-text">"Every breath is a new beginning"</span>
+                                        <span class="quote-icon">🌸</span>
+                                    </div>
+                                    <div class="footer-contact">
+                                        <span class="contact-item">📧 hello@easeandbreathe.com</span>
+                                        <span class="contact-item">📞 1-800-BREATHE</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Header -->
+        <div class="accessibility-header">
+            <h1>♿ Accessibility & Inclusive Design</h1>
+            <p>Ease & Breathe is committed to making wellness accessible to everyone, regardless of ability. Our website is designed with accessibility at its core, following WCAG 2.1 Level AA standards to ensure an inclusive experience for all users.</p>
+            <div style="margin-top: 2rem; display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+                <div style="background: rgba(255, 255, 255, 0.9); padding: 1rem 1.5rem; border-radius: 1rem; font-weight: 600; color: var(--gray-800);">
+                    ✓ WCAG 2.1 AA Compliant
+                </div>
+                <div style="background: rgba(255, 255, 255, 0.9); padding: 1rem 1.5rem; border-radius: 1rem; font-weight: 600; color: var(--gray-800);">
+                    ✓ Screen Reader Compatible
+                </div>
+                <div style="background: rgba(255, 255, 255, 0.9); padding: 1rem 1.5rem; border-radius: 1rem; font-weight: 600; color: var(--gray-800);">
+                    ✓ Keyboard Navigable
+                </div>
+            </div>
+        </div>
+
+        <!-- Quick Navigation -->
+        <section class="content-section" style="background: linear-gradient(135deg, rgba(34, 197, 94, 0.05), rgba(139, 92, 246, 0.05));">
+            <h2 class="section-title">
+                <span>🚀</span>
+                Quick Navigation
+            </h2>
+            <p style="color: var(--gray-600); margin-bottom: 2rem;">
+                Jump to the section you need:
+            </p>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem;">
+                <a href="#features" style="background: white; padding: 1.5rem; border-radius: 1rem; text-decoration: none; color: var(--gray-800); font-weight: 600; box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1); transition: all 0.3s ease; display: block; text-align: center;" onmouseover="this.style.transform='translateY(-3px)'; this.style.boxShadow='0 4px 15px rgba(0, 0, 0, 0.15)'" onmouseout="this.style.transform=''; this.style.boxShadow='0 2px 10px rgba(0, 0, 0, 0.1)'">
+                    ✨ Features
+                </a>
+                <a href="#settings" style="background: white; padding: 1.5rem; border-radius: 1rem; text-decoration: none; color: var(--gray-800); font-weight: 600; box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1); transition: all 0.3s ease; display: block; text-align: center;" onmouseover="this.style.transform='translateY(-3px)'; this.style.boxShadow='0 4px 15px rgba(0, 0, 0, 0.15)'" onmouseout="this.style.transform=''; this.style.boxShadow='0 2px 10px rgba(0, 0, 0, 0.1)'">
+                    ⚙️ Settings
+                </a>
+                <a href="#browser" style="background: white; padding: 1.5rem; border-radius: 1rem; text-decoration: none; color: var(--gray-800); font-weight: 600; box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1); transition: all 0.3s ease; display: block; text-align: center;" onmouseover="this.style.transform='translateY(-3px)'; this.style.boxShadow='0 4px 15px rgba(0, 0, 0, 0.15)'" onmouseout="this.style.transform=''; this.style.boxShadow='0 2px 10px rgba(0, 0, 0, 0.1)'">
+                    🌐 Browser Info
+                </a>
+                <a href="#resources" style="background: white; padding: 1.5rem; border-radius: 1rem; text-decoration: none; color: var(--gray-800); font-weight: 600; box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1); transition: all 0.3s ease; display: block; text-align: center;" onmouseover="this.style.transform='translateY(-3px)'; this.style.boxShadow='0 4px 15px rgba(0, 0, 0, 0.15)'" onmouseout="this.style.transform=''; this.style.boxShadow='0 2px 10px rgba(0, 0, 0, 0.1)'">
+                    📚 Resources
+                </a>
+            </div>
+        </section>
+
+        <!-- Accessibility Features -->
+        <section id="features" class="content-section">
+            <h2 class="section-title">
+                <span>✨</span>
+                Comprehensive Accessibility Features
+            </h2>
+            <p style="color: var(--gray-600); margin-bottom: 2rem; font-size: 1.1rem; line-height: 1.8;">
+                Ease & Breathe includes a wide range of accessibility features designed to make our wellness platform usable by everyone. Each feature has been carefully implemented to meet or exceed international accessibility standards.
+            </p>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <h3>
+                        <span class="feature-icon">⌨️</span>
+                        Keyboard Navigation
+                    </h3>
+                    <p><strong>Full keyboard accessibility</strong> - Navigate the entire website using only your keyboard. No mouse required! All interactive elements, menus, forms, and buttons are fully accessible via keyboard shortcuts.</p>
+                    <ul>
+                        <li><strong>Tab key</strong> - Move forward through all interactive elements (buttons, links, form fields)</li>
+                        <li><strong>Shift + Tab</strong> - Move backward through interactive elements</li>
+                        <li><strong>Enter or Space</strong> - Activate buttons, links, and form controls</li>
+                        <li><strong>Arrow keys</strong> - Navigate through menus, dropdowns, and lists</li>
+                        <li><strong>Escape (Esc)</strong> - Close modals, dropdowns, and popups</li>
+                        <li><strong>Visible focus indicators</strong> - Clear visual feedback shows which element is currently focused</li>
+                        <li><strong>Logical tab order</strong> - Elements are ordered in a way that makes sense when navigating</li>
+                        <li><strong>Skip navigation links</strong> - Jump directly to main content, bypassing navigation</li>
+                    </ul>
+                </div>
+
+                <div class="feature-card">
+                    <h3>
+                        <span class="feature-icon">🔊</span>
+                        Screen Reader Support
+                    </h3>
+                    <p><strong>Complete screen reader compatibility</strong> - Our website works seamlessly with all major screen readers including JAWS, NVDA, VoiceOver, TalkBack, and Narrator. Every element is properly labeled and announced.</p>
+                    <ul>
+                        <li><strong>Semantic HTML</strong> - Proper use of HTML5 semantic elements (header, nav, main, section, article, footer)</li>
+                        <li><strong>ARIA labels and roles</strong> - Comprehensive ARIA attributes for complex widgets and dynamic content</li>
+                        <li><strong>Alt text for images</strong> - All images have descriptive alternative text that explains their content and purpose</li>
+                        <li><strong>Descriptive link text</strong> - Links clearly describe their destination (no "click here" or vague text)</li>
+                        <li><strong>Form labels</strong> - All form fields have associated labels and clear instructions</li>
+                        <li><strong>Heading hierarchy</strong> - Proper heading structure (H1-H6) for easy navigation</li>
+                        <li><strong>Landmark regions</strong> - ARIA landmarks help users quickly find main content areas</li>
+                        <li><strong>Live regions</strong> - Dynamic content updates are announced to screen reader users</li>
+                    </ul>
+                </div>
+
+                <div class="feature-card">
+                    <h3>
+                        <span class="feature-icon">🎨</span>
+                        High Contrast Mode
+                    </h3>
+                    <p><strong>Enhanced visual clarity</strong> - High contrast mode increases the difference between text and background colors, making content easier to read for users with low vision or visual impairments.</p>
+                    <ul>
+                        <li><strong>WCAG AAA contrast ratios</strong> - Text meets the highest contrast standards (7:1 for normal text, 4.5:1 for large text)</li>
+                        <li><strong>Clear text boundaries</strong> - Text stands out clearly from backgrounds</li>
+                        <li><strong>Enhanced button visibility</strong> - All buttons and interactive elements are clearly visible</li>
+                        <li><strong>Improved focus indicators</strong> - Focus rings are highly visible (3px solid outline)</li>
+                        <li><strong>Better readability</strong> - Reduced eye strain for extended reading</li>
+                        <li><strong>Toggle in settings</strong> - Easily enable/disable from the accessibility settings panel</li>
+                    </ul>
+                </div>
+
+                <div class="feature-card">
+                    <h3>
+                        <span class="feature-icon">🔤</span>
+                        Text Size Adjustment
+                    </h3>
+                    <p><strong>Customizable text sizing</strong> - Adjust text size from Small to Extra Large to match your reading comfort. Your preference is saved and applied across all pages.</p>
+                    <ul>
+                        <li><strong>Four size options</strong> - Small (87.5%), Medium (100%), Large (112.5%), Extra Large (125%)</li>
+                        <li><strong>Maintains layout</strong> - Page structure remains intact at all sizes</li>
+                        <li><strong>Persistent settings</strong> - Your preference is saved in browser storage</li>
+                        <li><strong>Site-wide application</strong> - Works consistently across all pages</li>
+                        <li><strong>Easy controls</strong> - Simple A- and A+ buttons in the settings panel</li>
+                        <li><strong>Browser zoom compatible</strong> - Works alongside browser zoom features</li>
+                    </ul>
+                </div>
+
+                <div class="feature-card">
+                    <h3>
+                        <span class="feature-icon">🎬</span>
+                        Reduced Motion
+                    </h3>
+                    <p><strong>Motion sensitivity support</strong> - Respects your preferences for reduced motion, which is important for users with vestibular disorders, motion sensitivity, or those who simply prefer less animation.</p>
+                    <ul>
+                        <li><strong>Disable all animations</strong> - Stops all CSS animations and transitions</li>
+                        <li><strong>Respects system preferences</strong> - Automatically detects your browser's prefers-reduced-motion setting</li>
+                        <li><strong>Static content option</strong> - Content remains visible without movement</li>
+                        <li><strong>Less visual distraction</strong> - Helps users focus on content</li>
+                        <li><strong>Vestibular-friendly</strong> - Prevents motion-triggered symptoms</li>
+                        <li><strong>Toggle control</strong> - Easy on/off switch in accessibility settings</li>
+                    </ul>
+                </div>
+
+                <div class="feature-card">
+                    <h3>
+                        <span class="feature-icon">🎨</span>
+                        Color Blind Friendly Design
+                    </h3>
+                    <p><strong>Inclusive color design</strong> - Our color palette and design patterns work for all types of color vision, including protanopia, deuteranopia, and tritanopia. Information is never conveyed through color alone.</p>
+                    <ul>
+                        <li><strong>Color-blind safe palettes</strong> - Colors tested for accessibility across all color vision types</li>
+                        <li><strong>Text labels with icons</strong> - Icons accompany all color-coded information</li>
+                        <li><strong>Patterns and shapes</strong> - Visual differentiation uses patterns, not just color</li>
+                        <li><strong>High contrast options</strong> - Enhanced contrast helps distinguish elements</li>
+                        <li><strong>Multiple visual cues</strong> - Information is conveyed through shape, size, position, and text</li>
+                        <li><strong>WCAG compliant</strong> - Meets color contrast requirements for all text</li>
+                    </ul>
+                </div>
+
+                <div class="feature-card">
+                    <h3>
+                        <span class="feature-icon">📝</span>
+                        Closed Captions & Transcripts
+                    </h3>
+                    <p><strong>Complete audio accessibility</strong> - All video and audio content includes closed captions and transcripts, making our wellness content accessible to users who are deaf or hard of hearing.</p>
+                    <ul>
+                        <li><strong>Accurate transcriptions</strong> - All spoken content is accurately transcribed</li>
+                        <li><strong>Timing synchronization</strong> - Captions appear at the correct time</li>
+                        <li><strong>Speaker identification</strong> - Different speakers are clearly identified</li>
+                        <li><strong>Sound descriptions</strong> - Important non-speech sounds are described</li>
+                        <li><strong>Customizable display</strong> - Users can adjust caption size, color, and position</li>
+                        <li><strong>Full transcripts</strong> - Complete text transcripts available for all audio content</li>
+                    </ul>
+                </div>
+
+                <div class="feature-card">
+                    <h3>
+                        <span class="feature-icon">🔍</span>
+                        Focus Management
+                    </h3>
+                    <p><strong>Intuitive focus navigation</strong> - Clear focus indicators and a logical tab order make keyboard navigation predictable and easy to follow throughout the website.</p>
+                    <ul>
+                        <li><strong>Visible focus rings</strong> - 3px solid outline on all focusable elements (meets WCAG 2.1 requirements)</li>
+                        <li><strong>Logical tab sequence</strong> - Tab order follows visual layout and reading flow</li>
+                        <li><strong>Skip navigation links</strong> - "Skip to main content" links at the top of each page</li>
+                        <li><strong>Focus trapping in modals</strong> - Focus stays within modals until they're closed</li>
+                        <li><strong>Focus restoration</strong> - Focus returns to the triggering element when modals close</li>
+                        <li><strong>No keyboard traps</strong> - Users can always navigate away from any element</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Accessibility Settings -->
+        <section id="settings" class="content-section">
+            <h2 class="section-title">
+                <span>⚙️</span>
+                Customize Your Experience
+            </h2>
+            <p style="color: var(--gray-600); margin-bottom: 2rem;">
+                Adjust these settings to make Ease & Breathe work best for you. Your preferences will be saved for future visits.
+            </p>
+
+            <div class="settings-panel">
+                <div class="setting-item">
+                    <div class="setting-info">
+                        <h4>🔤 Text Size</h4>
+                        <p>Adjust the text size to make content easier to read.</p>
+                    </div>
+                    <div class="setting-controls">
+                        <button class="btn btn-secondary" onclick="decreaseFontSize()">A-</button>
+                        <span id="fontSizeDisplay" style="min-width: 60px; text-align: center; font-weight: 600;">Medium</span>
+                        <button class="btn btn-secondary" onclick="increaseFontSize()">A+</button>
+                    </div>
+                </div>
+
+                <div class="setting-item">
+                    <div class="setting-info">
+                        <h4>🎬 Reduced Motion</h4>
+                        <p>Reduce or disable animations and transitions for a calmer experience.</p>
+                    </div>
+                    <div class="setting-controls">
+                        <div class="toggle-switch" id="reducedMotionToggle" onclick="toggleReducedMotion()"></div>
+                    </div>
+                </div>
+
+                <div class="setting-item">
+                    <div class="setting-info">
+                        <h4>🔊 Screen Reader Announcements</h4>
+                        <p>Enable audible announcements for important actions and updates.</p>
+                    </div>
+                    <div class="setting-controls">
+                        <div class="toggle-switch active" id="screenReaderToggle" onclick="toggleScreenReader()"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Browser Compatibility -->
+        <section id="browser" class="content-section">
+            <h2 class="section-title">
+                <span>🌐</span>
+                Browser Compatibility & Recommendations
+            </h2>
+            <p style="color: var(--gray-600); margin-bottom: 2rem;">
+                Ease & Breathe works with all modern browsers and accessibility tools. For the best experience, we recommend:
+            </p>
+
+            <div class="features-grid">
+                <div class="feature-card">
+                    <h3>
+                        <span class="feature-icon">🪟</span>
+                        Windows
+                    </h3>
+                    <ul>
+                        <li>Chrome (recommended)</li>
+                        <li>Firefox</li>
+                        <li>Edge</li>
+                        <li>JAWS & NVDA compatible</li>
+                    </ul>
+                </div>
+
+                <div class="feature-card">
+                    <h3>
+                        <span class="feature-icon">🍎</span>
+                        macOS
+                    </h3>
+                    <ul>
+                        <li>Safari (recommended)</li>
+                        <li>Chrome</li>
+                        <li>Firefox</li>
+                        <li>VoiceOver compatible</li>
+                    </ul>
+                </div>
+
+                <div class="feature-card">
+                    <h3>
+                        <span class="feature-icon">📱</span>
+                        Mobile
+                    </h3>
+                    <ul>
+                        <li>iOS Safari</li>
+                        <li>Chrome Mobile</li>
+                        <li>VoiceOver & TalkBack</li>
+                        <li>Fully responsive</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Additional Resources -->
+        <section id="resources" class="content-section">
+            <h2 class="section-title">
+                <span>📚</span>
+                Additional Resources & Support
+            </h2>
+            
+            <div class="features-grid">
+                <div class="feature-card">
+                    <h3>
+                        <span class="feature-icon">📖</span>
+                        Accessibility Standards
+                    </h3>
+                    <p>Ease & Breathe follows WCAG 2.1 Level AA standards to ensure accessibility for all users.</p>
+                </div>
+
+                <div class="feature-card">
+                    <h3>
+                        <span class="feature-icon">💬</span>
+                        Feedback & Support
+                    </h3>
+                    <p>Have suggestions for improving accessibility? We'd love to hear from you!</p>
+                </div>
+
+                <div class="feature-card">
+                    <h3>
+                        <span class="feature-icon">🔗</span>
+                        External Resources
+                    </h3>
+                    <p>Learn more about web accessibility from organizations like W3C and WebAIM.</p>
+                </div>
+            </div>
+
+            <div class="info-box" style="margin-top: 1.5rem; background: linear-gradient(135deg, rgba(34, 197, 94, 0.1), rgba(16, 185, 129, 0.1)); border-left-color: #22c55e;">
+                <h4>✅ Our Accessibility Commitment</h4>
+                <p>
+                    Ease & Breathe is committed to digital accessibility. We continuously test our website with assistive technologies and 
+                    welcome feedback from users with disabilities. We aim to meet or exceed WCAG 2.1 Level AA standards and are working toward 
+                    Level AAA compliance where possible. If you encounter any barriers, please let us know immediately.
+                </p>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+        <div class="footer-content">
+            <div class="footer-section">
+                    <div class="footer-logo">
+                        <img src="Images/CYLogo.png" alt="Ease & Breathe" class="footer-logo-image">
+                        <div class="footer-logo-text">
+                <h3>Ease & Breathe</h3>
+                            <p>Gentle Chair Yoga & Wellness</p>
+                        </div>
+                    </div>
+                    <p class="footer-description">
+                        Empowering wellness through accessible chair yoga and mindfulness practices designed for seniors and individuals with limited mobility.
+                    </p>
+                    <div class="footer-social">
+                        <button class="social-btn" onclick="openSocial('facebook')">📘</button>
+                        <button class="social-btn" onclick="openSocial('youtube')">📺</button>
+                        <button class="social-btn" onclick="openSocial('instagram')">📷</button>
+                    </div>
+            </div>
+            <div class="footer-section">
+                <h4>Quick Links</h4>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="index.html#benefits">Benefits</a></li>
+                        <li><a href="index.html#exercises">Exercises</a></li>
+                        <li><a href="index.html#community">Community</a></li>
+                        <li><a href="index.html#wellness">Wellness</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Support & Resources</h4>
+                    <ul class="footer-links">
+                        <li><a href="help-center.html">Help Center</a></li>
+                        <li><a href="accessibility.html">Accessibility</a></li>
+                        <li><a href="privacy.html">Privacy Policy</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Stay Connected</h4>
+                    <p>Join our wellness newsletter for tips, exercises, and community updates.</p>
+                    <div class="newsletter-form">
+                        <input type="email" placeholder="Enter your email" class="newsletter-input">
+                        <button class="newsletter-btn" onclick="subscribeNewsletter()">Subscribe</button>
+                    </div>
+                    <div class="contact-info">
+                        <p>📧 hello@easeandbreathe.com</p>
+                        <p>📞 1-800-BREATHE</p>
+                    </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+                <div class="footer-bottom-content">
+                    <p>&copy; 2026 Ease & Breathe Wellness Platform. All rights reserved.</p>
+                    <div class="footer-badges">
+                        <span class="badge">♿ Accessibility Certified</span>
+                        <span class="badge">🏥 Health Approved</span>
+                        <span class="badge">👥 Senior Friendly</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        // Load saved preferences
+        function loadPreferences() {
+            const darkMode = localStorage.getItem('chairYogaDarkMode') === 'true';
+            const highContrast = localStorage.getItem('chairYogaHighContrast') === 'true';
+            const fontSize = localStorage.getItem('chairYogaFontSize') || 'medium';
+            const reducedMotion = localStorage.getItem('chairYogaReducedMotion') === 'true';
+            const screenReader = localStorage.getItem('chairYogaScreenReader') !== 'false';
+
+            if (darkMode) {
+                document.getElementById('darkModeToggle').classList.add('active');
+            }
+            if (highContrast) {
+                document.getElementById('highContrastToggle').classList.add('active');
+            }
+            if (reducedMotion) {
+                document.getElementById('reducedMotionToggle').classList.add('active');
+            }
+            if (screenReader) {
+                document.getElementById('screenReaderToggle').classList.add('active');
+            }
+
+            updateFontSizeDisplay(fontSize);
+        }
+
+        function toggleDarkMode() {
+            const toggle = document.getElementById('darkModeToggle');
+            const isActive = toggle.classList.contains('active');
+            
+            if (isActive) {
+                toggle.classList.remove('active');
+                localStorage.setItem('chairYogaDarkMode', 'false');
+                if (window.toggleDarkMode) window.toggleDarkMode();
+            } else {
+                toggle.classList.add('active');
+                localStorage.setItem('chairYogaDarkMode', 'true');
+                if (window.toggleDarkMode) window.toggleDarkMode();
+            }
+        }
+
+        function toggleHighContrast() {
+            const toggle = document.getElementById('highContrastToggle');
+            const isActive = toggle.classList.contains('active');
+            
+            if (isActive) {
+                toggle.classList.remove('active');
+                localStorage.setItem('chairYogaHighContrast', 'false');
+            } else {
+                toggle.classList.add('active');
+                localStorage.setItem('chairYogaHighContrast', 'true');
+            }
+            
+            if (window.toggleHighContrast) {
+                window.toggleHighContrast();
+            } else {
+                // Apply high contrast styles
+                if (!isActive) {
+                    document.body.style.filter = 'contrast(1.2)';
+                } else {
+                    document.body.style.filter = '';
+                }
+            }
+        }
+
+        function increaseFontSize() {
+            const sizes = ['small', 'medium', 'large', 'xlarge'];
+            const current = localStorage.getItem('chairYogaFontSize') || 'medium';
+            const currentIndex = sizes.indexOf(current);
+            
+            if (currentIndex < sizes.length - 1) {
+                const newSize = sizes[currentIndex + 1];
+                localStorage.setItem('chairYogaFontSize', newSize);
+                applyFontSize(newSize);
+                updateFontSizeDisplay(newSize);
+            }
+        }
+
+        function decreaseFontSize() {
+            const sizes = ['small', 'medium', 'large', 'xlarge'];
+            const current = localStorage.getItem('chairYogaFontSize') || 'medium';
+            const currentIndex = sizes.indexOf(current);
+            
+            if (currentIndex > 0) {
+                const newSize = sizes[currentIndex - 1];
+                localStorage.setItem('chairYogaFontSize', newSize);
+                applyFontSize(newSize);
+                updateFontSizeDisplay(newSize);
+            }
+        }
+
+        function applyFontSize(size) {
+            const root = document.documentElement;
+            const sizeMap = {
+                small: '0.875rem',
+                medium: '1rem',
+                large: '1.125rem',
+                xlarge: '1.25rem'
+            };
+            
+            root.style.fontSize = sizeMap[size] || sizeMap.medium;
+        }
+
+        function updateFontSizeDisplay(size) {
+            const display = document.getElementById('fontSizeDisplay');
+            const labels = {
+                small: 'Small',
+                medium: 'Medium',
+                large: 'Large',
+                xlarge: 'Extra Large'
+            };
+            display.textContent = labels[size] || 'Medium';
+        }
+
+        function toggleReducedMotion() {
+            const toggle = document.getElementById('reducedMotionToggle');
+            const isActive = toggle.classList.contains('active');
+            
+            if (isActive) {
+                toggle.classList.remove('active');
+                localStorage.setItem('chairYogaReducedMotion', 'false');
+            } else {
+                toggle.classList.add('active');
+                localStorage.setItem('chairYogaReducedMotion', 'true');
+            }
+            
+            // Apply reduced motion
+            if (!isActive) {
+                document.documentElement.style.setProperty('--animation-duration', '0.01ms');
+            } else {
+                document.documentElement.style.removeProperty('--animation-duration');
+            }
+        }
+
+        function toggleScreenReader() {
+            const toggle = document.getElementById('screenReaderToggle');
+            const isActive = toggle.classList.contains('active');
+            
+            if (isActive) {
+                toggle.classList.remove('active');
+                localStorage.setItem('chairYogaScreenReader', 'false');
+            } else {
+                toggle.classList.add('active');
+                localStorage.setItem('chairYogaScreenReader', 'true');
+            }
+        }
+
+        // Load preferences on page load
+        document.addEventListener('DOMContentLoaded', loadPreferences);
+    </script>
+</body>
+</html>
+

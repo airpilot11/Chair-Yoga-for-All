@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stress Management - Techniques & Resources | Ease & Breathe</title>
+    <link rel="stylesheet" href="app/globals.css">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        body {
+            background: linear-gradient(135deg, var(--sage-50) 0%, var(--lavender-50) 100%);
+            min-height: 100vh;
+        }
+
+        /* Main Content */
+        .main-content {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 6rem 2rem 4rem;
+        }
+
+        /* Header */
+        .exercise-header {
+            text-align: center;
+            margin-bottom: 3rem;
+            padding: 3rem 2rem;
+            background: linear-gradient(135deg, 
+                rgba(139, 92, 246, 0.1) 0%,
+                rgba(124, 58, 237, 0.1) 50%,
+                rgba(109, 40, 217, 0.1) 100%);
+            border-radius: 2rem;
+        }
+
+        .exercise-type-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #8b5cf6, #7c3aed);
+            color: white;
+            padding: 0.5rem 1.5rem;
+            border-radius: 2rem;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .exercise-title {
+            font-size: clamp(2.5rem, 5vw, 3.5rem);
+            font-weight: 800;
+            color: var(--gray-800);
+            margin-bottom: 1rem;
+            font-family: var(--font-secondary);
+        }
+
+        .exercise-subtitle {
+            font-size: 1.25rem;
+            color: var(--gray-600);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Content Sections */
+        .content-section {
+            background: white;
+            border-radius: 1.5rem;
+            padding: 2.5rem;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            margin-bottom: 2rem;
+        }
+
+        .content-section h2 {
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: var(--gray-800);
+            margin-bottom: 1.5rem;
+            font-family: var(--font-secondary);
+        }
+
+        /* Techniques Grid */
+        .techniques-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .technique-card {
+            padding: 2rem;
+            background: linear-gradient(135deg, rgba(139, 92, 246, 0.05), rgba(124, 58, 237, 0.05));
+            border-radius: 1rem;
+            border-left: 4px solid #8b5cf6;
+            transition: all 0.3s ease;
+        }
+
+        .technique-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(139, 92, 246, 0.2);
+        }
+
+        .technique-card h3 {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: var(--gray-800);
+            margin-bottom: 1rem;
+            font-family: var(--font-secondary);
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .technique-icon {
+            font-size: 1.75rem;
+        }
+
+        .technique-card p {
+            color: var(--gray-700);
+            line-height: 1.8;
+            margin-bottom: 1rem;
+        }
+
+        .technique-card ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .technique-card li {
+            padding: 0.5rem 0;
+            color: var(--gray-600);
+            padding-left: 1.5rem;
+            position: relative;
+        }
+
+        .technique-card li::before {
+            content: '•';
+            position: absolute;
+            left: 0;
+            color: #8b5cf6;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        /* Tips List */
+        .tips-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .tips-list li {
+            padding: 1.25rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, rgba(139, 92, 246, 0.05), rgba(124, 58, 237, 0.05));
+            border-radius: 1rem;
+            border-left: 4px solid #8b5cf6;
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+        }
+
+        .tips-list li::before {
+            content: '💡';
+            font-size: 1.5rem;
+            flex-shrink: 0;
+        }
+
+        /* Quick Actions */
+        .quick-actions {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .action-card {
+            padding: 1.5rem;
+            background: linear-gradient(135deg, #8b5cf6, #7c3aed);
+            border-radius: 1rem;
+            text-align: center;
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(139, 92, 246, 0.3);
+        }
+
+        .action-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 25px rgba(139, 92, 246, 0.4);
+        }
+
+        .action-card .emoji {
+            font-size: 2.5rem;
+            margin-bottom: 0.75rem;
+            display: block;
+        }
+
+        .action-card h4 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .action-card p {
+            font-size: 0.9rem;
+            opacity: 0.9;
+            margin: 0;
+        }
+
+        /* Back Button */
+        .back-home-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.75rem 1.5rem;
+            background: linear-gradient(135deg, var(--sage-500), var(--sage-600));
+            color: white;
+            text-decoration: none;
+            border-radius: 1.25rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(34, 197, 94, 0.3);
+            font-size: 1rem;
+            border: 2px solid transparent;
+        }
+
+        .back-home-btn:hover {
+            background: linear-gradient(135deg, var(--sage-600), var(--sage-700));
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(34, 197, 94, 0.4);
+            border-color: var(--sage-400);
+        }
+
+        @media (max-width: 768px) {
+            .main-content {
+                padding: 5rem 1rem 2rem;
+            }
+
+            .techniques-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="nav">
+        <div class="nav-container">
+            <div class="nav-content">
+                <div class="nav-logo">
+                    <img src="Images/CYLogo.png" alt="Ease & Breathe" class="nav-logo-image">
+                    <div class="nav-logo-text">
+                        <h1>Ease & Breathe</h1>
+                        <p>Gentle Chair Yoga</p>
+                    </div>
+                </div>
+                <div class="nav-actions">
+                    <a href="wellness-hub.html" class="back-home-btn">
+                        <span>←</span>
+                        <span>Back</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Header -->
+        <div class="exercise-header">
+            <div class="exercise-type-badge">🧘 Stress Management</div>
+            <h1 class="exercise-title">Manage Stress & Find Calm</h1>
+            <p class="exercise-subtitle">Learn effective techniques to manage stress, anxiety, and emotional well-being for a more balanced life.</p>
+        </div>
+
+        <!-- Stress Management Techniques -->
+        <section class="content-section">
+            <h2>🛠️ Stress Management Techniques</h2>
+            <div class="techniques-grid">
+                <div class="technique-card">
+                    <h3>
+                        <span class="technique-icon">🫁</span>
+                        Breathing Exercises
+                    </h3>
+                    <p>Use the power of breath to calm your nervous system and reduce stress instantly.</p>
+                    <ul>
+                        <li>4-7-8 Breathing for relaxation</li>
+                        <li>Box Breathing for focus</li>
+                        <li>Progressive Relaxation</li>
+                        <li>Alternate Nostril for balance</li>
+                    </ul>
+                </div>
+
+                <div class="technique-card">
+                    <h3>
+                        <span class="technique-icon">🧘</span>
+                        Meditation & Mindfulness
+                    </h3>
+                    <p>Practice present-moment awareness to reduce anxiety and find inner peace.</p>
+                    <ul>
+                        <li>Mindfulness Meditation</li>
+                        <li>Body Scan Meditation</li>
+                        <li>Loving-Kindness Practice</li>
+                        <li>Zen Meditation (Zazen)</li>
+                    </ul>
+                </div>
+
+                <div class="technique-card">
+                    <h3>
+                        <span class="technique-icon">💪</span>
+                        Progressive Muscle Relaxation
+                    </h3>
+                    <p>Tense and release muscle groups to release physical tension and stress.</p>
+                    <ul>
+                        <li>Systematic body scanning</li>
+                        <li>Tension release techniques</li>
+                        <li>Deep physical relaxation</li>
+                        <li>Body awareness practice</li>
+                    </ul>
+                </div>
+
+                <div class="technique-card">
+                    <h3>
+                        <span class="technique-icon">🧘‍♀️</span>
+                        Gentle Movement
+                    </h3>
+                    <p>Use chair yoga and gentle stretches to release stress from your body.</p>
+                    <ul>
+                        <li>Chair yoga sequences</li>
+                        <li>Gentle stretching</li>
+                        <li>Energy-boosting movements</li>
+                        <li>Sleep-enhancing routines</li>
+                    </ul>
+                </div>
+
+                <div class="technique-card">
+                    <h3>
+                        <span class="technique-icon">🎨</span>
+                        Guided Imagery
+                    </h3>
+                    <p>Use visualization techniques to create calm, peaceful mental spaces.</p>
+                    <ul>
+                        <li>Nature visualization</li>
+                        <li>Peaceful place imagery</li>
+                        <li>Progressive relaxation scenes</li>
+                        <li>Healing visualizations</li>
+                    </ul>
+                </div>
+
+                <div class="technique-card">
+                    <h3>
+                        <span class="technique-icon">📝</span>
+                        Journaling & Reflection
+                    </h3>
+                    <p>Express your thoughts and feelings to process stress and gain clarity.</p>
+                    <ul>
+                        <li>Stress journaling</li>
+                        <li>Gratitude practice</li>
+                        <li>Emotional processing</li>
+                        <li>Problem-solving reflection</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Daily Stress Management Tips -->
+        <section class="content-section">
+            <h2>💡 Daily Stress Management Tips</h2>
+            <ul class="tips-list">
+                <li>
+                    <strong>Start your day mindfully:</strong> Begin with 5 minutes of breathing or meditation to set a calm tone for the day.
+                </li>
+                <li>
+                    <strong>Take regular breaks:</strong> Step away from stressful situations for a few minutes. Practice deep breathing or gentle stretches.
+                </li>
+                <li>
+                    <strong>Practice the 4-7-8 breathing technique:</strong> Inhale for 4, hold for 7, exhale for 8. Repeat 4 times for instant calm.
+                </li>
+                <li>
+                    <strong>Stay physically active:</strong> Even gentle chair yoga can help release stress hormones and boost mood.
+                </li>
+                <li>
+                    <strong>Maintain a routine:</strong> Consistent sleep, meals, and exercise schedules help your body manage stress better.
+                </li>
+                <li>
+                    <strong>Limit news and social media:</strong> Too much information can increase anxiety. Set boundaries for media consumption.
+                </li>
+                <li>
+                    <strong>Connect with others:</strong> Share your feelings with trusted friends, family, or support groups.
+                </li>
+                <li>
+                    <strong>Practice self-compassion:</strong> Be kind to yourself. Stress is a normal response - you're doing your best.
+                </li>
+                <li>
+                    <strong>Use progressive muscle relaxation:</strong> Tense and release each muscle group to release physical stress.
+                </li>
+                <li>
+                    <strong>Create a calming environment:</strong> Use soft lighting, calming music, or aromatherapy to reduce stress.
+                </li>
+            </ul>
+        </section>
+
+        <!-- Quick Actions -->
+        <section class="content-section">
+            <h2>⚡ Quick Actions</h2>
+            <p style="color: var(--gray-600); margin-bottom: 1.5rem;">Try these immediate stress-relief techniques:</p>
+            <div class="quick-actions">
+                <a href="4-7-8-breathing.html" class="action-card">
+                    <span class="emoji">🫁</span>
+                    <h4>4-7-8 Breathing</h4>
+                    <p>Quick relaxation technique</p>
+                </a>
+                <a href="box-breathing.html" class="action-card">
+                    <span class="emoji">⚡</span>
+                    <h4>Box Breathing</h4>
+                    <p>Focus and calm</p>
+                </a>
+                <a href="progressive-relaxation.html" class="action-card">
+                    <span class="emoji">😌</span>
+                    <h4>Progressive Relaxation</h4>
+                    <p>Release tension</p>
+                </a>
+                <a href="mindfulness-meditation.html" class="action-card">
+                    <span class="emoji">🧘</span>
+                    <h4>Mindfulness</h4>
+                    <p>Present moment awareness</p>
+                </a>
+                <a href="body-scan-meditation.html" class="action-card">
+                    <span class="emoji">👁️</span>
+                    <h4>Body Scan</h4>
+                    <p>Body awareness practice</p>
+                </a>
+                <a href="loving-kindness-meditation.html" class="action-card">
+                    <span class="emoji">💝</span>
+                    <h4>Loving-Kindness</h4>
+                    <p>Compassion practice</p>
+                </a>
+            </div>
+        </section>
+
+        <!-- Understanding Stress -->
+        <section class="content-section">
+            <h2>📚 Understanding Stress</h2>
+            <div style="line-height: 1.8; color: var(--gray-700);">
+                <p style="margin-bottom: 1.5rem;">
+                    Stress is your body's natural response to challenges or demands. While some stress can be motivating, chronic stress can negatively impact your physical and mental health. Learning to manage stress effectively is essential for overall well-being.
+                </p>
+                <p style="margin-bottom: 1.5rem;">
+                    <strong>Common signs of stress include:</strong>
+                </p>
+                <ul style="list-style: none; padding: 0; margin-bottom: 1.5rem;">
+                    <li style="padding: 0.5rem 0; padding-left: 1.5rem; position: relative;">
+                        <span style="position: absolute; left: 0; color: #8b5cf6;">•</span>
+                        Physical: Headaches, muscle tension, fatigue, sleep problems
+                    </li>
+                    <li style="padding: 0.5rem 0; padding-left: 1.5rem; position: relative;">
+                        <span style="position: absolute; left: 0; color: #8b5cf6;">•</span>
+                        Emotional: Anxiety, irritability, sadness, feeling overwhelmed
+                    </li>
+                    <li style="padding: 0.5rem 0; padding-left: 1.5rem; position: relative;">
+                        <span style="position: absolute; left: 0; color: #8b5cf6;">•</span>
+                        Mental: Difficulty concentrating, racing thoughts, forgetfulness
+                    </li>
+                    <li style="padding: 0.5rem 0; padding-left: 1.5rem; position: relative;">
+                        <span style="position: absolute; left: 0; color: #8b5cf6;">•</span>
+                        Behavioral: Changes in appetite, social withdrawal, restlessness
+                    </li>
+                </ul>
+                <p>
+                    The techniques on this page can help you manage these symptoms and develop healthier responses to stress. Remember, it's important to seek professional help if stress becomes overwhelming or interferes with daily life.
+                </p>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Ease & Breathe</h3>
+                <p>Making wellness accessible to everyone through gentle chair yoga and mindful practices.</p>
+            </div>
+            <div class="footer-section">
+                <h4>Quick Links</h4>
+                <a href="index.html">Home</a>
+                <a href="wellness-hub.html">Wellness Hub</a>
+                <a href="meditation-breathing-hub.html">Meditation Hub</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Ease & Breathe. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
+

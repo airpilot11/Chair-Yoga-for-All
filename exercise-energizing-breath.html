@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Energizing Breath Exercise | Ease & Breathe Energy Boosters</title>
+    
+    <style>
+        /* CSS Custom Properties */
+        :root {
+            --sage-50: #f8faf8;
+            --sage-600: #22c55e;
+            --sage-700: #16a34a;
+            --gray-50: #fafafa;
+            --gray-600: #525252;
+            --gray-700: #404040;
+            --gray-800: #262626;
+            --font-primary: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            --font-secondary: 'Poppins', sans-serif;
+            --container-max-width: 1000px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-primary);
+            line-height: 1.6;
+            color: var(--gray-700);
+            background: linear-gradient(135deg, 
+                #ecfdf5 0%, 
+                #f0fdf4 25%, 
+                #dcfce7 50%, 
+                #bbf7d0 75%, 
+                #86efac 100%);
+            min-height: 100vh;
+        }
+
+        /* Navigation */
+        .nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--sage-600);
+            z-index: 1000;
+            padding: 1rem 0;
+        }
+
+        .nav-container {
+            max-width: var(--container-max-width);
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .nav-logo h1 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--sage-700);
+            font-family: var(--font-secondary);
+        }
+
+        .nav-logo p {
+            font-size: 0.9rem;
+            color: var(--gray-600);
+        }
+
+        .nav-actions {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .nav-btn {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.75rem 1.5rem;
+            background: var(--sage-600);
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            font-family: inherit;
+        }
+
+        .nav-btn:hover {
+            background: var(--sage-700);
+            transform: translateY(-2px);
+        }
+
+        .nav-btn.secondary {
+            background: rgba(255, 255, 255, 0.8);
+            color: var(--gray-700);
+        }
+
+        /* Main Content */
+        .main-content {
+            max-width: var(--container-max-width);
+            margin: 0 auto;
+            padding: 6rem 2rem 4rem;
+        }
+
+        /* Exercise Header */
+        .exercise-header {
+            text-align: center;
+            margin-bottom: 3rem;
+            padding: 3rem 2rem;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 2rem;
+            border: 2px solid var(--sage-600);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .breathing-animation {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 200px;
+            height: 200px;
+            border: 3px solid var(--sage-600);
+            border-radius: 50%;
+            opacity: 0.2;
+            animation: breathe 4s ease-in-out infinite;
+        }
+
+        @keyframes breathe {
+            0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 0.2; }
+            50% { transform: translate(-50%, -50%) scale(1.2); opacity: 0.4; }
+        }
+
+        .exercise-title {
+            font-size: clamp(2.5rem, 5vw, 3.5rem);
+            font-weight: 800;
+            color: var(--gray-800);
+            margin-bottom: 1rem;
+            font-family: var(--font-secondary);
+            position: relative;
+            z-index: 2;
+        }
+
+        .exercise-subtitle {
+            font-size: 1.25rem;
+            color: var(--gray-600);
+            max-width: 600px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Breathing Guide */
+        .breathing-guide {
+            background: white;
+            padding: 3rem;
+            border-radius: 2rem;
+            margin: 3rem 0;
+            text-align: center;
+            box-shadow: 0 8px 30px rgba(34, 197, 94, 0.15);
+            border: 3px solid var(--sage-600);
+        }
+
+        .breath-circle {
+            width: 250px;
+            height: 250px;
+            border: 4px solid var(--sage-600);
+            border-radius: 50%;
+            margin: 2rem auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--sage-700);
+            position: relative;
+            animation: breathingCircle 4s ease-in-out infinite;
+        }
+
+        @keyframes breathingCircle {
+            0%, 100% { transform: scale(1); background: rgba(34, 197, 94, 0.1); }
+            25% { transform: scale(1.1); background: rgba(34, 197, 94, 0.2); }
+            50% { transform: scale(1.2); background: rgba(34, 197, 94, 0.3); }
+            75% { transform: scale(1.1); background: rgba(34, 197, 94, 0.2); }
+        }
+
+        .breathing-instructions {
+            margin-top: 2rem;
+        }
+
+        .breath-step {
+            margin: 1rem 0;
+            padding: 1rem;
+            background: rgba(34, 197, 94, 0.05);
+            border-radius: 1rem;
+            border-left: 4px solid var(--sage-600);
+        }
+
+        .breath-step h3 {
+            color: var(--sage-700);
+            margin-bottom: 0.5rem;
+            font-family: var(--font-secondary);
+        }
+
+        /* Exercise Content */
+        .exercise-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .exercise-instructions {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 1.5rem;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            border: 2px solid var(--sage-600);
+        }
+
+        .section-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--gray-800);
+            margin-bottom: 1.5rem;
+            font-family: var(--font-secondary);
+        }
+
+        .instruction-list {
+            list-style: none;
+            counter-reset: step-counter;
+            margin-bottom: 2rem;
+        }
+
+        .instruction-list li {
+            margin-bottom: 1rem;
+            padding: 1rem;
+            background: rgba(34, 197, 94, 0.05);
+            border-radius: 0.75rem;
+            border-left: 4px solid var(--sage-600);
+            position: relative;
+            counter-increment: step-counter;
+        }
+
+        .instruction-list li::before {
+            content: counter(step-counter);
+            position: absolute;
+            left: -15px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: var(--sage-600);
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        /* Timer Section */
+        .timer-section {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 1.5rem;
+            text-align: center;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            border: 2px solid var(--sage-600);
+        }
+
+        .timer-display {
+            font-size: 3rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            color: var(--sage-700);
+            font-family: var(--font-secondary);
+        }
+
+        .timer-controls {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            margin: 2rem 0;
+        }
+
+        .timer-btn {
+            padding: 1rem 2rem;
+            background: var(--sage-600);
+            color: white;
+            border: none;
+            border-radius: 0.75rem;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: inherit;
+        }
+
+        .timer-btn:hover {
+            background: var(--sage-700);
+            transform: translateY(-2px);
+        }
+
+        .timer-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .exercise-content {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .breath-circle {
+                width: 200px;
+                height: 200px;
+            }
+
+            .timer-controls {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="nav">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <h1>🫁 Energizing Breath</h1>
+                <p>Breathing Exercise</p>
+            </div>
+            <div class="nav-actions">
+                <button onclick="history.back()" class="nav-btn secondary">← Back</button>
+                <a href="index.html" class="nav-btn">🏠 Return Home</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Exercise Header -->
+        <section class="exercise-header">
+            <div class="breathing-animation"></div>
+            <h1 class="exercise-title">🫁 Energizing Breath</h1>
+            <p class="exercise-subtitle">
+                A powerful breathing technique to instantly boost alertness and oxygenate your blood.
+            </p>
+        </section>
+
+        <!-- Breathing Guide -->
+        <section class="breathing-guide">
+            <h2 class="section-title">🌬️ Follow the Breathing Circle</h2>
+            <div class="breath-circle" id="breathCircle">
+                <span id="breathText">Ready</span>
+            </div>
+            
+            <div class="breathing-instructions">
+                <div class="breath-step">
+                    <h3>1. Quick Inhale (1 second)</h3>
+                    <p>Take a sharp, quick breath in through your nose</p>
+                </div>
+                <div class="breath-step">
+                    <h3>2. Quick Exhale (1 second)</h3>
+                    <p>Push the air out quickly through your nose</p>
+                </div>
+                <div class="breath-step">
+                    <h3>3. Deep Recovery Breath</h3>
+                    <p>After 10-15 quick breaths, take one long, slow, deep breath</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Exercise Content -->
+        <div class="exercise-content">
+            <!-- Instructions -->
+            <div class="exercise-instructions">
+                <h2 class="section-title">🔥 Breath of Fire Technique</h2>
+                <ol class="instruction-list">
+                    <li>Sit up straight with your shoulders relaxed and hands on your knees.</li>
+                    <li>Take a deep breath in to prepare.</li>
+                    <li>Begin rapid, shallow breathing through your nose only.</li>
+                    <li>Focus on strong, quick exhales - let the inhales happen naturally.</li>
+                    <li>Keep your mouth closed throughout the exercise.</li>
+                    <li>After 10-15 quick breaths, take one long, slow recovery breath.</li>
+                    <li>Repeat for 1-2 minutes total.</li>
+                </ol>
+
+                <div style="background: #fef3c7; padding: 1.5rem; border-radius: 1rem; border-left: 4px solid #f59e0b;">
+                    <strong>⚠️ Important:</strong> Stop if you feel dizzy or lightheaded. This is normal - just take slow, regular breaths to recover.
+                </div>
+            </div>
+
+            <!-- Timer -->
+            <div class="timer-section">
+                <h2 class="section-title">⏱️ Breathing Timer</h2>
+                <div class="timer-display" id="timerDisplay">1:30</div>
+                <div class="timer-controls">
+                    <button class="timer-btn" id="startBtn" onclick="startBreathing()">🌬️ Start Breathing</button>
+                    <button class="timer-btn" id="pauseBtn" onclick="pauseTimer()" disabled>⏸️ Pause</button>
+                    <button class="timer-btn" id="resetBtn" onclick="resetTimer()">🔄 Reset</button>
+                </div>
+                <p style="color: var(--gray-600); font-size: 0.9rem;">Recommended: 1-2 minutes</p>
+                <div id="breathingStatus" style="margin-top: 1rem; font-weight: 600; color: var(--sage-700);">Ready to energize!</div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        let timerInterval;
+        let breathingInterval;
+        let timeRemaining = 90; // 1 minute 30 seconds
+        let totalTime = 90;
+        let isPaused = false;
+        let isBreathing = false;
+
+        const timerDisplay = document.getElementById('timerDisplay');
+        const startBtn = document.getElementById('startBtn');
+        const pauseBtn = document.getElementById('pauseBtn');
+        const resetBtn = document.getElementById('resetBtn');
+        const breathCircle = document.getElementById('breathCircle');
+        const breathText = document.getElementById('breathText');
+        const breathingStatus = document.getElementById('breathingStatus');
+
+        let breathCycle = 0; // 0 = inhale, 1 = exhale
+        let breathCount = 0;
+
+        function formatTime(seconds) {
+            const mins = Math.floor(seconds / 60);
+            const secs = seconds % 60;
+            return `${mins}:${secs.toString().padStart(2, '0')}`;
+        }
+
+        function updateDisplay() {
+            timerDisplay.textContent = formatTime(timeRemaining);
+        }
+
+        function startBreathing() {
+            if (!isPaused) {
+                breathingStatus.textContent = "Breathing exercise started! Focus on the rhythm 🌬️";
+                isBreathing = true;
+                breathCount = 0;
+                startBreathingAnimation();
+            } else {
+                breathingStatus.textContent = "Breathing resumed! 💨";
+                isPaused = false;
+            }
+
+            startBtn.disabled = true;
+            pauseBtn.disabled = false;
+
+            timerInterval = setInterval(() => {
+                timeRemaining--;
+                updateDisplay();
+
+                if (timeRemaining <= 0) {
+                    completeExercise();
+                }
+            }, 1000);
+        }
+
+        function startBreathingAnimation() {
+            breathingInterval = setInterval(() => {
+                if (!isBreathing) return;
+
+                breathCount++;
+                
+                if (breathCount <= 15) {
+                    // Quick breathing cycle
+                    if (breathCycle === 0) {
+                        breathText.textContent = "Inhale";
+                        breathCircle.style.transform = "scale(1.1)";
+                        breathCircle.style.background = "rgba(34, 197, 94, 0.3)";
+                        breathCycle = 1;
+                    } else {
+                        breathText.textContent = "Exhale";
+                        breathCircle.style.transform = "scale(0.9)";
+                        breathCircle.style.background = "rgba(34, 197, 94, 0.1)";
+                        breathCycle = 0;
+                    }
+                } else {
+                    // Recovery breath
+                    breathText.textContent = "Deep Recovery Breath";
+                    breathCircle.style.transform = "scale(1.2)";
+                    breathCircle.style.background = "rgba(34, 197, 94, 0.4)";
+                    
+                    setTimeout(() => {
+                        breathCount = 0;
+                        breathCycle = 0;
+                    }, 3000);
+                }
+            }, 1000);
+        }
+
+        function pauseTimer() {
+            clearInterval(timerInterval);
+            clearInterval(breathingInterval);
+            isPaused = true;
+            isBreathing = false;
+            breathingStatus.textContent = "Paused - Take normal breaths 😌";
+            breathText.textContent = "Paused";
+            startBtn.disabled = false;
+            pauseBtn.disabled = true;
+        }
+
+        function resetTimer() {
+            clearInterval(timerInterval);
+            clearInterval(breathingInterval);
+            timeRemaining = totalTime;
+            isPaused = false;
+            isBreathing = false;
+            breathCount = 0;
+            breathCycle = 0;
+            breathingStatus.textContent = "Ready to energize!";
+            breathText.textContent = "Ready";
+            breathCircle.style.transform = "scale(1)";
+            breathCircle.style.background = "rgba(34, 197, 94, 0.1)";
+            startBtn.disabled = false;
+            pauseBtn.disabled = true;
+            updateDisplay();
+        }
+
+        function completeExercise() {
+            clearInterval(timerInterval);
+            clearInterval(breathingInterval);
+            isBreathing = false;
+            breathingStatus.textContent = "🎉 Breathing Complete! Feel that energy!";
+            breathText.textContent = "Complete!";
+            startBtn.disabled = true;
+            pauseBtn.disabled = true;
+            
+            // Celebration effect
+            document.body.style.background = "linear-gradient(135deg, #22c55e, #16a34a)";
+            setTimeout(() => {
+                document.body.style.background = "linear-gradient(135deg, #ecfdf5 0%, #f0fdf4 25%, #dcfce7 50%, #bbf7d0 75%, #86efac 100%)";
+            }, 3000);
+        }
+
+        // Initialize display
+        updateDisplay();
+    </script>
+</body>
+</html> 

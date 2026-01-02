@@ -1,0 +1,2279 @@
+/**
+ * EASE & BREATHE - CHAIR YOGA WEBSITE
+ * Beautiful, Calming, Senior-Friendly JavaScript
+ * Features: Full-page scroll snapping, animations, dark mode, accessibility
+ */
+
+// Global state
+let isBreathingMode = false;
+let isDarkMode = false;
+
+// Initialize everything when DOM is loaded
+document.addEventListener('DOMContentLoaded', function() {
+    console.log('DOM Content Loaded - Initializing website...');
+    
+    // Initialize dropdown menu first
+    initializeDropdownMenu();
+    
+    // Then initialize other features
+    initializeScrollReveal();
+    initializeAnimations();
+    initializeMobileMenu();
+    initializeDarkMode();
+    initializeAccessibility();
+    initializeBreathingMode();
+    initializeExerciseModals();
+    startIdleAnimations();
+    
+    console.log('All features initialized!');
+});
+
+/**
+ * ==============================================
+ * SCROLL REVEAL SYSTEM
+ * ==============================================
+ */
+
+function initializeScrollReveal() {
+    const sections = document.querySelectorAll('.section');
+    const cards = document.querySelectorAll('.benefit-card, .exercise-card, .session-card, .wellness-card');
+    
+    // Create intersection observer for sections
+    const sectionObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('reveal');
+                // Animate cards in this section
+                animateCards(entry.target);
+            }
+        });
+    }, {
+        threshold: 0.2, // Trigger when 20% of section is visible
+        rootMargin: '0px 0px -100px 0px' // Start animation slightly before section is fully visible
+    });
+    
+    // Create intersection observer for cards
+    const cardObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('card-reveal');
+            }
+        });
+    }, {
+        threshold: 0.1,
+        rootMargin: '0px 0px -50px 0px'
+    });
+    
+    // Observe all sections
+    sections.forEach(section => {
+        sectionObserver.observe(section);
+    });
+    
+    // Observe all cards
+    cards.forEach(card => {
+        cardObserver.observe(card);
+    });
+    
+    // Update navigation active state based on scroll position
+    window.addEventListener('scroll', updateNavigationOnScroll);
+    
+    // Show first section immediately
+    if (sections.length > 0) {
+        sections[0].classList.add('reveal');
+        animateCards(sections[0]);
+    }
+}
+
+function updateNavigationOnScroll() {
+    const sections = document.querySelectorAll('.section');
+    const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+    
+    let currentSection = 0;
+    
+    sections.forEach((section, index) => {
+        const sectionTop = section.offsetTop;
+        const sectionHeight = section.offsetHeight;
+        
+        if (scrollTop >= sectionTop - sectionHeight / 2) {
+            currentSection = index;
+        }
+    });
+    
+    // Update navigation active state
+    const navLinks = document.querySelectorAll('.nav-link');
+    navLinks.forEach((link, index) => {
+        link.classList.toggle('active', index === currentSection);
+    });
+}
+
+/**
+ * ==============================================
+ * BEAUTIFUL CARD ANIMATIONS
+ * ==============================================
+ */
+
+function initializeAnimations() {
+    // Add entrance animations to cards
+    const observerOptions = {
+        threshold: 0.1,
+        rootMargin: '0px 0px -50px 0px'
+    };
+
+    const animationObserver = new IntersectionObserver(function(entries) {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                animateCards(entry.target);
+            }
+        });
+    }, observerOptions);
+
+    // Observe all sections for card animations
+    document.querySelectorAll('.section').forEach(section => {
+        animationObserver.observe(section);
+    });
+}
+
+function animateCards(section) {
+    const cards = section.querySelectorAll('.benefit-card, .exercise-card, .session-card, .wellness-card, .animated-card, .slide-card, .interactive-card');
+    
+    cards.forEach((card, index) => {
+        setTimeout(() => {
+            card.classList.add('card-reveal');
+            
+            // Add specific animations based on card type
+            if (card.classList.contains('benefit-card')) {
+                card.style.transform = 'translateY(0) scale(1)';
+                card.style.opacity = '1';
+            }
+            
+            if (card.classList.contains('slide-card')) {
+                card.style.transform = 'translateX(0) scale(1)';
+                card.style.opacity = '1';
+            }
+        }, index * 150); // Stagger animation
+    });
+}
+
+/**
+ * ==============================================
+ * MOBILE MENU & NAVIGATION
+ * ==============================================
+ */
+
+function initializeMobileMenu() {
+    const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
+    
+    if (!mobileMenuBtn) return; // Exit if mobile menu button doesn't exist
+    
+    // For mobile devices, create a mobile overlay menu
+    mobileMenuBtn.addEventListener('click', function(e) {
+        e.preventDefault();
+        e.stopPropagation();
+        
+        // Check if we're on mobile (screen width less than 768px)
+        if (window.innerWidth < 768) {
+            createMobileOverlay();
+        } else {
+            // On larger screens, trigger the dropdown menu
+            const mainMenuBtn = document.getElementById('mainMenuBtn');
+            if (mainMenuBtn) {
+                mainMenuBtn.click();
+            }
+        }
+    });
+}
+
+function createMobileOverlay() {
+    // Remove existing overlay if any
+    const existingOverlay = document.querySelector('.mobile-menu-overlay');
+    if (existingOverlay) {
+        document.body.removeChild(existingOverlay);
+        mobileOverlayOpen = false;
+        return;
+    }
+    
+    mobileOverlayOpen = true;
+    
+    // Add a history state for mobile back button handling
+    if (window.history && window.history.pushState) {
+        window.history.pushState({ mobileMenu: true }, '');
+    }
+    
+    const overlay = document.createElement('div');
+    overlay.className = 'mobile-menu-overlay';
+    
+    overlay.innerHTML = `
+        <div class="mobile-menu-content">
+            <div class="dropdown-content">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+                    <h2 style="color: var(--sage-700); margin: 0; font-family: var(--font-secondary);">Menu</h2>
+                    <button class="close-mobile-menu" style="background: none; border: none; font-size: 2rem; cursor: pointer; color: var(--gray-600);">&times;</button>
+                </div>
+                
+                <!-- Main Navigation -->
+                <div class="menu-section">
+                    <div class="menu-section-header">
+                        <span class="section-icon">🏠</span>
+                        <span class="section-title">Navigate</span>
+                    </div>
+                    <div class="menu-items menu-grid">
+                        <a href="index.html" class="menu-item">
+                            <span class="item-icon">🏠</span>
+                            <div class="item-content">
+                                <span class="item-text">Home</span>
+                                <span class="item-desc">Main page</span>
+                            </div>
+                        </a>
+                        <a href="locations.html" class="menu-item">
+                            <span class="item-icon">📍</span>
+                            <div class="item-content">
+                                <span class="item-text">Locations</span>
+                                <span class="item-desc">Find centers</span>
+                            </div>
+                        </a>
+                        <a href="contact.html" class="menu-item">
+                            <span class="item-icon">📞</span>
+                            <div class="item-content">
+                                <span class="item-text">Contact</span>
+                                <span class="item-desc">Get in touch</span>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Chair Yoga & Exercises -->
+                <div class="menu-section">
+                    <div class="menu-section-header">
+                        <span class="section-icon">🪑</span>
+                        <span class="section-title">Chair Yoga & Exercises</span>
+                    </div>
+                    <div class="menu-items menu-grid">
+                        <a href="index.html#benefits" class="menu-item">
+                            <span class="item-icon">✨</span>
+                            <div class="item-content">
+                                <span class="item-text">Benefits</span>
+                                <span class="item-desc">Why chair yoga?</span>
+                            </div>
+                        </a>
+                        <a href="index.html#exercises" class="menu-item">
+                            <span class="item-icon">🧘‍♀️</span>
+                            <div class="item-content">
+                                <span class="item-text">All Exercises</span>
+                                <span class="item-desc">Full library</span>
+                            </div>
+                        </a>
+                        <a href="#" onclick="showExercises('energy')" class="menu-item">
+                            <span class="item-icon">⚡</span>
+                            <div class="item-content">
+                                <span class="item-text">Energy Boost</span>
+                                <span class="item-desc">Morning sessions</span>
+                            </div>
+                        </a>
+                        <a href="#" onclick="showExercises('sleep')" class="menu-item">
+                            <span class="item-icon">😴</span>
+                            <div class="item-content">
+                                <span class="item-text">Better Sleep</span>
+                                <span class="item-desc">Evening routines</span>
+                            </div>
+                        </a>
+                        <a href="#" onclick="showExercises('pain')" class="menu-item">
+                            <span class="item-icon">🌿</span>
+                            <div class="item-content">
+                                <span class="item-text">Pain Relief</span>
+                                <span class="item-desc">Gentle healing</span>
+                            </div>
+                        </a>
+                        <a href="#" onclick="showExercises('flexibility')" class="menu-item">
+                            <span class="item-icon">🤸</span>
+                            <div class="item-content">
+                                <span class="item-text">Flexibility</span>
+                                <span class="item-desc">Stretch & flow</span>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Wellness & Mental Health -->
+                <div class="menu-section">
+                    <div class="menu-section-header">
+                        <span class="section-icon">🧠</span>
+                        <span class="section-title">Wellness & Mental Health</span>
+                    </div>
+                    <div class="menu-items menu-grid">
+                        <a href="index.html#wellness" class="menu-item">
+                            <span class="item-icon">🌱</span>
+                            <div class="item-content">
+                                <span class="item-text">Wellness Hub</span>
+                                <span class="item-desc">Mind-body activities</span>
+                            </div>
+                        </a>
+                        <a href="#" onclick="playGames()" class="menu-item">
+                            <span class="item-icon">🎯</span>
+                            <div class="item-content">
+                                <span class="item-text">Memory Games</span>
+                                <span class="item-desc">Brain training</span>
+                            </div>
+                        </a>
+                        <a href="#" onclick="startBreathing()" class="menu-item">
+                            <span class="item-icon">🫁</span>
+                            <div class="item-content">
+                                <span class="item-text">Breathing Exercises</span>
+                                <span class="item-desc">Calm & focus</span>
+                            </div>
+                        </a>
+                        <a href="#" onclick="startMeditation()" class="menu-item">
+                            <span class="item-icon">🧘</span>
+                            <div class="item-content">
+                                <span class="item-text">Meditation</span>
+                                <span class="item-desc">Mindfulness</span>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Schedule & Community -->
+                <div class="menu-section">
+                    <div class="menu-section-header">
+                        <span class="section-icon">👥</span>
+                        <span class="section-title">Schedule & Community</span>
+                    </div>
+                    <div class="menu-items menu-grid">
+                        <a href="index.html#schedule" class="menu-item">
+                            <span class="item-icon">📅</span>
+                            <div class="item-content">
+                                <span class="item-text">Live Schedule</span>
+                                <span class="item-desc">Join sessions</span>
+                            </div>
+                        </a>
+                        <a href="index.html#community" class="menu-item">
+                            <span class="item-icon">🤝</span>
+                            <div class="item-content">
+                                <span class="item-text">Community</span>
+                                <span class="item-desc">Connect & share</span>
+                            </div>
+                        </a>
+                        <a href="#" onclick="showCalendar()" class="menu-item">
+                            <span class="item-icon">🗓️</span>
+                            <div class="item-content">
+                                <span class="item-text">My Calendar</span>
+                                <span class="item-desc">Personal planner</span>
+                            </div>
+                        </a>
+                        <a href="#" onclick="showProgress()" class="menu-item">
+                            <span class="item-icon">📊</span>
+                            <div class="item-content">
+                                <span class="item-text">Progress</span>
+                                <span class="item-desc">Track journey</span>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Support & Resources -->
+                <div class="menu-section">
+                    <div class="menu-section-header">
+                        <span class="section-icon">🆘</span>
+                        <span class="section-title">Support & Resources</span>
+                    </div>
+                    <div class="menu-items menu-grid">
+                        <a href="#" onclick="showHelp()" class="menu-item">
+                            <span class="item-icon">❓</span>
+                            <div class="item-content">
+                                <span class="item-text">Help Center</span>
+                                <span class="item-desc">FAQs & guides</span>
+                            </div>
+                        </a>
+                        <a href="#" onclick="showAccessibility()" class="menu-item">
+                            <span class="item-icon">♿</span>
+                            <div class="item-content">
+                                <span class="item-text">Accessibility</span>
+                                <span class="item-desc">Features & settings</span>
+                            </div>
+                        </a>
+                        <a href="#" onclick="subscribeNewsletter()" class="menu-item">
+                            <span class="item-icon">📧</span>
+                            <div class="item-content">
+                                <span class="item-text">Newsletter</span>
+                                <span class="item-desc">Stay updated</span>
+                            </div>
+                        </a>
+                        <a href="#" onclick="showPrivacy()" class="menu-item">
+                            <span class="item-icon">🔒</span>
+                            <div class="item-content">
+                                <span class="item-text">Privacy</span>
+                                <span class="item-desc">Your data safety</span>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Quick Actions -->
+                <div class="menu-section menu-actions">
+                    <div class="menu-section-header">
+                        <span class="section-icon">⚡</span>
+                        <span class="section-title">Quick Actions</span>
+                    </div>
+                    <div class="action-buttons-grid">
+                        <button class="menu-action-btn breath-action" onclick="startBreathingMode(); closeMobileOverlay();">
+                            <span class="action-icon">🫁</span>
+                            <div class="action-content">
+                                <span class="action-text">Take a Breath</span>
+                                <span class="action-desc">Instant calm</span>
+                            </div>
+                        </button>
+                        <button class="menu-action-btn theme-toggle" onclick="toggleDarkMode()">
+                            <span class="action-icon">🌙</span>
+                            <div class="action-content">
+                                <span class="action-text">Dark Mode</span>
+                                <span class="action-desc">Eye comfort</span>
+                            </div>
+                        </button>
+                        <button class="menu-action-btn emergency-btn" onclick="emergencyContact(); closeMobileOverlay();">
+                            <span class="action-icon">🚨</span>
+                            <div class="action-content">
+                                <span class="action-text">Emergency</span>
+                                <span class="action-desc">Get help now</span>
+                            </div>
+                        </button>
+                        <button class="menu-action-btn wellness-check" onclick="quickWellnessCheck(); closeMobileOverlay();">
+                            <span class="action-icon">💚</span>
+                            <div class="action-content">
+                                <span class="action-text">Wellness Check</span>
+                                <span class="action-desc">How are you?</span>
+                            </div>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Menu Footer -->
+                <div class="menu-footer">
+                    <div class="footer-quote">
+                        <span class="quote-text">"Every breath is a new beginning"</span>
+                        <span class="quote-icon">🌸</span>
+                    </div>
+                    <div class="footer-contact">
+                        <span class="contact-item">📧 hello@easeandbreathe.com</span>
+                        <span class="contact-item">📞 1-800-BREATHE</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    `;
+    
+    document.body.appendChild(overlay);
+    
+    // Animate in
+    setTimeout(() => {
+        overlay.classList.add('active');
+    }, 10);
+    
+    // Add event listeners
+    const closeBtn = overlay.querySelector('.close-mobile-menu');
+    closeBtn.addEventListener('click', closeMobileOverlay);
+    
+    // Close on overlay click (but not on content click)
+    overlay.addEventListener('click', function(e) {
+        if (e.target === overlay) {
+            closeMobileOverlay();
+        }
+    });
+    
+    // Close on escape key
+    document.addEventListener('keydown', function escapeHandler(e) {
+        if (e.key === 'Escape') {
+            closeMobileOverlay();
+            document.removeEventListener('keydown', escapeHandler);
+        }
+    });
+    
+    // Add click handlers to menu items to close overlay
+    const menuItems = overlay.querySelectorAll('.menu-item');
+    menuItems.forEach(item => {
+        item.addEventListener('click', function() {
+            setTimeout(closeMobileOverlay, 200);
+        });
+    });
+}
+
+function closeMobileOverlay() {
+    const overlay = document.querySelector('.mobile-menu-overlay');
+    if (overlay) {
+        overlay.classList.remove('active');
+        setTimeout(() => {
+            if (document.body.contains(overlay)) {
+                document.body.removeChild(overlay);
+            }
+        }, 300);
+    }
+    mobileOverlayOpen = false;
+}
+
+// Update the dropdown menu function to handle responsive behavior
+function initializeDropdownMenu() {
+    const menuBtn = document.getElementById('mainMenuBtn');
+    const dropdownMenu = document.getElementById('dropdownMenu');
+    const menuItems = document.querySelectorAll('.menu-item');
+    
+    // Debug logging
+    console.log('Initializing dropdown menu...');
+    console.log('Menu button:', menuBtn);
+    console.log('Dropdown menu:', dropdownMenu);
+    console.log('Menu items:', menuItems.length);
+    
+    if (!menuBtn || !dropdownMenu) {
+        console.warn('Dropdown menu elements not found');
+        return;
+    }
+    
+    let isMenuOpen = false;
+    
+    // Toggle menu on button click
+    menuBtn.addEventListener('click', function(e) {
+        e.stopPropagation();
+        e.preventDefault();
+        console.log('Menu button clicked');
+        
+        // Only show dropdown on larger screens
+        if (window.innerWidth >= 768) {
+            toggleDropdownMenu();
+        } else {
+            // On mobile, create overlay instead
+            createMobileOverlay();
+        }
+    });
+    
+    // Close menu when clicking outside
+    document.addEventListener('click', function(e) {
+        if (isMenuOpen && !dropdownMenu.contains(e.target) && !menuBtn.contains(e.target)) {
+            console.log('Clicking outside menu');
+            closeDropdownMenu();
+        }
+    });
+    
+    // Close menu when pressing escape
+    document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape' && isMenuOpen) {
+            console.log('Escape key pressed');
+            closeDropdownMenu();
+        }
+    });
+    
+    // Handle menu item clicks
+    menuItems.forEach(item => {
+        item.addEventListener('click', function() {
+            console.log('Menu item clicked');
+            // Add a small delay to show the click animation
+            setTimeout(() => {
+                closeDropdownMenu();
+            }, 200);
+        });
+    });
+    
+    // Handle keyboard navigation
+    menuBtn.addEventListener('keydown', function(e) {
+        if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            console.log('Keyboard toggle');
+            
+            if (window.innerWidth >= 768) {
+                toggleDropdownMenu();
+            } else {
+                createMobileOverlay();
+            }
+        }
+    });
+    
+    // Close menu on window resize
+    window.addEventListener('resize', function() {
+        if (window.innerWidth < 768 && isMenuOpen) {
+            closeDropdownMenu();
+        }
+        
+        // Close mobile overlay if switching to desktop
+        if (window.innerWidth >= 768) {
+            closeMobileOverlay();
+        }
+    });
+    
+    function toggleDropdownMenu() {
+        console.log('Toggling menu, current state:', isMenuOpen);
+        isMenuOpen = !isMenuOpen;
+        
+        if (isMenuOpen) {
+            openDropdownMenu();
+        } else {
+            closeDropdownMenu();
+        }
+    }
+    
+    function openDropdownMenu() {
+        console.log('Opening dropdown menu');
+        isMenuOpen = true;
+        menuBtn.classList.add('active');
+        dropdownMenu.classList.add('active');
+        
+        // Add staggered animation to menu items
+        const menuItemsInDropdown = dropdownMenu.querySelectorAll('.menu-item');
+        menuItemsInDropdown.forEach((item, index) => {
+            setTimeout(() => {
+                item.style.opacity = '1';
+                item.style.transform = 'translateX(0)';
+            }, index * 50);
+        });
+        
+        // Focus first menu item for accessibility
+        const firstMenuItem = dropdownMenu.querySelector('.menu-item');
+        if (firstMenuItem) {
+            setTimeout(() => {
+                firstMenuItem.focus();
+            }, 300);
+        }
+    }
+    
+    function closeDropdownMenu() {
+        console.log('Closing dropdown menu');
+        isMenuOpen = false;
+        menuBtn.classList.remove('active');
+        dropdownMenu.classList.remove('active');
+        
+        // Reset menu items animation
+        const menuItemsInDropdown = dropdownMenu.querySelectorAll('.menu-item');
+        menuItemsInDropdown.forEach(item => {
+            item.style.opacity = '';
+            item.style.transform = '';
+        });
+        
+        // Return focus to menu button
+        menuBtn.blur(); // Remove focus instead of setting it to avoid conflicts
+    }
+    
+    // Initialize menu items with hidden state
+    const menuItemsInit = dropdownMenu.querySelectorAll('.menu-item');
+    menuItemsInit.forEach(item => {
+        item.style.opacity = '0';
+        item.style.transform = 'translateX(-10px)';
+        item.style.transition = 'opacity 0.3s ease, transform 0.3s ease';
+    });
+    
+    console.log('Dropdown menu initialized successfully');
+} 
+
+/**
+ * ==============================================
+ * ADDITIONAL MENU FUNCTIONS
+ * ==============================================
+ */
+
+// Emergency Contact Function
+function emergencyContact() {
+    const emergencyModal = document.createElement('div');
+    emergencyModal.className = 'emergency-modal';
+    emergencyModal.innerHTML = `
+        <div class="modal-content emergency-content">
+            <div class="emergency-header">
+                <h2>🚨 Emergency Resources</h2>
+                <button class="close-modal" onclick="closeEmergencyModal()">&times;</button>
+            </div>
+            <div class="emergency-body">
+                <div class="emergency-section">
+                    <h3>🏥 Medical Emergency</h3>
+                    <p><strong>Call 911</strong> immediately for life-threatening emergencies</p>
+                </div>
+                <div class="emergency-section">
+                    <h3>🆘 Crisis Support</h3>
+                    <p><strong>988 Suicide & Crisis Lifeline:</strong> 988</p>
+                    <p><strong>Crisis Text Line:</strong> Text HOME to 741741</p>
+                </div>
+                <div class="emergency-section">
+                    <h3>📞 Our Support Team</h3>
+                    <p><strong>24/7 Wellness Helpline:</strong> 1-800-BREATHE</p>
+                    <p><strong>Email:</strong> emergency@easeandbreathe.com</p>
+                </div>
+            </div>
+        </div>
+    `;
+    
+    document.body.appendChild(emergencyModal);
+    emergencyModal.style.cssText = `
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: rgba(0, 0, 0, 0.8);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 10000;
+        animation: fadeIn 0.3s ease;
+    `;
+    
+    window.closeEmergencyModal = function() {
+        document.body.removeChild(emergencyModal);
+    };
+}
+
+// Quick Wellness Check Function
+function quickWellnessCheck() {
+    const wellnessModal = document.createElement('div');
+    wellnessModal.className = 'wellness-modal';
+    wellnessModal.innerHTML = `
+        <div class="modal-content wellness-content">
+            <div class="wellness-header">
+                <h2>💚 Quick Wellness Check</h2>
+                <button class="close-modal" onclick="closeWellnessModal()">&times;</button>
+            </div>
+            <div class="wellness-body">
+                <p>How are you feeling today?</p>
+                <div class="wellness-options">
+                    <button class="wellness-btn great" onclick="selectWellness('great')">😊 Great!</button>
+                    <button class="wellness-btn good" onclick="selectWellness('good')">🙂 Good</button>
+                    <button class="wellness-btn okay" onclick="selectWellness('okay')">😐 Okay</button>
+                    <button class="wellness-btn struggling" onclick="selectWellness('struggling')">😔 Struggling</button>
+                </div>
+                <div id="wellness-response"></div>
+            </div>
+        </div>
+    `;
+    
+    document.body.appendChild(wellnessModal);
+    wellnessModal.style.cssText = `
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: rgba(0, 0, 0, 0.8);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 10000;
+        animation: fadeIn 0.3s ease;
+    `;
+    
+    window.closeWellnessModal = function() {
+        document.body.removeChild(wellnessModal);
+    };
+    
+    window.selectWellness = function(feeling) {
+        const responseDiv = document.getElementById('wellness-response');
+        let response = '';
+        
+        switch(feeling) {
+            case 'great':
+                response = `<div class="wellness-response">
+                    <h3>🌟 Wonderful!</h3>
+                    <p>It's great to hear you're feeling amazing! Keep up that positive energy with some energizing chair yoga.</p>
+                    <button onclick="showExercises('energy')" class="btn-secondary">Try Energy Exercises</button>
+                </div>`;
+                break;
+            case 'good':
+                response = `<div class="wellness-response">
+                    <h3>😊 That's Nice!</h3>
+                    <p>Glad you're feeling good today. How about some gentle movements to maintain that wellness?</p>
+                    <button onclick="startBreathing()" class="btn-secondary">Try Breathing Exercise</button>
+                </div>`;
+                break;
+            case 'okay':
+                response = `<div class="wellness-response">
+                    <h3>🤗 It's Okay to Feel Okay</h3>
+                    <p>Some days are just okay, and that's perfectly normal. Let's try something gentle to lift your spirits.</p>
+                    <button onclick="showExercises('flexibility')" class="btn-secondary">Gentle Stretches</button>
+                </div>`;
+                break;
+            case 'struggling':
+                response = `<div class="wellness-response">
+                    <h3>💙 You're Not Alone</h3>
+                    <p>Thank you for sharing. Remember, it's okay to have difficult days. Let's try something calming together.</p>
+                    <button onclick="startBreathingMode()" class="btn-secondary">Calming Breath Work</button>
+                    <button onclick="emergencyContact()" class="btn-primary">Get Support</button>
+                </div>`;
+                break;
+        }
+        
+        responseDiv.innerHTML = response;
+    };
+}
+
+// Additional helper functions
+function showCalendar() {
+    alert('Personal calendar feature coming soon! For now, please check our schedule section.');
+}
+
+function showProgress() {
+    alert('Progress tracking feature coming soon! Keep practicing for amazing results.');
+}
+
+function startMeditation() {
+    alert('Guided meditation sessions coming soon! For now, try our breathing exercises.');
+} 
+
+/**
+ * ==============================================
+ * DARK MODE TOGGLE
+ * ==============================================
+ */
+
+function initializeDarkMode() {
+    // Check for saved theme preference or default to light
+    const savedTheme = localStorage.getItem('chairYogaTheme');
+    if (savedTheme) {
+        isDarkMode = savedTheme === 'dark';
+        document.body.classList.toggle('dark', isDarkMode);
+    }
+    
+    updateDarkModeIcon();
+}
+
+function toggleDarkMode() {
+    isDarkMode = !isDarkMode;
+    document.body.classList.toggle('dark', isDarkMode);
+    
+    // Save preference
+    localStorage.setItem('chairYogaTheme', isDarkMode ? 'dark' : 'light');
+    
+    updateDarkModeIcon();
+    
+    // Animate the toggle
+    const toggle = document.querySelector('.dark-mode-toggle');
+    toggle.style.transform = 'rotate(360deg) scale(1.2)';
+    setTimeout(() => {
+        toggle.style.transform = '';
+    }, 300);
+}
+
+function updateDarkModeIcon() {
+    const toggle = document.querySelector('.dark-mode-toggle');
+    toggle.textContent = isDarkMode ? '☀️' : '🌙';
+}
+
+// Make toggleDarkMode globally accessible
+window.toggleDarkMode = toggleDarkMode;
+
+/**
+ * ==============================================
+ * BREATHING MODE & WELLNESS FEATURES
+ * ==============================================
+ */
+
+function initializeBreathingMode() {
+    // Add breathing animations to icons
+    const breathingIcons = document.querySelectorAll('.breathing-icon, .breath-icon');
+    breathingIcons.forEach(icon => {
+        icon.style.animation = 'breathe 4s ease-in-out infinite';
+    });
+}
+
+function startBreathingMode() {
+    if (isBreathingMode) {
+        stopBreathingMode();
+        return;
+    }
+    
+    isBreathingMode = true;
+    
+    // Create breathing overlay
+    const overlay = document.createElement('div');
+    overlay.className = 'breathing-overlay';
+    overlay.innerHTML = `
+        <div class="breathing-container">
+            <div class="breathing-circle">
+                <div class="breathing-text">
+                    <h2>Take a Deep Breath</h2>
+                    <p class="breathing-instruction">Inhale</p>
+                    <p class="breathing-counter">4</p>
+                </div>
+            </div>
+            <button class="close-breathing" onclick="stopBreathingMode()">×</button>
+        </div>
+    `;
+    
+    document.body.appendChild(overlay);
+    
+    // Add breathing overlay styles
+    const breathingStyles = `
+        .breathing-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(34, 197, 94, 0.9), rgba(139, 92, 246, 0.9));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 10000;
+            backdrop-filter: blur(20px);
+        }
+        
+        .breathing-container {
+            text-align: center;
+            color: white;
+            position: relative;
+        }
+        
+        .breathing-circle {
+            width: 300px;
+            height: 300px;
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto;
+            animation: breathingCircle 8s ease-in-out infinite;
+        }
+        
+        .breathing-text h2 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            font-family: var(--font-secondary);
+        }
+        
+        .breathing-instruction {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .breathing-counter {
+            font-size: 3rem;
+            font-weight: bold;
+        }
+        
+        .close-breathing {
+            position: absolute;
+            top: -100px;
+            right: -50px;
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            color: white;
+            font-size: 2rem;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .close-breathing:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: scale(1.1);
+        }
+        
+        @keyframes breathingCircle {
+            0%, 100% { transform: scale(1); }
+            25% { transform: scale(1.2); }
+            50% { transform: scale(1); }
+            75% { transform: scale(1.2); }
+        }
+    `;
+    
+    const styleSheet = document.createElement('style');
+    styleSheet.textContent = breathingStyles;
+    document.head.appendChild(styleSheet);
+    
+    // Start breathing cycle
+    startBreathingCycle();
+}
+
+function startBreathingCycle() {
+    const instruction = document.querySelector('.breathing-instruction');
+    const counter = document.querySelector('.breathing-counter');
+    
+    let phase = 'inhale'; // inhale, hold, exhale, hold
+    let count = 4;
+    
+    const cycle = setInterval(() => {
+        if (!isBreathingMode) {
+            clearInterval(cycle);
+            return;
+        }
+        
+        counter.textContent = count;
+        
+        if (count === 0) {
+            switch(phase) {
+                case 'inhale':
+                    phase = 'hold';
+                    instruction.textContent = 'Hold';
+                    count = 4;
+                    break;
+                case 'hold':
+                    phase = phase === 'hold' && instruction.textContent === 'Hold' ? 'exhale' : 'hold2';
+                    instruction.textContent = phase === 'exhale' ? 'Exhale' : 'Hold';
+                    count = 4;
+                    break;
+                case 'exhale':
+                    phase = 'hold2';
+                    instruction.textContent = 'Hold';
+                    count = 4;
+                    break;
+                case 'hold2':
+                    phase = 'inhale';
+                    instruction.textContent = 'Inhale';
+                    count = 4;
+                    break;
+            }
+        } else {
+            count--;
+        }
+    }, 1000);
+}
+
+function stopBreathingMode() {
+    isBreathingMode = false;
+    const overlay = document.querySelector('.breathing-overlay');
+    if (overlay) {
+        overlay.remove();
+    }
+}
+
+// Make breathing functions globally accessible
+window.startBreathingMode = startBreathingMode;
+window.stopBreathingMode = stopBreathingMode;
+
+/**
+ * ==============================================
+ * EXERCISE MODALS & INTERACTIONS
+ * ==============================================
+ */
+
+function initializeExerciseModals() {
+    // Exercise data remains the same
+    window.exerciseData = {
+        energy: [
+            { name: 'Seated Sun Salutation', duration: '5 min', description: 'Gentle flowing movements to energize your body' },
+            { name: 'Shoulder Rolls', duration: '3 min', description: 'Release tension and improve circulation' },
+            { name: 'Seated Twist', duration: '4 min', description: 'Gentle spinal rotation for energy flow' },
+            { name: 'Arm Circles', duration: '2 min', description: 'Simple movements to wake up your arms' }
+        ],
+        sleep: [
+            { name: 'Progressive Relaxation', duration: '10 min', description: 'Systematically relax each muscle group' },
+            { name: 'Deep Breathing', duration: '5 min', description: 'Calming breath work for better sleep' },
+            { name: 'Gentle Neck Stretches', duration: '3 min', description: 'Release tension from the day' },
+            { name: 'Seated Forward Fold', duration: '5 min', description: 'Calming pose to prepare for rest' }
+        ],
+        pain: [
+            { name: 'Lower Back Relief', duration: '8 min', description: 'Gentle movements for back pain relief' },
+            { name: 'Neck and Shoulder Release', duration: '6 min', description: 'Target common tension areas' },
+            { name: 'Hip Flexor Stretch', duration: '5 min', description: 'Open tight hips from sitting' },
+            { name: 'Wrist and Ankle Rolls', duration: '3 min', description: 'Improve circulation and reduce stiffness' }
+        ],
+        flexibility: [
+            { name: 'Seated Cat-Cow', duration: '4 min', description: 'Improve spinal flexibility' },
+            { name: 'Side Stretches', duration: '5 min', description: 'Open up the side body' },
+            { name: 'Seated Pigeon', duration: '6 min', description: 'Hip opener adapted for chair' },
+            { name: 'Ankle Stretches', duration: '3 min', description: 'Improve ankle mobility' }
+        ]
+    };
+}
+
+function showExercises(category) {
+    const exercises = window.exerciseData[category];
+    if (!exercises) return;
+
+    const modal = document.createElement('div');
+    modal.className = 'exercise-modal';
+    modal.innerHTML = `
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>${category.charAt(0).toUpperCase() + category.slice(1)} Exercises</h2>
+                <button class="close-modal" onclick="closeModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                ${exercises.map(exercise => `
+                    <div class="exercise-item">
+                        <div class="exercise-info">
+                            <h3>${exercise.name}</h3>
+                            <p>${exercise.description}</p>
+                            <span class="exercise-duration">${exercise.duration}</span>
+                        </div>
+                        <button class="btn-primary" onclick="startExercise('${exercise.name}')">Start Exercise</button>
+                    </div>
+                `).join('')}
+            </div>
+        </div>
+    `;
+
+    document.body.appendChild(modal);
+    
+    // Add modal styles
+    if (!document.querySelector('#modal-styles')) {
+        const modalStyles = document.createElement('style');
+        modalStyles.id = 'modal-styles';
+        modalStyles.textContent = `
+            .exercise-modal {
+                position: fixed;
+                top: 0;
+                left: 0;
+                right: 0;
+                bottom: 0;
+                background: rgba(0, 0, 0, 0.8);
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                z-index: 9999;
+                backdrop-filter: blur(10px);
+            }
+            .modal-content {
+                background: white;
+                border-radius: 1.5rem;
+                padding: 2rem;
+                max-width: 600px;
+                width: 90%;
+                max-height: 80vh;
+                overflow-y: auto;
+                box-shadow: 0 25px 50px rgba(0, 0, 0, 0.3);
+            }
+            .modal-header {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                margin-bottom: 1.5rem;
+                border-bottom: 1px solid var(--gray-200);
+                padding-bottom: 1rem;
+            }
+            .close-modal {
+                background: none;
+                border: none;
+                font-size: 2rem;
+                cursor: pointer;
+                color: var(--gray-500);
+                transition: color 0.3s ease;
+            }
+            .close-modal:hover {
+                color: var(--gray-700);
+            }
+            .exercise-item {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                padding: 1.5rem;
+                border: 1px solid var(--gray-200);
+                border-radius: 1rem;
+                margin-bottom: 1rem;
+                transition: all 0.3s ease;
+            }
+            .exercise-item:hover {
+                box-shadow: 0 8px 25px rgba(34, 197, 94, 0.15);
+                transform: translateY(-2px);
+            }
+            .exercise-info h3 {
+                margin: 0 0 0.5rem 0;
+                color: var(--gray-800);
+                font-family: var(--font-secondary);
+            }
+            .exercise-info p {
+                margin: 0 0 0.5rem 0;
+                color: var(--gray-600);
+            }
+            .exercise-duration {
+                background: var(--sage-600);
+                color: white;
+                padding: 0.25rem 0.75rem;
+                border-radius: 1rem;
+                font-size: 0.875rem;
+                font-weight: 500;
+            }
+        `;
+        document.head.appendChild(modalStyles);
+    }
+}
+
+function closeModal() {
+    const modal = document.querySelector('.exercise-modal');
+    if (modal) {
+        modal.style.opacity = '0';
+        modal.style.transform = 'scale(0.9)';
+        setTimeout(() => modal.remove(), 300);
+    }
+}
+
+function startExercise(exerciseName) {
+    closeModal();
+    
+    // Create a beautiful notification
+    const notification = document.createElement('div');
+    notification.className = 'exercise-notification';
+    notification.innerHTML = `
+        <div class="notification-content">
+            <div class="notification-icon">🧘‍♀️</div>
+            <h3>Starting: ${exerciseName}</h3>
+            <p>Find a comfortable position and follow along</p>
+        </div>
+    `;
+    
+    document.body.appendChild(notification);
+    
+    // Add notification styles
+    if (!document.querySelector('#notification-styles')) {
+        const notificationStyles = document.createElement('style');
+        notificationStyles.id = 'notification-styles';
+        notificationStyles.textContent = `
+            .exercise-notification {
+                position: fixed;
+                top: 50%;
+                left: 50%;
+                transform: translate(-50%, -50%) scale(0);
+                background: linear-gradient(135deg, var(--sage-500), var(--sage-600));
+                color: white;
+                padding: 2rem;
+                border-radius: 1.5rem;
+                z-index: 10000;
+                text-align: center;
+                box-shadow: 0 25px 50px rgba(34, 197, 94, 0.4);
+                animation: notificationPop 3s ease-in-out forwards;
+            }
+            .notification-icon {
+                font-size: 3rem;
+                margin-bottom: 1rem;
+                animation: breathe 2s ease-in-out infinite;
+            }
+            .notification-content h3 {
+                margin: 0 0 0.5rem 0;
+                font-family: var(--font-secondary);
+            }
+            .notification-content p {
+                margin: 0;
+                opacity: 0.9;
+            }
+            @keyframes notificationPop {
+                0% { transform: translate(-50%, -50%) scale(0); }
+                20% { transform: translate(-50%, -50%) scale(1.1); }
+                40% { transform: translate(-50%, -50%) scale(1); }
+                90% { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+                100% { transform: translate(-50%, -50%) scale(0); opacity: 0; }
+            }
+        `;
+        document.head.appendChild(notificationStyles);
+    }
+    
+    setTimeout(() => notification.remove(), 3000);
+}
+
+// Make modal functions globally accessible
+window.showExercises = showExercises;
+window.closeModal = closeModal;
+window.startExercise = startExercise;
+
+/**
+ * ==============================================
+ * ACCESSIBILITY FEATURES
+ * ==============================================
+ */
+
+function initializeAccessibility() {
+    // Add focus management for keyboard navigation
+    const focusableElements = 'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])';
+    
+    // Trap focus in modals
+    document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape') {
+            closeModal();
+            stopBreathingMode();
+        }
+        
+        const modal = document.querySelector('.exercise-modal, .breathing-overlay');
+        if (modal && e.key === 'Tab') {
+            const focusable = modal.querySelectorAll(focusableElements);
+            const firstFocusable = focusable[0];
+            const lastFocusable = focusable[focusable.length - 1];
+            
+            if (e.shiftKey) {
+                if (document.activeElement === firstFocusable) {
+                    lastFocusable.focus();
+                    e.preventDefault();
+                }
+            } else {
+                if (document.activeElement === lastFocusable) {
+                    firstFocusable.focus();
+                    e.preventDefault();
+                }
+            }
+        }
+    });
+    
+    // Add aria-live regions for screen readers
+    const liveRegion = document.createElement('div');
+    liveRegion.setAttribute('aria-live', 'polite');
+    liveRegion.setAttribute('aria-atomic', 'true');
+    liveRegion.className = 'sr-only';
+    liveRegion.style.cssText = 'position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden;';
+    document.body.appendChild(liveRegion);
+    
+    window.announceToScreenReader = function(message) {
+        liveRegion.textContent = message;
+    };
+}
+
+/**
+ * ==============================================
+ * IDLE ANIMATIONS & EFFECTS
+ * ==============================================
+ */
+
+function startIdleAnimations() {
+    // Add gentle floating animations to decorative elements
+    const floatingElements = document.querySelectorAll('.float-element');
+    floatingElements.forEach((element, index) => {
+        element.style.animationDelay = `${index * 2}s`;
+    });
+    
+    // Add breathing animation to wellness icons
+    const wellnessIcons = document.querySelectorAll('.wellness-icon');
+    wellnessIcons.forEach(icon => {
+        if (icon.classList.contains('breathing-icon')) {
+            icon.style.animation = 'breathe 4s ease-in-out infinite';
+        } else if (icon.classList.contains('rotating-icon')) {
+            icon.style.animation = 'rotate 20s linear infinite';
+        } else if (icon.classList.contains('wave-icon')) {
+            icon.style.animation = 'float 3s ease-in-out infinite';
+        }
+    });
+    
+    // Add pulse animation to exercise icons
+    const exerciseIcons = document.querySelectorAll('.pulse-icon');
+    exerciseIcons.forEach((icon, index) => {
+        icon.style.animation = `breathe 3s ease-in-out infinite ${index * 0.5}s`;
+    });
+}
+
+/**
+ * ==============================================
+ * DEMO FUNCTIONS FOR COMMUNITY ACTIONS
+ * ==============================================
+ */
+
+window.joinDiscussion = function() {
+    window.announceToScreenReader('Opening community discussion forum');
+    const notification = createNotification('💬', 'Community Forum', 'Connecting you with our wellness community...');
+    setTimeout(() => notification.remove(), 3000);
+};
+
+window.readStories = function() {
+    window.announceToScreenReader('Loading success stories');
+    const notification = createNotification('📖', 'Success Stories', 'Loading inspiring transformation stories...');
+    setTimeout(() => notification.remove(), 3000);
+};
+
+window.getSupport = function() {
+    window.announceToScreenReader('Connecting with support team');
+    const notification = createNotification('🤝', 'Live Support', 'Connecting you with our wellness experts...');
+    setTimeout(() => notification.remove(), 3000);
+};
+
+window.playGames = function() {
+    window.announceToScreenReader('Starting memory games');
+    const notification = createNotification('🎯', 'Memory Games', 'Loading brain training exercises...');
+    setTimeout(() => notification.remove(), 3000);
+};
+
+window.startBreathing = function() {
+    startBreathingMode();
+};
+
+window.listenNow = function() {
+    window.announceToScreenReader('Starting audio therapy');
+    const notification = createNotification('🎵', 'Audio Therapy', 'Starting relaxing sounds for meditation...');
+    setTimeout(() => notification.remove(), 3000);
+};
+
+function createNotification(icon, title, message) {
+    const notification = document.createElement('div');
+    notification.className = 'demo-notification';
+    notification.innerHTML = `
+        <div class="notification-content">
+            <div class="notification-icon">${icon}</div>
+            <h3>${title}</h3>
+            <p>${message}</p>
+        </div>
+    `;
+    
+    if (!document.querySelector('#demo-notification-styles')) {
+        const styles = document.createElement('style');
+        styles.id = 'demo-notification-styles';
+        styles.textContent = `
+            .demo-notification {
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                background: linear-gradient(135deg, var(--sage-500), var(--lavender-500));
+                color: white;
+                padding: 1.5rem;
+                border-radius: 1rem;
+                z-index: 9999;
+                max-width: 300px;
+                box-shadow: 0 15px 30px rgba(34, 197, 94, 0.3);
+                animation: slideInRight 0.5s ease-out;
+            }
+            .demo-notification .notification-icon {
+                font-size: 2rem;
+                margin-bottom: 0.5rem;
+            }
+            .demo-notification h3 {
+                margin: 0 0 0.25rem 0;
+                font-size: 1.1rem;
+            }
+            .demo-notification p {
+                margin: 0;
+                font-size: 0.9rem;
+                opacity: 0.9;
+            }
+            @keyframes slideInRight {
+                0% { transform: translateX(100%); opacity: 0; }
+                100% { transform: translateX(0); opacity: 1; }
+            }
+        `;
+        document.head.appendChild(styles);
+    }
+    
+    document.body.appendChild(notification);
+    return notification;
+}
+
+/**
+ * ==============================================
+ * TESTIMONIAL SLIDER (FOR COMMUNITY SECTION)
+ * ==============================================
+ */
+
+function initializeTestimonialSlider() {
+    const testimonials = [
+        {
+            text: "Chair yoga has transformed my daily routine. The gentle movements help me feel energized and peaceful.",
+            author: "Margaret S.",
+            age: "Age 72",
+            avatar: "👵"
+        },
+        {
+            text: "I never thought I could do yoga, but chair yoga made it accessible for me. My flexibility has improved so much!",
+            author: "Robert K.",
+            age: "Age 68",
+            avatar: "👴"
+        },
+        {
+            text: "The breathing exercises help me manage my anxiety. I feel more centered and calm throughout the day.",
+            author: "Eleanor M.",
+            age: "Age 75",
+            avatar: "👩‍🦳"
+        }
+    ];
+    
+    let currentTestimonial = 0;
+    
+    setInterval(() => {
+        const testimonialElement = document.querySelector('.testimonial');
+        if (testimonialElement) {
+            currentTestimonial = (currentTestimonial + 1) % testimonials.length;
+            const nextTestimonial = testimonials[currentTestimonial];
+            
+            testimonialElement.style.opacity = '0';
+            setTimeout(() => {
+                testimonialElement.querySelector('p').textContent = nextTestimonial.text;
+                testimonialElement.querySelector('h4').textContent = nextTestimonial.author;
+                testimonialElement.querySelector('span').textContent = nextTestimonial.age;
+                testimonialElement.querySelector('.author-avatar').textContent = nextTestimonial.avatar;
+                testimonialElement.style.opacity = '1';
+            }, 500);
+        }
+    }, 5000);
+}
+
+// Initialize testimonial slider when DOM is ready
+document.addEventListener('DOMContentLoaded', initializeTestimonialSlider);
+
+/**
+ * ==============================================
+ * SCROLL PROGRESS & ADDITIONAL FEATURES
+ * ==============================================
+ */
+
+function updateScrollProgress() {
+    const progressBar = document.querySelector('.scroll-progress-bar');
+    
+    if (progressBar) {
+        const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+        const scrollHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const scrollProgress = (scrollTop / scrollHeight) * 100;
+        
+        progressBar.style.width = `${scrollProgress}%`;
+    }
+}
+
+// Throttled scroll progress tracking for better performance
+let scrollProgressTimeout;
+function throttledScrollProgress() {
+    if (!scrollProgressTimeout) {
+        scrollProgressTimeout = setTimeout(() => {
+            updateScrollProgress();
+            scrollProgressTimeout = null;
+        }, 16); // ~60fps
+    }
+}
+
+// Add throttled scroll progress tracking
+window.addEventListener('scroll', throttledScrollProgress);
+
+/**
+ * ==============================================
+ * FOOTER INTERACTION FUNCTIONS
+ * ==============================================
+ */
+
+window.openSocial = function(platform) {
+    const urls = {
+        facebook: 'https://facebook.com/easeandbreathe',
+        youtube: 'https://youtube.com/easeandbreathe',
+        instagram: 'https://instagram.com/easeandbreathe'
+    };
+    
+    const notification = createNotification('📱', 'Social Media', `Opening ${platform.charAt(0).toUpperCase() + platform.slice(1)}...`);
+    setTimeout(() => notification.remove(), 3000);
+    
+    // In a real app, this would open the social media link
+    console.log(`Opening ${platform}: ${urls[platform]}`);
+};
+
+window.subscribeNewsletter = function() {
+    const emailInput = document.querySelector('.newsletter-input');
+    const email = emailInput?.value;
+    
+    if (!email || !email.includes('@')) {
+        const notification = createNotification('❌', 'Invalid Email', 'Please enter a valid email address');
+        setTimeout(() => notification.remove(), 3000);
+        return;
+    }
+    
+    // Clear input
+    if (emailInput) emailInput.value = '';
+    
+    const notification = createNotification('✅', 'Subscribed!', `Welcome to our wellness community, ${email.split('@')[0]}!`);
+    setTimeout(() => notification.remove(), 4000);
+    
+    window.announceToScreenReader('Successfully subscribed to newsletter');
+};
+
+window.showHelp = function() {
+    const notification = createNotification('❓', 'Help Center', 'Loading help and support resources...');
+    setTimeout(() => notification.remove(), 3000);
+};
+
+window.showContact = function() {
+    const notification = createNotification('📞', 'Contact Us', 'Opening contact information and support options...');
+    setTimeout(() => notification.remove(), 3000);
+};
+
+window.showAccessibility = function() {
+    const notification = createNotification('♿', 'Accessibility', 'Loading accessibility features and options...');
+    setTimeout(() => notification.remove(), 3000);
+};
+
+window.showPrivacy = function() {
+    const notification = createNotification('🔒', 'Privacy Policy', 'Loading privacy policy and data protection information...');
+    setTimeout(() => notification.remove(), 3000);
+};
+
+/**
+ * ==============================================
+ * ENHANCED ACCESSIBILITY FEATURES
+ * ==============================================
+ */
+
+// Add high contrast toggle
+window.toggleHighContrast = function() {
+    document.body.classList.toggle('high-contrast');
+    const isHighContrast = document.body.classList.contains('high-contrast');
+    localStorage.setItem('chairYogaHighContrast', isHighContrast.toString());
+    
+    window.announceToScreenReader(`High contrast mode ${isHighContrast ? 'enabled' : 'disabled'}`);
+};
+
+// Add font size controls
+window.increaseFontSize = function() {
+    const currentSize = parseFloat(getComputedStyle(document.documentElement).fontSize);
+    const newSize = Math.min(currentSize + 2, 24);
+    document.documentElement.style.fontSize = `${newSize}px`;
+    localStorage.setItem('chairYogaFontSize', newSize.toString());
+    
+    window.announceToScreenReader(`Font size increased to ${newSize} pixels`);
+};
+
+window.decreaseFontSize = function() {
+    const currentSize = parseFloat(getComputedStyle(document.documentElement).fontSize);
+    const newSize = Math.max(currentSize - 2, 12);
+    document.documentElement.style.fontSize = `${newSize}px`;
+    localStorage.setItem('chairYogaFontSize', newSize.toString());
+    
+    window.announceToScreenReader(`Font size decreased to ${newSize} pixels`);
+};
+
+// Add reduced motion toggle
+window.toggleReducedMotion = function() {
+    document.body.classList.toggle('reduce-motion');
+    const isReduced = document.body.classList.contains('reduce-motion');
+    localStorage.setItem('chairYogaReducedMotion', isReduced.toString());
+    
+    window.announceToScreenReader(`Animations ${isReduced ? 'reduced' : 'enabled'}`);
+};
+
+// Load accessibility preferences
+function loadAccessibilityPreferences() {
+    const highContrast = localStorage.getItem('chairYogaHighContrast') === 'true';
+    const fontSize = localStorage.getItem('chairYogaFontSize');
+    const reducedMotion = localStorage.getItem('chairYogaReducedMotion') === 'true';
+    
+    if (highContrast) {
+        document.body.classList.add('high-contrast');
+    }
+    
+    if (fontSize) {
+        document.documentElement.style.fontSize = `${fontSize}px`;
+    }
+    
+    if (reducedMotion) {
+        document.body.classList.add('reduce-motion');
+    }
+}
+
+// Initialize accessibility preferences on load
+document.addEventListener('DOMContentLoaded', loadAccessibilityPreferences);
+
+/**
+ * ==============================================
+ * LOCATIONS PAGE FUNCTIONS
+ * ==============================================
+ */
+
+window.viewLocation = function(locationId) {
+    const locations = {
+        downtown: {
+            name: "Downtown Wellness Center",
+            address: "123 Harmony Street, Downtown",
+            description: "Our flagship location in the heart of the city. Features premium amenities and our largest class selection.",
+            features: ["Chair Yoga", "Meditation", "Accessible", "Parking", "Café", "Senior Focus"],
+            hours: "Mon-Sat: 8:00 AM - 8:00 PM, Sun: 10:00 AM - 6:00 PM"
+        },
+        riverside: {
+            name: "Riverside Retreat",
+            address: "456 River View Lane, Riverside",
+            description: "A peaceful location by the river with beautiful views and outdoor session options.",
+            features: ["Chair Yoga", "Outdoor Sessions", "Free Parking", "Scenic Views", "Nature Sounds"],
+            hours: "Mon-Fri: 9:00 AM - 7:00 PM, Sat-Sun: 10:00 AM - 5:00 PM"
+        },
+        suburban: {
+            name: "Suburban Sanctuary",
+            address: "789 Peaceful Plaza, Suburbia",
+            description: "A quiet neighborhood location with a cozy atmosphere and convenient amenities.",
+            features: ["Chair Yoga", "Café", "Bus Route", "Quiet Environment", "Community Focus"],
+            hours: "Tue-Sun: 10:00 AM - 6:00 PM"
+        },
+        senior: {
+            name: "Senior Center Hub",
+            address: "321 Community Drive, Uptown",
+            description: "Specially designed for seniors with extra accessibility features and community programs.",
+            features: ["Chair Yoga", "Group Classes", "Senior Focus", "Medical Support", "Transportation"],
+            hours: "Mon-Thu: 8:30 AM - 5:00 PM, Fri: 8:30 AM - 4:00 PM"
+        }
+    };
+
+    const location = locations[locationId];
+    if (!location) return;
+
+    const modal = document.createElement('div');
+    modal.className = 'location-modal';
+    modal.innerHTML = `
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>${location.name}</h2>
+                <button class="close-modal" onclick="closeLocationModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="location-details">
+                    <h3>📍 Address</h3>
+                    <p>${location.address}</p>
+                    
+                    <h3>ℹ️ About</h3>
+                    <p>${location.description}</p>
+                    
+                    <h3>🕐 Hours</h3>
+                    <p>${location.hours}</p>
+                    
+                    <h3>✨ Features</h3>
+                    <div class="modal-features">
+                        ${location.features.map(feature => `<span class="feature-tag">${feature}</span>`).join('')}
+                    </div>
+                    
+                    <div class="modal-actions">
+                        <button class="btn-primary" onclick="bookSession('${locationId}')">Book a Session</button>
+                        <button class="btn-secondary" onclick="getDirections('${locationId}')">Get Directions</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    `;
+
+    document.body.appendChild(modal);
+    
+    // Add modal styles if not already present
+    if (!document.querySelector('#location-modal-styles')) {
+        const styles = document.createElement('style');
+        styles.id = 'location-modal-styles';
+        styles.textContent = `
+            .location-modal {
+                position: fixed;
+                top: 0;
+                left: 0;
+                right: 0;
+                bottom: 0;
+                background: rgba(0, 0, 0, 0.8);
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                z-index: 9999;
+                backdrop-filter: blur(10px);
+            }
+            .location-modal .modal-content {
+                background: white;
+                border-radius: 1.5rem;
+                padding: 2rem;
+                max-width: 600px;
+                width: 90%;
+                max-height: 80vh;
+                overflow-y: auto;
+                box-shadow: 0 25px 50px rgba(0, 0, 0, 0.3);
+            }
+            .location-modal .modal-header {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                margin-bottom: 1.5rem;
+                border-bottom: 1px solid var(--gray-200);
+                padding-bottom: 1rem;
+            }
+            .location-modal .close-modal {
+                background: none;
+                border: none;
+                font-size: 2rem;
+                cursor: pointer;
+                color: var(--gray-500);
+                transition: color 0.3s ease;
+            }
+            .location-modal .close-modal:hover {
+                color: var(--gray-700);
+            }
+            .location-details h3 {
+                color: var(--gray-800);
+                margin: 1.5rem 0 0.5rem 0;
+                font-size: 1.1rem;
+            }
+            .location-details h3:first-child {
+                margin-top: 0;
+            }
+            .modal-features {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 0.5rem;
+                margin-bottom: 1.5rem;
+            }
+            .modal-actions {
+                display: flex;
+                gap: 1rem;
+                margin-top: 2rem;
+            }
+        `;
+        document.head.appendChild(styles);
+    }
+};
+
+window.closeLocationModal = function() {
+    const modal = document.querySelector('.location-modal');
+    if (modal) {
+        modal.remove();
+    }
+};
+
+window.getDirections = function(locationId) {
+    const notification = createNotification('🗺️', 'Opening Directions', 'Loading map and directions...');
+    setTimeout(() => notification.remove(), 3000);
+    
+    // In a real app, this would open maps with directions
+    console.log(`Getting directions to: ${locationId}`);
+};
+
+window.bookSession = function(locationId) {
+    const notification = createNotification('📅', 'Booking Session', 'Redirecting to booking page...');
+    setTimeout(() => notification.remove(), 3000);
+    
+    // In a real app, this would redirect to booking system
+    console.log(`Booking session at: ${locationId}`);
+};
+
+/**
+ * ==============================================
+ * CONTACT PAGE FUNCTIONS
+ * ==============================================
+ */
+
+window.submitContactForm = function(event) {
+    event.preventDefault();
+    
+    const formData = new FormData(event.target);
+    const data = Object.fromEntries(formData);
+    
+    // Show loading state
+    const submitBtn = event.target.querySelector('.submit-btn');
+    const originalText = submitBtn.textContent;
+    submitBtn.textContent = 'Sending...';
+    submitBtn.disabled = true;
+    
+    // Simulate form submission
+    setTimeout(() => {
+        const notification = createNotification('✅', 'Message Sent!', `Thank you ${data.name}! We'll get back to you soon.`);
+        setTimeout(() => notification.remove(), 4000);
+        
+        // Reset form
+        event.target.reset();
+        submitBtn.textContent = originalText;
+        submitBtn.disabled = false;
+        
+        window.announceToScreenReader('Contact form submitted successfully');
+    }, 1500);
+};
+
+window.scrollToSection = function(sectionId) {
+    const section = document.getElementById(sectionId);
+    if (section) {
+        section.scrollIntoView({ behavior: 'smooth' });
+    }
+};
+
+window.callPhone = function() {
+    const notification = createNotification('📞', 'Calling...', 'Opening phone dialer...');
+    setTimeout(() => notification.remove(), 3000);
+    
+    // In a real app, this would initiate a phone call
+    window.open('tel:+15551234567', '_self');
+};
+
+window.sendEmail = function() {
+    const notification = createNotification('📧', 'Opening Email', 'Starting email composition...');
+    setTimeout(() => notification.remove(), 3000);
+    
+    // In a real app, this would open email client
+    window.open('mailto:hello@easeandbreathe.com?subject=Inquiry from Website', '_blank');
+};
+
+window.startLiveChat = function() {
+    const notification = createNotification('💬', 'Live Chat', 'Connecting you with our support team...');
+    setTimeout(() => notification.remove(), 3000);
+    
+    // In a real app, this would open live chat widget
+    console.log('Starting live chat...');
+};
+
+window.getDirections = function() {
+    const notification = createNotification('🗺️', 'Directions', 'Opening maps with directions to our main location...');
+    setTimeout(() => notification.remove(), 3000);
+    
+    // In a real app, this would open maps
+    console.log('Getting directions to main location...');
+};
+
+/**
+ * ==============================================
+ * EASTER EGGS & DELIGHTFUL INTERACTIONS
+ * ==============================================
+ */
+
+// Add a special interaction for clicking the logo multiple times
+let logoClickCount = 0;
+document.addEventListener('DOMContentLoaded', function() {
+    const logo = document.querySelector('.logo-image');
+    if (logo) {
+        logo.addEventListener('click', function() {
+            logoClickCount++;
+            
+            if (logoClickCount === 5) {
+                // Easter egg: Special breathing mode
+                const notification = createNotification('🎉', 'Special Mode Unlocked!', 'You found the secret meditation mode!');
+                setTimeout(() => notification.remove(), 4000);
+                
+                // Add special sparkle effect
+                document.body.style.background = 'linear-gradient(135deg, #f0fdf4 0%, #e8f5e8 25%, #d1ead1 50%, #bbf7d0 75%, #86efac 100%)';
+                
+                setTimeout(() => {
+                    document.body.style.background = '';
+                }, 5000);
+                
+                logoClickCount = 0;
+            }
+        });
+    }
+});
+
+// Add keyboard shortcuts
+document.addEventListener('keydown', function(e) {
+    // Alt + B for breathing mode
+    if (e.altKey && e.key.toLowerCase() === 'b') {
+        e.preventDefault();
+        startBreathingMode();
+    }
+    
+    // Alt + H for high contrast
+    if (e.altKey && e.key.toLowerCase() === 'h') {
+        e.preventDefault();
+        toggleHighContrast();
+    }
+    
+    // Alt + D for dark mode
+    if (e.altKey && e.key.toLowerCase() === 'd') {
+        e.preventDefault();
+        toggleDarkMode();
+    }
+});
+
+/**
+ * ==============================================
+ * FINAL INITIALIZATION
+ * ==============================================
+ */
+
+// Add a welcome message for new visitors
+function showWelcomeMessage() {
+    const hasVisited = localStorage.getItem('chairYogaHasVisited');
+    
+    if (!hasVisited) {
+        setTimeout(() => {
+            const welcomeNotification = createNotification(
+                '🙏', 
+                'Welcome to Ease & Breathe!', 
+                'Your journey to wellness starts here. Try our breathing exercises and gentle yoga poses.'
+            );
+            
+            setTimeout(() => welcomeNotification.remove(), 6000);
+            localStorage.setItem('chairYogaHasVisited', 'true');
+        }, 2000);
+    }
+}
+
+// Show welcome message for new visitors
+document.addEventListener('DOMContentLoaded', showWelcomeMessage); 
+
+/**
+ * ==============================================
+ * BEAUTIFUL DROPDOWN MENU SYSTEM
+ * ==============================================
+ */
+
+function initializeDropdownMenu() {
+    const menuBtn = document.getElementById('mainMenuBtn');
+    const dropdownMenu = document.getElementById('dropdownMenu');
+    const menuItems = document.querySelectorAll('.menu-item');
+    
+    // Debug logging
+    console.log('Initializing dropdown menu...');
+    console.log('Menu button:', menuBtn);
+    console.log('Dropdown menu:', dropdownMenu);
+    console.log('Menu items:', menuItems.length);
+    
+    if (!menuBtn || !dropdownMenu) {
+        console.warn('Dropdown menu elements not found');
+        return;
+    }
+    
+    let isMenuOpen = false;
+    
+    // Toggle menu on button click
+    menuBtn.addEventListener('click', function(e) {
+        e.stopPropagation();
+        e.preventDefault();
+        console.log('Menu button clicked');
+        
+        // Only show dropdown on larger screens
+        if (window.innerWidth >= 768) {
+            toggleDropdownMenu();
+        } else {
+            // On mobile, create overlay instead
+            createMobileOverlay();
+        }
+    });
+    
+    // Close menu when clicking outside
+    document.addEventListener('click', function(e) {
+        if (isMenuOpen && !dropdownMenu.contains(e.target) && !menuBtn.contains(e.target)) {
+            console.log('Clicking outside menu');
+            closeDropdownMenu();
+        }
+    });
+    
+    // Close menu when pressing escape
+    document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape' && isMenuOpen) {
+            console.log('Escape key pressed');
+            closeDropdownMenu();
+        }
+    });
+    
+    // Handle menu item clicks
+    menuItems.forEach(item => {
+        item.addEventListener('click', function() {
+            console.log('Menu item clicked');
+            // Add a small delay to show the click animation
+            setTimeout(() => {
+                closeDropdownMenu();
+            }, 200);
+        });
+    });
+    
+    // Handle keyboard navigation
+    menuBtn.addEventListener('keydown', function(e) {
+        if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            console.log('Keyboard toggle');
+            
+            if (window.innerWidth >= 768) {
+                toggleDropdownMenu();
+            } else {
+                createMobileOverlay();
+            }
+        }
+    });
+    
+    // Close menu on window resize
+    window.addEventListener('resize', function() {
+        if (window.innerWidth < 768 && isMenuOpen) {
+            closeDropdownMenu();
+        }
+        
+        // Close mobile overlay if switching to desktop
+        if (window.innerWidth >= 768) {
+            closeMobileOverlay();
+        }
+    });
+    
+    function toggleDropdownMenu() {
+        console.log('Toggling menu, current state:', isMenuOpen);
+        isMenuOpen = !isMenuOpen;
+        
+        if (isMenuOpen) {
+            openDropdownMenu();
+        } else {
+            closeDropdownMenu();
+        }
+    }
+    
+    function openDropdownMenu() {
+        console.log('Opening dropdown menu');
+        isMenuOpen = true;
+        menuBtn.classList.add('active');
+        dropdownMenu.classList.add('active');
+        
+        // Add staggered animation to menu items
+        const menuItemsInDropdown = dropdownMenu.querySelectorAll('.menu-item');
+        menuItemsInDropdown.forEach((item, index) => {
+            setTimeout(() => {
+                item.style.opacity = '1';
+                item.style.transform = 'translateX(0)';
+            }, index * 50);
+        });
+        
+        // Focus first menu item for accessibility
+        const firstMenuItem = dropdownMenu.querySelector('.menu-item');
+        if (firstMenuItem) {
+            setTimeout(() => {
+                firstMenuItem.focus();
+            }, 300);
+        }
+    }
+    
+    function closeDropdownMenu() {
+        console.log('Closing dropdown menu');
+        isMenuOpen = false;
+        menuBtn.classList.remove('active');
+        dropdownMenu.classList.remove('active');
+        
+        // Reset menu items animation
+        const menuItemsInDropdown = dropdownMenu.querySelectorAll('.menu-item');
+        menuItemsInDropdown.forEach(item => {
+            item.style.opacity = '';
+            item.style.transform = '';
+        });
+        
+        // Return focus to menu button
+        menuBtn.blur(); // Remove focus instead of setting it to avoid conflicts
+    }
+    
+    // Initialize menu items with hidden state
+    const menuItemsInit = dropdownMenu.querySelectorAll('.menu-item');
+    menuItemsInit.forEach(item => {
+        item.style.opacity = '0';
+        item.style.transform = 'translateX(-10px)';
+        item.style.transition = 'opacity 0.3s ease, transform 0.3s ease';
+    });
+    
+    console.log('Dropdown menu initialized successfully');
+} 
+
+/**
+ * ==============================================
+ * ADDITIONAL MENU FUNCTIONS
+ * ==============================================
+ */
+
+// Emergency Contact Function
+function emergencyContact() {
+    const emergencyModal = document.createElement('div');
+    emergencyModal.className = 'emergency-modal';
+    emergencyModal.innerHTML = `
+        <div class="modal-content emergency-content">
+            <div class="emergency-header">
+                <h2>🚨 Emergency Resources</h2>
+                <button class="close-modal" onclick="closeEmergencyModal()">&times;</button>
+            </div>
+            <div class="emergency-body">
+                <div class="emergency-section">
+                    <h3>🏥 Medical Emergency</h3>
+                    <p><strong>Call 911</strong> immediately for life-threatening emergencies</p>
+                </div>
+                <div class="emergency-section">
+                    <h3>🆘 Crisis Support</h3>
+                    <p><strong>988 Suicide & Crisis Lifeline:</strong> 988</p>
+                    <p><strong>Crisis Text Line:</strong> Text HOME to 741741</p>
+                </div>
+                <div class="emergency-section">
+                    <h3>📞 Our Support Team</h3>
+                    <p><strong>24/7 Wellness Helpline:</strong> 1-800-BREATHE</p>
+                    <p><strong>Email:</strong> emergency@easeandbreathe.com</p>
+                </div>
+            </div>
+        </div>
+    `;
+    
+    document.body.appendChild(emergencyModal);
+    emergencyModal.style.cssText = `
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: rgba(0, 0, 0, 0.8);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 10000;
+        animation: fadeIn 0.3s ease;
+    `;
+    
+    window.closeEmergencyModal = function() {
+        document.body.removeChild(emergencyModal);
+    };
+}
+
+// Quick Wellness Check Function
+function quickWellnessCheck() {
+    const wellnessModal = document.createElement('div');
+    wellnessModal.className = 'wellness-modal';
+    wellnessModal.innerHTML = `
+        <div class="modal-content wellness-content">
+            <div class="wellness-header">
+                <h2>💚 Quick Wellness Check</h2>
+                <button class="close-modal" onclick="closeWellnessModal()">&times;</button>
+            </div>
+            <div class="wellness-body">
+                <p>How are you feeling today?</p>
+                <div class="wellness-options">
+                    <button class="wellness-btn great" onclick="selectWellness('great')">😊 Great!</button>
+                    <button class="wellness-btn good" onclick="selectWellness('good')">🙂 Good</button>
+                    <button class="wellness-btn okay" onclick="selectWellness('okay')">😐 Okay</button>
+                    <button class="wellness-btn struggling" onclick="selectWellness('struggling')">😔 Struggling</button>
+                </div>
+                <div id="wellness-response"></div>
+            </div>
+        </div>
+    `;
+    
+    document.body.appendChild(wellnessModal);
+    wellnessModal.style.cssText = `
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: rgba(0, 0, 0, 0.8);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 10000;
+        animation: fadeIn 0.3s ease;
+    `;
+    
+    window.closeWellnessModal = function() {
+        document.body.removeChild(wellnessModal);
+    };
+    
+    window.selectWellness = function(feeling) {
+        const responseDiv = document.getElementById('wellness-response');
+        let response = '';
+        
+        switch(feeling) {
+            case 'great':
+                response = `<div class="wellness-response">
+                    <h3>🌟 Wonderful!</h3>
+                    <p>It's great to hear you're feeling amazing! Keep up that positive energy with some energizing chair yoga.</p>
+                    <button onclick="showExercises('energy')" class="btn-secondary">Try Energy Exercises</button>
+                </div>`;
+                break;
+            case 'good':
+                response = `<div class="wellness-response">
+                    <h3>😊 That's Nice!</h3>
+                    <p>Glad you're feeling good today. How about some gentle movements to maintain that wellness?</p>
+                    <button onclick="startBreathing()" class="btn-secondary">Try Breathing Exercise</button>
+                </div>`;
+                break;
+            case 'okay':
+                response = `<div class="wellness-response">
+                    <h3>🤗 It's Okay to Feel Okay</h3>
+                    <p>Some days are just okay, and that's perfectly normal. Let's try something gentle to lift your spirits.</p>
+                    <button onclick="showExercises('flexibility')" class="btn-secondary">Gentle Stretches</button>
+                </div>`;
+                break;
+            case 'struggling':
+                response = `<div class="wellness-response">
+                    <h3>💙 You're Not Alone</h3>
+                    <p>Thank you for sharing. Remember, it's okay to have difficult days. Let's try something calming together.</p>
+                    <button onclick="startBreathingMode()" class="btn-secondary">Calming Breath Work</button>
+                    <button onclick="emergencyContact()" class="btn-primary">Get Support</button>
+                </div>`;
+                break;
+        }
+        
+        responseDiv.innerHTML = response;
+    };
+}
+
+// Additional helper functions
+function showCalendar() {
+    alert('Personal calendar feature coming soon! For now, please check our schedule section.');
+}
+
+function showProgress() {
+    alert('Progress tracking feature coming soon! Keep practicing for amazing results.');
+}
+
+function startMeditation() {
+    alert('Guided meditation sessions coming soon! For now, try our breathing exercises.');
+} 
+
+// Make mobile overlay functions globally accessible
+window.createMobileOverlay = createMobileOverlay;
+window.closeMobileOverlay = closeMobileOverlay;
+
+// Handle mobile back button for overlay
+let mobileOverlayOpen = false;
+
+// Listen for back button on mobile
+window.addEventListener('popstate', function(event) {
+    if (mobileOverlayOpen && event.state && event.state.mobileMenu) {
+        closeMobileOverlay();
+    }
+});

@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chair Dancing Exercise | Ease & Breathe Energy Boosters</title>
+    
+    <style>
+        /* CSS Custom Properties */
+        :root {
+            --sage-50: #f8faf8;
+            --sage-100: #e8f5e8;
+            --sage-200: #d1ead1;
+            --sage-300: #a3d5a3;
+            --sage-400: #72c272;
+            --sage-500: #4ade80;
+            --sage-600: #22c55e;
+            --sage-700: #16a34a;
+            --sage-800: #15803d;
+            --sage-900: #14532d;
+
+            --gray-50: #fafafa;
+            --gray-100: #f5f5f5;
+            --gray-200: #e5e5e5;
+            --gray-300: #d4d4d4;
+            --gray-400: #a3a3a3;
+            --gray-500: #737373;
+            --gray-600: #525252;
+            --gray-700: #404040;
+            --gray-800: #262626;
+            --gray-900: #171717;
+
+            --font-primary: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            --font-secondary: 'Poppins', sans-serif;
+            --container-max-width: 1000px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-primary);
+            line-height: 1.6;
+            color: var(--gray-700);
+            background: linear-gradient(135deg, 
+                var(--sage-50) 0%, 
+                var(--gray-50) 25%, 
+                var(--sage-50) 50%, 
+                var(--gray-50) 75%, 
+                var(--sage-50) 100%);
+            min-height: 100vh;
+        }
+
+        /* Navigation */
+        .nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--sage-200);
+            z-index: 1000;
+            padding: 1rem 0;
+        }
+
+        .nav-container {
+            max-width: var(--container-max-width);
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .nav-logo {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .nav-logo h1 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--sage-700);
+            font-family: var(--font-secondary);
+        }
+
+        .nav-logo p {
+            font-size: 0.9rem;
+            color: var(--gray-500);
+        }
+
+        .nav-actions {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .nav-btn {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.75rem 1.5rem;
+            background: var(--sage-600);
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            font-family: inherit;
+        }
+
+        .nav-btn:hover {
+            background: var(--sage-700);
+            transform: translateY(-2px);
+        }
+
+        .nav-btn.secondary {
+            background: var(--gray-200);
+            color: var(--gray-700);
+        }
+
+        .nav-btn.secondary:hover {
+            background: var(--gray-300);
+        }
+
+        /* Main Content */
+        .main-content {
+            max-width: var(--container-max-width);
+            margin: 0 auto;
+            padding: 6rem 2rem 4rem;
+        }
+
+        /* Exercise Header */
+        .exercise-header {
+            text-align: center;
+            margin-bottom: 3rem;
+            padding: 3rem 2rem;
+            background: linear-gradient(135deg, 
+                rgba(236, 72, 153, 0.1) 0%,
+                rgba(168, 85, 247, 0.1) 50%,
+                rgba(59, 130, 246, 0.1) 100%);
+            border-radius: 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .exercise-header::before {
+            content: '♪ ♫ ♪ ♫';
+            position: absolute;
+            top: 20%;
+            left: -10%;
+            font-size: 2rem;
+            opacity: 0.3;
+            animation: musicFloat 6s ease-in-out infinite;
+        }
+
+        .exercise-header::after {
+            content: '♫ ♪ ♫ ♪';
+            position: absolute;
+            bottom: 20%;
+            right: -10%;
+            font-size: 2rem;
+            opacity: 0.3;
+            animation: musicFloat 6s ease-in-out infinite reverse;
+        }
+
+        @keyframes musicFloat {
+            0%, 100% { transform: translateY(0px) rotate(0deg); opacity: 0.3; }
+            50% { transform: translateY(-20px) rotate(180deg); opacity: 0.6; }
+        }
+
+        .exercise-type-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #ec4899, #a855f7);
+            color: white;
+            padding: 0.5rem 1.5rem;
+            border-radius: 2rem;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .exercise-title {
+            font-size: clamp(2.5rem, 5vw, 3.5rem);
+            font-weight: 800;
+            color: var(--gray-800);
+            margin-bottom: 1rem;
+            font-family: var(--font-secondary);
+            position: relative;
+            z-index: 2;
+        }
+
+        .exercise-subtitle {
+            font-size: 1.25rem;
+            color: var(--gray-600);
+            max-width: 600px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Exercise Content */
+        .exercise-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .exercise-instructions {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 1.5rem;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            border: 2px solid var(--sage-200);
+        }
+
+        .exercise-timer {
+            background: linear-gradient(135deg, #ec4899, #a855f7);
+            color: white;
+            padding: 2.5rem;
+            border-radius: 1.5rem;
+            text-align: center;
+            box-shadow: 0 4px 20px rgba(236, 72, 153, 0.3);
+        }
+
+        .section-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--gray-800);
+            margin-bottom: 1.5rem;
+            font-family: var(--font-secondary);
+        }
+
+        .timer-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            font-family: var(--font-secondary);
+        }
+
+        .instruction-list {
+            list-style: none;
+            margin-bottom: 2rem;
+        }
+
+        .instruction-list li {
+            margin-bottom: 1rem;
+            padding: 1rem;
+            background: linear-gradient(135deg, rgba(236, 72, 153, 0.05), rgba(168, 85, 247, 0.05));
+            border-radius: 0.75rem;
+            border-left: 4px solid #ec4899;
+            position: relative;
+        }
+
+        .instruction-list li::before {
+            content: counter(step-counter);
+            counter-increment: step-counter;
+            position: absolute;
+            left: -15px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: #ec4899;
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .instruction-list {
+            counter-reset: step-counter;
+        }
+
+        /* Timer Display */
+        .timer-display {
+            font-size: 4rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            font-family: var(--font-secondary);
+        }
+
+        .timer-controls {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            margin-bottom: 2rem;
+        }
+
+        .timer-btn {
+            padding: 1rem 2rem;
+            background: white;
+            color: #ec4899;
+            border: none;
+            border-radius: 0.75rem;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: inherit;
+        }
+
+        .timer-btn:hover {
+            background: rgba(255, 255, 255, 0.9);
+            transform: translateY(-2px);
+        }
+
+        .timer-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .timer-status {
+            font-size: 1.1rem;
+            margin-bottom: 1rem;
+        }
+
+        /* Music Section */
+        .music-section {
+            background: linear-gradient(135deg, rgba(236, 72, 153, 0.05), rgba(168, 85, 247, 0.05));
+            padding: 2.5rem;
+            border-radius: 1.5rem;
+            margin-bottom: 3rem;
+            border: 2px solid rgba(236, 72, 153, 0.2);
+        }
+
+        .music-suggestions {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .music-genre {
+            padding: 1.5rem;
+            background: white;
+            border-radius: 1rem;
+            text-align: center;
+            border: 2px solid rgba(236, 72, 153, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .music-genre:hover {
+            transform: translateY(-3px);
+            border-color: rgba(236, 72, 153, 0.3);
+        }
+
+        .music-icon {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .music-genre-title {
+            font-weight: 600;
+            color: var(--gray-800);
+            margin-bottom: 0.5rem;
+        }
+
+        .music-genre-desc {
+            font-size: 0.9rem;
+            color: var(--gray-600);
+        }
+
+        /* Tips Section */
+        .tips-section {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 1.5rem;
+            margin-bottom: 3rem;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            border: 2px solid var(--sage-200);
+        }
+
+        .tips-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .tip {
+            padding: 1.5rem;
+            background: var(--sage-50);
+            border-radius: 1rem;
+            border-left: 4px solid var(--sage-500);
+        }
+
+        .tip-icon {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .tip-title {
+            font-weight: 600;
+            color: var(--gray-800);
+            margin-bottom: 0.5rem;
+        }
+
+        .tip-text {
+            color: var(--gray-600);
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .exercise-content {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .nav-container {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .nav-actions {
+                flex-direction: column;
+                width: 100%;
+            }
+
+            .timer-controls {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .timer-display {
+                font-size: 3rem;
+            }
+
+            .music-suggestions {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 4px;
+            overflow: hidden;
+            margin-bottom: 1rem;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: white;
+            width: 0%;
+            transition: width 1s linear;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="nav">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <div>
+                    <h1>💃 Chair Dancing</h1>
+                    <p>Energy Booster Exercise</p>
+                </div>
+            </div>
+            <div class="nav-actions">
+                <button onclick="history.back()" class="nav-btn secondary">← Back</button>
+                <a href="index.html" class="nav-btn">🏠 Return Home</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Exercise Header -->
+        <section class="exercise-header">
+            <span class="exercise-type-badge">Light Cardio</span>
+            <h1 class="exercise-title">💃 Chair Dancing</h1>
+            <p class="exercise-subtitle">
+                Let loose and have fun while energizing your entire system with rhythmic upper body movements!
+            </p>
+        </section>
+
+        <!-- Exercise Content -->
+        <div class="exercise-content">
+            <!-- Instructions -->
+            <div class="exercise-instructions">
+                <h2 class="section-title">🎵 How to Dance in Your Chair</h2>
+                <ol class="instruction-list">
+                    <li>Sit comfortably with your back straight and feet on the floor.</li>
+                    <li>Start by swaying your shoulders side to side to find your rhythm.</li>
+                    <li>Add gentle arm movements - raise them up, sweep them side to side.</li>
+                    <li>Move your torso in figure-8 motions or gentle circles.</li>
+                    <li>Add head movements - nod to the beat, look left and right gracefully.</li>
+                    <li>Let the music guide you and express yourself freely!</li>
+                </ol>
+
+                <div style="background: #fdf2f8; padding: 1.5rem; border-radius: 1rem; border-left: 4px solid #ec4899;">
+                    <strong>🎶 Pro Tip:</strong> There's no wrong way to dance! Let the music move through you and focus on how good it feels to move your body.
+                </div>
+            </div>
+
+            <!-- Timer -->
+            <div class="exercise-timer">
+                <h2 class="timer-title">🕺 Dance Timer</h2>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+                <div class="timer-display" id="timerDisplay">4:00</div>
+                <div class="timer-status" id="timerStatus">Ready to dance!</div>
+                <div class="timer-controls">
+                    <button class="timer-btn" id="startBtn" onclick="startTimer()">🎵 Start Dancing</button>
+                    <button class="timer-btn" id="pauseBtn" onclick="pauseTimer()" disabled>⏸️ Pause</button>
+                    <button class="timer-btn" id="resetBtn" onclick="resetTimer()">🔄 Reset</button>
+                </div>
+                <p style="font-size: 0.9rem; opacity: 0.9;">Recommended duration: 3-5 minutes</p>
+            </div>
+        </div>
+
+        <!-- Music Section -->
+        <section class="music-section">
+            <h2 class="section-title">🎧 Music Suggestions</h2>
+            <p style="color: var(--gray-600); margin-bottom: 1.5rem;">
+                Choose music that makes you feel good! Here are some genres that work great for chair dancing:
+            </p>
+            <div class="music-suggestions">
+                <div class="music-genre">
+                    <div class="music-icon">🎺</div>
+                    <div class="music-genre-title">Jazz & Swing</div>
+                    <div class="music-genre-desc">Smooth rhythms, perfect for flowing movements</div>
+                </div>
+                <div class="music-genre">
+                    <div class="music-icon">🌴</div>
+                    <div class="music-genre-title">Tropical</div>
+                    <div class="music-genre-desc">Upbeat Caribbean vibes to lift your spirits</div>
+                </div>
+                <div class="music-genre">
+                    <div class="music-icon">🎸</div>
+                    <div class="music-genre-title">Feel-Good Pop</div>
+                    <div class="music-genre-desc">Uplifting songs that make you want to move</div>
+                </div>
+                <div class="music-genre">
+                    <div class="music-icon">🎼</div>
+                    <div class="music-genre-title">Oldies</div>
+                    <div class="music-genre-desc">Classic hits that bring back great memories</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tips Section -->
+        <section class="tips-section">
+            <h2 class="section-title">💃 Dancing Tips</h2>
+            <div class="tips-grid">
+                <div class="tip">
+                    <div class="tip-icon">😊</div>
+                    <div class="tip-title">Have Fun!</div>
+                    <div class="tip-text">This is about joy, not perfection. Smile, laugh, and enjoy the music!</div>
+                </div>
+                <div class="tip">
+                    <div class="tip-icon">🎵</div>
+                    <div class="tip-title">Feel the Beat</div>
+                    <div class="tip-text">Let the rhythm guide your movements. Start slow and build up with the music.</div>
+                </div>
+                <div class="tip">
+                    <div class="tip-icon">🌊</div>
+                    <div class="tip-title">Flow Naturally</div>
+                    <div class="tip-text">Keep movements smooth and flowing. Avoid jerky or abrupt motions.</div>
+                </div>
+                <div class="tip">
+                    <div class="tip-icon">💪</div>
+                    <div class="tip-title">Engage Your Core</div>
+                    <div class="tip-text">Gently engage your core muscles as you move to improve posture and stability.</div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        let timerInterval;
+        let timeRemaining = 240; // 4 minutes
+        let totalTime = 240;
+        let isPaused = false;
+
+        const timerDisplay = document.getElementById('timerDisplay');
+        const timerStatus = document.getElementById('timerStatus');
+        const startBtn = document.getElementById('startBtn');
+        const pauseBtn = document.getElementById('pauseBtn');
+        const resetBtn = document.getElementById('resetBtn');
+        const progressFill = document.getElementById('progressFill');
+
+        function formatTime(seconds) {
+            const mins = Math.floor(seconds / 60);
+            const secs = seconds % 60;
+            return `${mins}:${secs.toString().padStart(2, '0')}`;
+        }
+
+        function updateDisplay() {
+            timerDisplay.textContent = formatTime(timeRemaining);
+            const progress = ((totalTime - timeRemaining) / totalTime) * 100;
+            progressFill.style.width = `${progress}%`;
+        }
+
+        function startTimer() {
+            if (!isPaused) {
+                timerStatus.textContent = "Let's dance! 💃🎵";
+            } else {
+                timerStatus.textContent = "Dancing resumed! 🕺";
+                isPaused = false;
+            }
+
+            startBtn.disabled = true;
+            pauseBtn.disabled = false;
+
+            timerInterval = setInterval(() => {
+                timeRemaining--;
+                updateDisplay();
+
+                if (timeRemaining <= 0) {
+                    completeExercise();
+                }
+            }, 1000);
+        }
+
+        function pauseTimer() {
+            clearInterval(timerInterval);
+            isPaused = true;
+            timerStatus.textContent = "Paused - Catch your breath! 😌";
+            startBtn.disabled = false;
+            pauseBtn.disabled = true;
+        }
+
+        function resetTimer() {
+            clearInterval(timerInterval);
+            timeRemaining = totalTime;
+            isPaused = false;
+            timerStatus.textContent = "Ready to dance!";
+            startBtn.disabled = false;
+            pauseBtn.disabled = true;
+            updateDisplay();
+        }
+
+        function completeExercise() {
+            clearInterval(timerInterval);
+            timerStatus.textContent = "🎉 Dance Complete! You're amazing!";
+            startBtn.disabled = true;
+            pauseBtn.disabled = true;
+            
+            // Celebration effect
+            document.body.style.background = "linear-gradient(135deg, #ec4899, #a855f7)";
+            setTimeout(() => {
+                document.body.style.background = "linear-gradient(135deg, var(--sage-50) 0%, var(--gray-50) 25%, var(--sage-50) 50%, var(--gray-50) 75%, var(--sage-50) 100%)";
+            }, 3000);
+        }
+
+        // Initialize display
+        updateDisplay();
+    </script>
+</body>
+</html> 

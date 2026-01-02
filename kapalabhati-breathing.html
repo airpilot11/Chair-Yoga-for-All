@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kapalabhati (Breath of Fire) - Energizing Technique | Ease & Breathe</title>
+    <link rel="stylesheet" href="app/globals.css">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        body {
+            background: linear-gradient(135deg, var(--sage-50) 0%, var(--lavender-50) 100%);
+            min-height: 100vh;
+        }
+
+        /* Main Content */
+        .main-content {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 6rem 2rem 4rem;
+        }
+
+        /* Header */
+        .exercise-header {
+            text-align: center;
+            margin-bottom: 3rem;
+            padding: 3rem 2rem;
+            background: linear-gradient(135deg, 
+                rgba(239, 68, 68, 0.1) 0%,
+                rgba(220, 38, 38, 0.1) 50%,
+                rgba(185, 28, 28, 0.1) 100%);
+            border-radius: 2rem;
+        }
+
+        .exercise-type-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #ef4444, #dc2626);
+            color: white;
+            padding: 0.5rem 1.5rem;
+            border-radius: 2rem;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .exercise-title {
+            font-size: clamp(2.5rem, 5vw, 3.5rem);
+            font-weight: 800;
+            color: var(--gray-800);
+            margin-bottom: 1rem;
+            font-family: var(--font-secondary);
+        }
+
+        .exercise-subtitle {
+            font-size: 1.25rem;
+            color: var(--gray-600);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Breathing Guide Section */
+        .breathing-guide {
+            background: white;
+            border-radius: 1.5rem;
+            padding: 3rem;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        .breathing-circle-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 3rem 0;
+            min-height: 350px;
+        }
+
+        .breathing-circle {
+            width: 250px;
+            height: 250px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #ef4444, #dc2626);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            box-shadow: 0 15px 50px rgba(239, 68, 68, 0.3);
+            transition: all 0.2s ease;
+            position: relative;
+        }
+
+        .breathing-circle.exhale {
+            transform: scale(0.85);
+            background: linear-gradient(135deg, #dc2626, #b91c1c);
+            box-shadow: 0 10px 40px rgba(239, 68, 68, 0.4);
+        }
+
+        .breathing-circle.inhale {
+            transform: scale(1);
+            background: linear-gradient(135deg, #f87171, #ef4444);
+            box-shadow: 0 15px 50px rgba(239, 68, 68, 0.3);
+        }
+
+        .breathing-text {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            font-family: var(--font-secondary);
+        }
+
+        .breathing-count {
+            font-size: 3rem;
+            font-weight: 800;
+            font-family: var(--font-secondary);
+            margin: 1rem 0;
+        }
+
+        .breathing-phase {
+            font-size: 1rem;
+            opacity: 0.9;
+            margin-top: 0.5rem;
+            padding: 0 1rem;
+            text-align: center;
+        }
+
+        .round-info {
+            background: linear-gradient(135deg, rgba(239, 68, 68, 0.1), rgba(220, 38, 38, 0.1));
+            border-radius: 1rem;
+            padding: 1.5rem;
+            margin: 2rem 0;
+            display: none;
+        }
+
+        .round-info.active {
+            display: block;
+        }
+
+        .round-info h3 {
+            font-size: 1.5rem;
+            color: #dc2626;
+            margin-bottom: 0.5rem;
+            font-family: var(--font-secondary);
+        }
+
+        .round-info p {
+            font-size: 1.1rem;
+            color: var(--gray-700);
+            margin: 0;
+        }
+
+        /* Controls */
+        .controls-section {
+            background: white;
+            border-radius: 1.5rem;
+            padding: 2.5rem;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        .control-btn {
+            padding: 1rem 2.5rem;
+            border: none;
+            border-radius: 1rem;
+            font-weight: 600;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: inherit;
+            background: linear-gradient(135deg, #ef4444, #dc2626);
+            color: white;
+            box-shadow: 0 4px 15px rgba(239, 68, 68, 0.3);
+            margin: 0.5rem;
+        }
+
+        .control-btn:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(239, 68, 68, 0.4);
+        }
+
+        .control-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .control-btn.secondary {
+            background: var(--gray-100);
+            color: var(--gray-700);
+            box-shadow: none;
+        }
+
+        .control-btn.secondary:hover:not(:disabled) {
+            background: var(--gray-200);
+        }
+
+        .round-selector {
+            margin-top: 1.5rem;
+        }
+
+        .round-selector label {
+            font-size: 1rem;
+            color: var(--gray-700);
+            margin-right: 1rem;
+        }
+
+        .round-selector select {
+            padding: 0.5rem 1rem;
+            border-radius: 0.5rem;
+            border: 2px solid var(--gray-300);
+            font-size: 1rem;
+            font-family: inherit;
+            background: white;
+            color: var(--gray-800);
+        }
+
+        /* Instructions */
+        .instructions-section {
+            background: white;
+            border-radius: 1.5rem;
+            padding: 2.5rem;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            margin-bottom: 2rem;
+        }
+
+        .instructions-section h2 {
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: var(--gray-800);
+            margin-bottom: 1.5rem;
+            font-family: var(--font-secondary);
+        }
+
+        .instruction-item {
+            margin-bottom: 1.5rem;
+            padding: 1.5rem;
+            background: linear-gradient(135deg, rgba(239, 68, 68, 0.05), rgba(220, 38, 38, 0.05));
+            border-radius: 1rem;
+            border-left: 4px solid #ef4444;
+        }
+
+        .instruction-item h3 {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--gray-800);
+            margin-bottom: 0.75rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .instruction-item p {
+            color: var(--gray-700);
+            line-height: 1.8;
+            margin: 0;
+        }
+
+        .instruction-icon {
+            font-size: 1.5rem;
+        }
+
+        /* Precautions */
+        .precautions-section {
+            background: white;
+            border-radius: 1.5rem;
+            padding: 2.5rem;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            margin-bottom: 2rem;
+            border: 2px solid #fecaca;
+        }
+
+        .precautions-section h2 {
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: #dc2626;
+            margin-bottom: 1.5rem;
+            font-family: var(--font-secondary);
+        }
+
+        .precautions-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .precautions-list li {
+            padding: 1rem;
+            margin-bottom: 0.75rem;
+            background: linear-gradient(135deg, rgba(254, 202, 202, 0.3), rgba(252, 165, 165, 0.3));
+            border-radius: 0.75rem;
+            border-left: 4px solid #ef4444;
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+        }
+
+        .precautions-list li::before {
+            content: '⚠️';
+            font-size: 1.25rem;
+            flex-shrink: 0;
+        }
+
+        /* Benefits */
+        .benefits-section {
+            background: white;
+            border-radius: 1.5rem;
+            padding: 2.5rem;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .benefits-section h2 {
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: var(--gray-800);
+            margin-bottom: 1.5rem;
+            font-family: var(--font-secondary);
+        }
+
+        .benefits-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .benefits-list li {
+            padding: 1rem;
+            margin-bottom: 0.75rem;
+            background: linear-gradient(135deg, rgba(239, 68, 68, 0.05), rgba(220, 38, 38, 0.05));
+            border-radius: 0.75rem;
+            border-left: 4px solid #ef4444;
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+        }
+
+        .benefits-list li::before {
+            content: '✓';
+            font-size: 1.5rem;
+            color: #dc2626;
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+
+        /* Back Button */
+        .back-home-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.75rem 1.5rem;
+            background: linear-gradient(135deg, var(--sage-500), var(--sage-600));
+            color: white;
+            text-decoration: none;
+            border-radius: 1.25rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(34, 197, 94, 0.3);
+            font-size: 1rem;
+            border: 2px solid transparent;
+        }
+
+        .back-home-btn:hover {
+            background: linear-gradient(135deg, var(--sage-600), var(--sage-700));
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(34, 197, 94, 0.4);
+            border-color: var(--sage-400);
+        }
+
+        @media (max-width: 768px) {
+            .breathing-circle {
+                width: 200px;
+                height: 200px;
+            }
+
+            .breathing-count {
+                font-size: 2.5rem;
+            }
+
+            .main-content {
+                padding: 5rem 1rem 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="nav">
+        <div class="nav-container">
+            <div class="nav-content">
+                <div class="nav-logo">
+                    <img src="Images/CYLogo.png" alt="Ease & Breathe" class="nav-logo-image">
+                    <div class="nav-logo-text">
+                        <h1>Ease & Breathe</h1>
+                        <p>Gentle Chair Yoga</p>
+                    </div>
+                </div>
+                <div class="nav-actions">
+                    <a href="meditation-breathing-hub.html" class="back-home-btn">
+                        <span>←</span>
+                        <span>Back</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Header -->
+        <div class="exercise-header">
+            <div class="exercise-type-badge">🔥 Kapalabhati</div>
+            <h1 class="exercise-title">Breath of Fire</h1>
+            <p class="exercise-subtitle">An energizing breathing technique with quick, forceful exhalations to invigorate the mind and body.</p>
+        </div>
+
+        <!-- Breathing Guide -->
+        <section class="breathing-guide">
+            <h2 style="font-size: 1.75rem; font-weight: 700; color: var(--gray-800); margin-bottom: 2rem; font-family: var(--font-secondary);">🔥 Follow the Rhythm</h2>
+            
+            <div class="breathing-circle-container">
+                <div class="breathing-circle" id="breathingCircle">
+                    <div class="breathing-text" id="breathingText">Ready</div>
+                    <div class="breathing-count" id="breathingCount">0</div>
+                    <div class="breathing-phase" id="breathingPhase">Begin when ready</div>
+                </div>
+            </div>
+
+            <!-- Round Info -->
+            <div class="round-info" id="roundInfo">
+                <h3 id="roundTitle">Round 1</h3>
+                <p id="roundText">Quick, forceful exhalations through the nose</p>
+            </div>
+
+            <div class="controls-section">
+                <button class="control-btn" id="startBtn" onclick="startKapalabhati()">🔥 Start Practice</button>
+                <button class="control-btn secondary" id="pauseBtn" onclick="pauseBreathing()" disabled>⏸️ Pause</button>
+                <button class="control-btn secondary" id="stopBtn" onclick="stopBreathing()">🔄 Stop</button>
+            </div>
+            <div class="round-selector">
+                <label for="roundsSelect">Breaths per round:</label>
+                <select id="roundsSelect" onchange="updateRoundsPerSet()">
+                    <option value="20">20 breaths</option>
+                    <option value="30" selected>30 breaths</option>
+                    <option value="50">50 breaths</option>
+                    <option value="100">100 breaths</option>
+                </select>
+            </div>
+            <p style="font-size: 0.9rem; color: var(--gray-600); margin-top: 1rem;">Recommended: Start with 30 breaths per round, rest between rounds</p>
+        </section>
+
+        <!-- Instructions -->
+        <section class="instructions-section">
+            <h2>📖 How to Practice Kapalabhati</h2>
+            
+            <div class="instruction-item">
+                <h3>
+                    <span class="instruction-icon">🧘</span>
+                    Get Comfortable
+                </h3>
+                <p>Sit comfortably with your spine straight. Place your hands on your knees or in your lap. Relax your shoulders and close your eyes gently.</p>
+            </div>
+
+            <div class="instruction-item">
+                <h3>
+                    <span class="instruction-icon">🫁</span>
+                    Focus on Lower Abdomen
+                </h3>
+                <p>Bring your attention to your lower abdomen, just below your navel. This is where the action happens - your belly will pump in and out.</p>
+            </div>
+
+            <div class="instruction-item">
+                <h3>
+                    <span class="instruction-icon">💨</span>
+                    Quick, Forceful Exhalations
+                </h3>
+                <p>Begin with quick, sharp exhalations through your nose. Contract your abdominal muscles forcefully to push the air out. The exhalation should be active and powerful.</p>
+            </div>
+
+            <div class="instruction-item">
+                <h3>
+                    <span class="instruction-icon">🌬️</span>
+                    Passive Inhalations
+                </h3>
+                <p>After each exhalation, let the inhalation happen naturally and passively. Don't force the inhale - just let your lungs fill automatically. The focus is entirely on the exhalation.</p>
+            </div>
+
+            <div class="instruction-item">
+                <h3>
+                    <span class="instruction-icon">⚡</span>
+                    Maintain the Rhythm
+                </h3>
+                <p>Keep a steady, rapid rhythm - about 1-2 breaths per second. Start slowly and gradually increase speed as you become comfortable. Maintain the rhythm throughout the round.</p>
+            </div>
+
+            <div class="instruction-item">
+                <h3>
+                    <span class="instruction-icon">🛑</span>
+                    Rest Between Rounds
+                </h3>
+                <p>After completing a round (20-100 breaths), take a few normal, relaxed breaths. Rest for 30-60 seconds before starting the next round. Practice 3-5 rounds total.</p>
+            </div>
+        </section>
+
+        <!-- Precautions -->
+        <section class="precautions-section">
+            <h2>⚠️ Important Precautions</h2>
+            <ul class="precautions-list">
+                <li>Do NOT practice if you are pregnant, have high blood pressure, or heart conditions</li>
+                <li>Avoid if you have hernia, recent abdominal surgery, or eye/ear problems</li>
+                <li>Stop immediately if you feel dizzy, lightheaded, or nauseous</li>
+                <li>Never practice on a full stomach - wait at least 2-3 hours after eating</li>
+                <li>Start slowly with fewer breaths and gradually build up</li>
+                <li>If you experience any discomfort, stop and return to normal breathing</li>
+                <li>This is an energizing practice - avoid before bedtime</li>
+            </ul>
+        </section>
+
+        <!-- Benefits -->
+        <section class="benefits-section">
+            <h2>✨ Benefits of Kapalabhati</h2>
+            <ul class="benefits-list">
+                <li>Energizes the mind and body - great for morning practice</li>
+                <li>Strengthens abdominal muscles and core</li>
+                <li>Improves lung capacity and respiratory function</li>
+                <li>Cleanses the respiratory system and sinuses</li>
+                <li>Increases mental alertness and focus</li>
+                <li>Stimulates the digestive system</li>
+                <li>Helps with detoxification and circulation</li>
+                <li>Can improve overall vitality and energy levels</li>
+            </ul>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Ease & Breathe</h3>
+                <p>Making wellness accessible to everyone through gentle chair yoga and mindful practices.</p>
+            </div>
+            <div class="footer-section">
+                <h4>Quick Links</h4>
+                <a href="index.html">Home</a>
+                <a href="meditation-breathing-hub.html">Meditation Hub</a>
+                <a href="wellness-hub.html">Wellness Hub</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Ease & Breathe. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        let breathingInterval = null;
+        let isPaused = false;
+        let isRunning = false;
+        let currentPhase = 'exhale'; // exhale or inhale
+        let breathCount = 0;
+        let roundCount = 1;
+        let breathsPerRound = 30;
+        let isResting = false;
+
+        // DOM elements
+        const breathingCircle = document.getElementById('breathingCircle');
+        const breathingText = document.getElementById('breathingText');
+        const breathingCount = document.getElementById('breathingCount');
+        const breathingPhase = document.getElementById('breathingPhase');
+        const roundInfo = document.getElementById('roundInfo');
+        const roundTitle = document.getElementById('roundTitle');
+        const roundText = document.getElementById('roundText');
+        const startBtn = document.getElementById('startBtn');
+        const pauseBtn = document.getElementById('pauseBtn');
+        const stopBtn = document.getElementById('stopBtn');
+        const roundsSelect = document.getElementById('roundsSelect');
+
+        function updateRoundsPerSet() {
+            if (!isRunning) {
+                breathsPerRound = parseInt(roundsSelect.value);
+            }
+        }
+
+        function startKapalabhati() {
+            if (isRunning && !isPaused) return;
+            
+            isRunning = true;
+            isPaused = false;
+            isResting = false;
+            startBtn.disabled = true;
+            pauseBtn.disabled = false;
+            
+            if (breathCount === 0) {
+                roundCount = 1;
+            }
+            
+            currentPhase = 'exhale';
+            breathCount = 0;
+            
+            roundInfo.classList.add('active');
+            updateRoundInfo();
+            updateBreathingDisplay();
+            startBreathingCycle();
+        }
+
+        function pauseBreathing() {
+            isPaused = !isPaused;
+            pauseBtn.textContent = isPaused ? '▶️ Resume' : '⏸️ Pause';
+            
+            if (!isPaused) {
+                startBreathingCycle();
+            } else {
+                clearInterval(breathingInterval);
+            }
+        }
+
+        function stopBreathing() {
+            isRunning = false;
+            isPaused = false;
+            isResting = false;
+            clearInterval(breathingInterval);
+            
+            startBtn.disabled = false;
+            pauseBtn.disabled = true;
+            pauseBtn.textContent = '⏸️ Pause';
+            
+            resetDisplay();
+        }
+
+        function startBreathingCycle() {
+            if (breathingInterval) {
+                clearInterval(breathingInterval);
+            }
+            
+            // Kapalabhati is fast - about 1 breath per 0.5 seconds
+            breathingInterval = setInterval(() => {
+                if (isPaused) return;
+                
+                if (isResting) {
+                    // Rest period between rounds
+                    breathingText.textContent = 'Rest';
+                    breathingPhase.textContent = 'Take normal, relaxed breaths';
+                    breathingCount.textContent = '...';
+                    breathingCircle.className = 'breathing-circle';
+                    return;
+                }
+                
+                // Alternate between exhale and inhale quickly
+                if (currentPhase === 'exhale') {
+                    breathCount++;
+                    currentPhase = 'inhale';
+                    updateBreathingDisplay();
+                    
+                    // Check if round is complete
+                    if (breathCount >= breathsPerRound) {
+                        // Start rest period
+                        isResting = true;
+                        setTimeout(() => {
+                            if (isRunning && !isPaused) {
+                                isResting = false;
+                                breathCount = 0;
+                                roundCount++;
+                                if (roundCount > 5) {
+                                    // Complete after 5 rounds
+                                    stopBreathing();
+                                    breathingText.textContent = 'Complete!';
+                                    breathingPhase.textContent = '5 rounds finished';
+                                    return;
+                                }
+                                updateRoundInfo();
+                                currentPhase = 'exhale';
+                            }
+                        }, 5000); // 5 second rest
+                    }
+                } else {
+                    currentPhase = 'exhale';
+                    updateBreathingDisplay();
+                }
+            }, 500); // 0.5 seconds per breath cycle
+        }
+
+        function updateBreathingDisplay() {
+            if (isResting) return;
+            
+            breathingCount.textContent = breathCount;
+            updateRoundInfo(); // Update round info every time
+            
+            if (currentPhase === 'exhale') {
+                breathingCircle.className = 'breathing-circle exhale';
+                breathingText.textContent = 'Exhale';
+                breathingPhase.textContent = 'Forceful exhalation';
+            } else {
+                breathingCircle.className = 'breathing-circle inhale';
+                breathingText.textContent = 'Inhale';
+                breathingPhase.textContent = 'Passive inhalation';
+            }
+        }
+
+        function updateRoundInfo() {
+            roundTitle.textContent = `Round ${roundCount}`;
+            roundText.textContent = `${breathCount}/${breathsPerRound} breaths`;
+        }
+
+        function resetDisplay() {
+            breathingText.textContent = 'Ready';
+            breathingCount.textContent = '0';
+            breathingPhase.textContent = 'Begin when ready';
+            breathingCircle.className = 'breathing-circle';
+            roundInfo.classList.remove('active');
+            breathCount = 0;
+            roundCount = 1;
+            isResting = false;
+        }
+    </script>
+</body>
+</html>
+

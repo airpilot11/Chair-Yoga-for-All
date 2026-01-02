@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Seated Spinal Twist Exercise | Ease & Breathe Energy Boosters</title>
+    
+    <style>
+        /* CSS Custom Properties */
+        :root {
+            --teal-50: #f0fdfa;
+            --teal-400: #2dd4bf;
+            --teal-500: #14b8a6;
+            --teal-600: #0d9488;
+            --teal-700: #0f766e;
+            --emerald-400: #34d399;
+            --emerald-500: #10b981;
+            --emerald-600: #059669;
+            --gray-50: #fafafa;
+            --gray-600: #525252;
+            --gray-700: #404040;
+            --gray-800: #262626;
+            --font-primary: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            --font-secondary: 'Poppins', sans-serif;
+            --container-max-width: 1000px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-primary);
+            line-height: 1.6;
+            color: var(--gray-700);
+            background: linear-gradient(135deg, 
+                #f0fdfa 0%, 
+                #ccfbf1 25%, 
+                #99f6e4 50%, 
+                #5eead4 75%, 
+                #2dd4bf 100%);
+            min-height: 100vh;
+        }
+
+        /* Navigation */
+        .nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--teal-400);
+            z-index: 1000;
+            padding: 1rem 0;
+        }
+
+        .nav-container {
+            max-width: var(--container-max-width);
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .nav-logo h1 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--teal-700);
+            font-family: var(--font-secondary);
+        }
+
+        .nav-logo p {
+            font-size: 0.9rem;
+            color: var(--gray-600);
+        }
+
+        .nav-actions {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .nav-btn {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.75rem 1.5rem;
+            background: var(--teal-600);
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            font-family: inherit;
+        }
+
+        .nav-btn:hover {
+            background: var(--teal-700);
+            transform: translateY(-2px);
+        }
+
+        .nav-btn.secondary {
+            background: rgba(255, 255, 255, 0.8);
+            color: var(--gray-700);
+        }
+
+        /* Main Content */
+        .main-content {
+            max-width: var(--container-max-width);
+            margin: 0 auto;
+            padding: 6rem 2rem 4rem;
+        }
+
+        /* Exercise Header */
+        .exercise-header {
+            text-align: center;
+            margin-bottom: 3rem;
+            padding: 3rem 2rem;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 2rem;
+            border: 2px solid var(--teal-500);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .twist-animation {
+            position: absolute;
+            top: 30px;
+            right: 30px;
+            width: 60px;
+            height: 60px;
+            border: 4px solid var(--teal-500);
+            border-radius: 8px;
+            animation: spinalTwist 4s ease-in-out infinite;
+        }
+
+        .twist-animation::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 20px;
+            height: 4px;
+            background: var(--emerald-500);
+            transform: translate(-50%, -50%);
+            animation: coreEngage 2s ease-in-out infinite;
+        }
+
+        @keyframes spinalTwist {
+            0%, 100% { transform: rotate(0deg); }
+            25% { transform: rotate(15deg); }
+            75% { transform: rotate(-15deg); }
+        }
+
+        @keyframes coreEngage {
+            0%, 100% { opacity: 0.6; transform: translate(-50%, -50%) scaleX(1); }
+            50% { opacity: 1; transform: translate(-50%, -50%) scaleX(1.5); }
+        }
+
+        .exercise-title {
+            font-size: clamp(2.5rem, 5vw, 3.5rem);
+            font-weight: 800;
+            color: var(--gray-800);
+            margin-bottom: 1rem;
+            font-family: var(--font-secondary);
+            position: relative;
+            z-index: 2;
+        }
+
+        .exercise-subtitle {
+            font-size: 1.25rem;
+            color: var(--gray-600);
+            max-width: 600px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Twist Demonstration */
+        .twist-demo {
+            background: white;
+            padding: 3rem 2rem;
+            border-radius: 2rem;
+            margin: 3rem 0;
+            text-align: center;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            border: 2px solid var(--teal-400);
+        }
+
+        .spine-figure {
+            width: 200px;
+            height: 300px;
+            margin: 2rem auto;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .spine-line {
+            width: 6px;
+            height: 250px;
+            background: linear-gradient(180deg, var(--teal-600), var(--emerald-500));
+            border-radius: 3px;
+            position: relative;
+            transition: all 1s ease;
+            transform-origin: center center;
+        }
+
+        .spine-segments {
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-around;
+        }
+
+        .spine-segment {
+            width: 12px;
+            height: 12px;
+            background: var(--teal-500);
+            border-radius: 50%;
+            transition: all 0.3s ease;
+        }
+
+        .twist-left .spine-line {
+            transform: rotate(-10deg);
+        }
+
+        .twist-right .spine-line {
+            transform: rotate(10deg);
+        }
+
+        .twist-controls {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .twist-btn {
+            padding: 1rem 2rem;
+            background: var(--teal-500);
+            color: white;
+            border: none;
+            border-radius: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1rem;
+        }
+
+        .twist-btn:hover {
+            background: var(--teal-600);
+            transform: translateY(-2px);
+        }
+
+        .twist-btn.active {
+            background: var(--emerald-600);
+            box-shadow: 0 4px 15px rgba(52, 211, 153, 0.4);
+        }
+
+        /* Exercise Content */
+        .exercise-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .exercise-instructions {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 1.5rem;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            border: 2px solid var(--teal-400);
+        }
+
+        .exercise-timer {
+            background: linear-gradient(135deg, var(--teal-500), var(--teal-600));
+            color: white;
+            padding: 2.5rem;
+            border-radius: 1.5rem;
+            text-align: center;
+            box-shadow: 0 4px 20px rgba(20, 184, 166, 0.3);
+        }
+
+        .section-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--gray-800);
+            margin-bottom: 1.5rem;
+            font-family: var(--font-secondary);
+        }
+
+        .timer-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            font-family: var(--font-secondary);
+        }
+
+        .instruction-list {
+            list-style: none;
+            counter-reset: step-counter;
+            margin-bottom: 2rem;
+        }
+
+        .instruction-list li {
+            margin-bottom: 1rem;
+            padding: 1rem;
+            background: rgba(20, 184, 166, 0.1);
+            border-radius: 0.75rem;
+            border-left: 4px solid var(--teal-500);
+            position: relative;
+            counter-increment: step-counter;
+        }
+
+        .instruction-list li::before {
+            content: counter(step-counter);
+            position: absolute;
+            left: -15px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: var(--teal-500);
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        /* Timer Display */
+        .timer-display {
+            font-size: 4rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            font-family: var(--font-secondary);
+        }
+
+        .timer-controls {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            margin-bottom: 2rem;
+        }
+
+        .timer-btn {
+            padding: 1rem 2rem;
+            background: white;
+            color: var(--teal-600);
+            border: none;
+            border-radius: 0.75rem;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: inherit;
+        }
+
+        .timer-btn:hover {
+            background: rgba(255, 255, 255, 0.9);
+            transform: translateY(-2px);
+        }
+
+        .timer-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .timer-status {
+            font-size: 1.1rem;
+            margin-bottom: 1rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .exercise-content {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .timer-controls, .twist-controls {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .timer-display {
+                font-size: 3rem;
+            }
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 4px;
+            overflow: hidden;
+            margin-bottom: 1rem;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: white;
+            width: 0%;
+            transition: width 1s linear;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="nav">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <h1>🌀 Seated Spinal Twist</h1>
+                <p>Dynamic Stretch Exercise</p>
+            </div>
+            <div class="nav-actions">
+                <button onclick="history.back()" class="nav-btn secondary">← Back</button>
+                <a href="index.html" class="nav-btn">🏠 Return Home</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Exercise Header -->
+        <section class="exercise-header">
+            <div class="twist-animation"></div>
+            <h1 class="exercise-title">🌀 Seated Spinal Twist</h1>
+            <p class="exercise-subtitle">
+                Gentle rotation from side to side, engaging your core and energizing your spine with flowing energy.
+            </p>
+        </section>
+
+        <!-- Twist Demonstration -->
+        <section class="twist-demo">
+            <h2 class="section-title">🎯 Spinal Movement Guide</h2>
+            <div class="spine-figure" id="spineFigure">
+                <div class="spine-line">
+                    <div class="spine-segments">
+                        <div class="spine-segment"></div>
+                        <div class="spine-segment"></div>
+                        <div class="spine-segment"></div>
+                        <div class="spine-segment"></div>
+                        <div class="spine-segment"></div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="twist-controls">
+                <button class="twist-btn" id="leftBtn" onclick="demonstrateTwist('left')">
+                    ↰ Twist Left
+                </button>
+                <button class="twist-btn active" id="centerBtn" onclick="demonstrateTwist('center')">
+                    ↕️ Center
+                </button>
+                <button class="twist-btn" id="rightBtn" onclick="demonstrateTwist('right')">
+                    ↱ Twist Right
+                </button>
+            </div>
+            
+            <p style="color: var(--gray-600); margin-top: 1rem;">
+                <strong>Current:</strong> <span id="positionText">Centered and ready</span>
+            </p>
+        </section>
+
+        <!-- Exercise Content -->
+        <div class="exercise-content">
+            <!-- Instructions -->
+            <div class="exercise-instructions">
+                <h2 class="section-title">🌀 Twist Technique</h2>
+                <ol class="instruction-list">
+                    <li>Sit tall with feet flat on floor, hands resting on thighs.</li>
+                    <li>Place right hand on left knee, left hand behind you for support.</li>
+                    <li>Gently twist your torso to the left, keeping hips facing forward.</li>
+                    <li>Hold for 3-5 breaths, feeling the gentle stretch along your spine.</li>
+                    <li>Return to center, then switch sides - left hand on right knee.</li>
+                    <li>Focus on rotating from your core, not forcing the movement.</li>
+                </ol>
+
+                <div style="background: #f0fdfa; padding: 1.5rem; border-radius: 1rem; border-left: 4px solid var(--teal-500);">
+                    <strong>🌀 Core Connection:</strong> Imagine your spine as a graceful spiral staircase, rotating smoothly around your central axis.
+                </div>
+            </div>
+
+            <!-- Timer -->
+            <div class="exercise-timer">
+                <h2 class="timer-title">⏱️ Twist Timer</h2>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+                <div class="timer-display" id="timerDisplay">4:00</div>
+                <div class="timer-status" id="timerStatus">Ready to twist and energize!</div>
+                <div class="timer-controls">
+                    <button class="timer-btn" id="startBtn" onclick="startTwisting()">🌀 Start Twisting</button>
+                    <button class="timer-btn" id="pauseBtn" onclick="pauseTimer()" disabled>⏸️ Pause</button>
+                    <button class="timer-btn" id="resetBtn" onclick="resetTimer()">🔄 Reset</button>
+                </div>
+                <p style="font-size: 0.9rem; opacity: 0.9;">Recommended: 3-4 minutes of gentle twisting</p>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        let timerInterval;
+        let twistInterval;
+        let timeRemaining = 240; // 4 minutes
+        let totalTime = 240;
+        let isPaused = false;
+        let isTwisting = false;
+        let currentPosition = 'center';
+
+        const timerDisplay = document.getElementById('timerDisplay');
+        const timerStatus = document.getElementById('timerStatus');
+        const startBtn = document.getElementById('startBtn');
+        const pauseBtn = document.getElementById('pauseBtn');
+        const resetBtn = document.getElementById('resetBtn');
+        const progressFill = document.getElementById('progressFill');
+        const spineFigure = document.getElementById('spineFigure');
+        const positionText = document.getElementById('positionText');
+
+        function formatTime(seconds) {
+            const mins = Math.floor(seconds / 60);
+            const secs = seconds % 60;
+            return `${mins}:${secs.toString().padStart(2, '0')}`;
+        }
+
+        function updateDisplay() {
+            timerDisplay.textContent = formatTime(timeRemaining);
+            const progress = ((totalTime - timeRemaining) / totalTime) * 100;
+            progressFill.style.width = `${progress}%`;
+        }
+
+        function demonstrateTwist(direction) {
+            currentPosition = direction;
+            
+            // Update button styles
+            document.querySelectorAll('.twist-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            
+            if (direction === 'left') {
+                document.getElementById('leftBtn').classList.add('active');
+                spineFigure.className = 'spine-figure twist-left';
+                positionText.textContent = 'Twisting left - feel the gentle rotation';
+            } else if (direction === 'right') {
+                document.getElementById('rightBtn').classList.add('active');
+                spineFigure.className = 'spine-figure twist-right';
+                positionText.textContent = 'Twisting right - spine rotates smoothly';
+            } else {
+                document.getElementById('centerBtn').classList.add('active');
+                spineFigure.className = 'spine-figure';
+                positionText.textContent = 'Centered and ready';
+            }
+        }
+
+        function startTwisting() {
+            if (!isPaused) {
+                timerStatus.textContent = "Great! Feel that spinal energy flowing! 🌀";
+                isTwisting = true;
+                startAutoTwisting();
+            } else {
+                timerStatus.textContent = "Twisting resumed! Keep that spine mobile! 💫";
+                isPaused = false;
+                isTwisting = true;
+            }
+
+            startBtn.disabled = true;
+            pauseBtn.disabled = false;
+
+            timerInterval = setInterval(() => {
+                timeRemaining--;
+                updateDisplay();
+
+                if (timeRemaining <= 0) {
+                    completeExercise();
+                }
+            }, 1000);
+        }
+
+        function startAutoTwisting() {
+            const sequence = ['center', 'left', 'center', 'right'];
+            let sequenceIndex = 0;
+            
+            twistInterval = setInterval(() => {
+                if (isTwisting) {
+                    demonstrateTwist(sequence[sequenceIndex]);
+                    sequenceIndex = (sequenceIndex + 1) % sequence.length;
+                    
+                    if (sequenceIndex === 0) {
+                        timerStatus.textContent = "Complete twist cycle! Feel that spinal mobility 🌀";
+                    }
+                }
+            }, 5000); // Change direction every 5 seconds
+        }
+
+        function pauseTimer() {
+            clearInterval(timerInterval);
+            clearInterval(twistInterval);
+            isPaused = true;
+            isTwisting = false;
+            timerStatus.textContent = "Paused - Rest in center position 😌";
+            demonstrateTwist('center');
+            startBtn.disabled = false;
+            pauseBtn.disabled = true;
+        }
+
+        function resetTimer() {
+            clearInterval(timerInterval);
+            clearInterval(twistInterval);
+            timeRemaining = totalTime;
+            isPaused = false;
+            isTwisting = false;
+            timerStatus.textContent = "Ready to twist and energize!";
+            demonstrateTwist('center');
+            startBtn.disabled = false;
+            pauseBtn.disabled = true;
+            updateDisplay();
+        }
+
+        function completeExercise() {
+            clearInterval(timerInterval);
+            clearInterval(twistInterval);
+            isTwisting = false;
+            timerStatus.textContent = "🎉 Amazing work! Your spine feels fantastic! ✨";
+            demonstrateTwist('center');
+            startBtn.disabled = true;
+            pauseBtn.disabled = true;
+            
+            // Celebration effect
+            document.body.style.background = "linear-gradient(135deg, #14b8a6, #0d9488)";
+            setTimeout(() => {
+                document.body.style.background = "linear-gradient(135deg, #f0fdfa 0%, #ccfbf1 25%, #99f6e4 50%, #5eead4 75%, #2dd4bf 100%)";
+            }, 3000);
+        }
+
+        // Initialize display
+        updateDisplay();
+        demonstrateTwist('center');
+    </script>
+</body>
+</html> 

@@ -1,0 +1,2767 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Memory Games - Ease & Breathe</title>
+    <link rel="stylesheet" href="app/globals.css">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        body {
+            background: var(--sage-50);
+        }
+
+        /* Back Button Styles */
+        .back-btn {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.75rem 1.5rem;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.95) 0%, rgba(248, 250, 252, 0.9) 100%);
+            border: 2px solid var(--sage-300);
+            border-radius: 1.25rem;
+            font-weight: 600;
+            font-size: 0.95rem;
+            color: var(--sage-700);
+            text-decoration: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(20px);
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+            font-family: var(--font-primary);
+            margin-right: 0.75rem;
+        }
+
+        .back-btn:hover {
+            background: linear-gradient(135deg, var(--sage-50), var(--sage-100));
+            border-color: var(--sage-500);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+            color: var(--sage-800);
+        }
+
+        .back-icon {
+            font-size: 1.25rem;
+            font-weight: 700;
+        }
+
+        .back-text {
+            font-size: 0.95rem;
+        }
+
+        .memory-games-hero {
+            background: linear-gradient(
+                to bottom,
+                var(--sage-500) 0%,
+                var(--sage-400) 20%,
+                var(--lavender-500) 40%,
+                var(--lavender-400) 60%,
+                var(--sage-300) 80%,
+                var(--sage-200) 90%,
+                var(--sage-50) 100%
+            );
+            color: white;
+            padding: 8rem 2rem 4rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            min-height: 50vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .memory-games-hero h1 {
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            font-family: var(--font-secondary);
+        }
+
+        .memory-games-hero p {
+            font-size: 1.25rem;
+            max-width: 600px;
+            margin: 0 auto;
+            opacity: 0.9;
+        }
+
+        .games-section {
+            padding: 2rem 2rem 4rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            margin-top: -2rem;
+        }
+
+        .games-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .game-card {
+            background: white;
+            border-radius: 1.5rem;
+            padding: 2.5rem;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+
+        .game-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .game-icon {
+            font-size: 4rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .game-card h3 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--gray-800);
+            margin-bottom: 1rem;
+            font-family: var(--font-secondary);
+        }
+
+        .game-card p {
+            color: var(--gray-600);
+            line-height: 1.6;
+            margin-bottom: 2rem;
+        }
+
+        .play-now-btn {
+            background: linear-gradient(135deg, var(--sage-500), var(--sage-600));
+            color: white;
+            border: none;
+            padding: 1rem 2rem;
+            border-radius: 0.75rem;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 100%;
+            font-family: inherit;
+        }
+
+        .play-now-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(34, 197, 94, 0.3);
+        }
+
+        /* Match the Pairs Modal */
+        .game-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.7);
+            display: none;
+            align-items: flex-start;
+            justify-content: center;
+            padding-top: 12rem;
+            z-index: 10000;
+            backdrop-filter: blur(5px);
+            animation: fadeIn 0.3s ease;
+        }
+
+        .game-modal.active {
+            display: flex;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .game-modal-content {
+            background: white;
+            border-radius: 2rem;
+            padding: 3rem;
+            max-width: 700px;
+            width: 90%;
+            max-height: calc(100vh - 14rem);
+            min-height: 850px;
+            overflow-y: auto;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.3);
+            animation: slideUp 0.3s ease;
+            position: relative;
+            margin-top: 0;
+        }
+
+        @keyframes slideUp {
+            from {
+                transform: translateY(30px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .game-modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            border-bottom: 1px solid var(--gray-200);
+            padding-bottom: 1rem;
+        }
+
+        .game-modal-header h2 {
+            margin: 0;
+            font-size: 2rem;
+            color: var(--gray-800);
+            font-family: var(--font-secondary);
+        }
+
+        .game-close-btn {
+            background: var(--gray-100);
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--gray-600);
+            transition: all 0.3s ease;
+            width: 2.5rem;
+            height: 2.5rem;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            line-height: 1;
+            padding: 0;
+        }
+
+        .game-close-btn:hover {
+            background: var(--gray-200);
+            color: var(--gray-800);
+            transform: scale(1.1);
+        }
+
+        .match-pairs-game {
+            text-align: center;
+        }
+
+        .game-instructions {
+            background: var(--sage-50);
+            padding: 1.5rem;
+            border-radius: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .game-instructions h3 {
+            color: var(--gray-800);
+            margin-bottom: 1rem;
+            font-size: 1.25rem;
+        }
+
+        .game-instructions p {
+            color: var(--gray-600);
+            line-height: 1.6;
+        }
+
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1rem;
+            margin: 2rem 0;
+        }
+
+        .memory-card {
+            aspect-ratio: 1;
+            background: linear-gradient(135deg, var(--sage-500), var(--lavender-500));
+            border-radius: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            color: white;
+            font-weight: 600;
+        }
+
+        .memory-card.flipped {
+            background: white;
+            color: var(--gray-800);
+            border: 2px solid var(--sage-300);
+        }
+
+        .memory-card.matched {
+            background: var(--sage-200);
+            opacity: 0.6;
+            cursor: default;
+        }
+
+        .game-stats {
+            display: flex;
+            justify-content: space-around;
+            margin: 2rem 0;
+            padding: 1.5rem;
+            background: var(--sage-50);
+            border-radius: 1rem;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--sage-600);
+            font-family: var(--font-secondary);
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            color: var(--gray-600);
+            margin-top: 0.5rem;
+        }
+
+        /* Number Sequence Game Styles */
+        .number-sequence-game {
+            text-align: center;
+        }
+
+        .sequence-display {
+            min-height: 200px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 2rem 0;
+            background: var(--sage-50);
+            border-radius: 1rem;
+            padding: 2rem;
+        }
+
+        .sequence-message {
+            font-size: 1.5rem;
+            color: var(--gray-700);
+            font-weight: 500;
+        }
+
+        .sequence-number {
+            display: inline-block;
+            font-size: 4rem;
+            font-weight: 700;
+            color: var(--sage-600);
+            margin: 0 0.5rem;
+            padding: 1rem 2rem;
+            background: white;
+            border-radius: 1rem;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            animation: numberPulse 0.5s ease;
+        }
+
+        @keyframes numberPulse {
+            0% {
+                transform: scale(0.8);
+                opacity: 0;
+            }
+            50% {
+                transform: scale(1.1);
+            }
+            100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        .number-buttons-container {
+            margin: 2rem 0;
+        }
+
+        .number-buttons-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+            max-width: 400px;
+            margin: 0 auto;
+        }
+
+        .number-btn {
+            aspect-ratio: 1;
+            background: linear-gradient(135deg, var(--sage-500), var(--lavender-500));
+            border: none;
+            border-radius: 1rem;
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        .number-btn:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .number-btn:active {
+            transform: translateY(-2px) scale(0.95);
+        }
+
+        .number-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .number-btn.correct {
+            background: linear-gradient(135deg, var(--sage-400), var(--sage-500));
+            animation: correctPulse 0.3s ease;
+        }
+
+        .number-btn.incorrect {
+            background: linear-gradient(135deg, #ef4444, #dc2626);
+            animation: shake 0.5s ease;
+        }
+
+        @keyframes correctPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-10px); }
+            75% { transform: translateX(10px); }
+        }
+
+        .game-controls {
+            margin-top: 2rem;
+        }
+
+        /* Letter Sequence Game Styles */
+        .letter-sequence-game {
+            text-align: center;
+        }
+
+        .letter-buttons-container {
+            margin: 2rem 0;
+        }
+
+        .letter-buttons-grid {
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            gap: 0.75rem;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .letter-btn {
+            aspect-ratio: 1;
+            background: linear-gradient(135deg, var(--sage-500), var(--lavender-500));
+            border: none;
+            border-radius: 0.75rem;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        .letter-btn:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .letter-btn:active {
+            transform: translateY(-2px) scale(0.95);
+        }
+
+        .letter-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .letter-btn.correct {
+            background: linear-gradient(135deg, var(--sage-400), var(--sage-500));
+            animation: correctPulse 0.3s ease;
+        }
+
+        .letter-btn.incorrect {
+            background: linear-gradient(135deg, #ef4444, #dc2626);
+            animation: shake 0.5s ease;
+        }
+
+        /* Color Memory Game Styles */
+        .color-memory-game {
+            text-align: center;
+        }
+
+        .color-sequence-display {
+            min-height: 200px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 2rem 0;
+            background: var(--sage-50);
+            border-radius: 1rem;
+            padding: 2rem;
+        }
+
+        .color-buttons-container {
+            margin: 2rem 0;
+        }
+
+        .color-buttons-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+            max-width: 400px;
+            margin: 0 auto;
+        }
+
+        .color-btn {
+            aspect-ratio: 1;
+            border: none;
+            border-radius: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .color-btn.red {
+            background: linear-gradient(135deg, #ef4444, #dc2626);
+        }
+
+        .color-btn.blue {
+            background: linear-gradient(135deg, #3b82f6, #2563eb);
+        }
+
+        .color-btn.green {
+            background: linear-gradient(135deg, #22c55e, #16a34a);
+        }
+
+        .color-btn.yellow {
+            background: linear-gradient(135deg, #eab308, #ca8a04);
+        }
+
+        .color-btn:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .color-btn:active {
+            transform: translateY(-2px) scale(0.95);
+        }
+
+        .color-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .color-btn.lit {
+            filter: brightness(1.5);
+            box-shadow: 0 0 30px rgba(255, 255, 255, 0.8), 0 0 60px rgba(255, 255, 255, 0.6);
+            transform: scale(1.05);
+        }
+
+        .color-btn.sequence-lit {
+            filter: brightness(1.8) saturate(1.5);
+            box-shadow: 0 0 40px currentColor, 0 0 80px currentColor, 0 0 120px currentColor;
+            transform: scale(1.15);
+            z-index: 10;
+            position: relative;
+        }
+
+        .color-btn.sequence-lit.red {
+            box-shadow: 0 0 40px rgba(239, 68, 68, 0.9), 0 0 80px rgba(239, 68, 68, 0.7), 0 0 120px rgba(239, 68, 68, 0.5);
+        }
+
+        .color-btn.sequence-lit.blue {
+            box-shadow: 0 0 40px rgba(59, 130, 246, 0.9), 0 0 80px rgba(59, 130, 246, 0.7), 0 0 120px rgba(59, 130, 246, 0.5);
+        }
+
+        .color-btn.sequence-lit.green {
+            box-shadow: 0 0 40px rgba(34, 197, 94, 0.9), 0 0 80px rgba(34, 197, 94, 0.7), 0 0 120px rgba(34, 197, 94, 0.5);
+        }
+
+        .color-btn.sequence-lit.yellow {
+            box-shadow: 0 0 40px rgba(234, 179, 8, 0.9), 0 0 80px rgba(234, 179, 8, 0.7), 0 0 120px rgba(234, 179, 8, 0.5);
+        }
+
+        .color-btn.correct {
+            animation: colorCorrectPulse 0.3s ease;
+        }
+
+        .color-btn.incorrect {
+            animation: colorShake 0.5s ease;
+        }
+
+        @keyframes colorCorrectPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.15); }
+        }
+
+        @keyframes colorShake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-10px); }
+            75% { transform: translateX(10px); }
+        }
+
+        /* Word Recall Game Styles */
+        .word-recall-game {
+            text-align: center;
+        }
+
+        .word-display-container {
+            margin: 2rem 0;
+        }
+
+        .word-list-display {
+            min-height: 200px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+            background: var(--sage-50);
+            border-radius: 1rem;
+            padding: 2rem;
+        }
+
+        .word-item {
+            display: inline-block;
+            background: white;
+            padding: 0.75rem 1.5rem;
+            border-radius: 0.5rem;
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--gray-800);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            animation: wordFadeIn 0.5s ease;
+        }
+
+        @keyframes wordFadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .word-recall-container {
+            margin: 2rem 0;
+        }
+
+        .recall-instructions {
+            margin-bottom: 1rem;
+            color: var(--gray-700);
+        }
+
+        .word-recall-input {
+            width: 100%;
+            max-width: 500px;
+            padding: 1rem;
+            border: 2px solid var(--sage-300);
+            border-radius: 0.75rem;
+            font-size: 1rem;
+            font-family: inherit;
+            resize: vertical;
+            transition: border-color 0.3s ease;
+        }
+
+        .word-recall-input:focus {
+            outline: none;
+            border-color: var(--sage-500);
+            box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.1);
+        }
+
+        .word-results-container {
+            margin: 2rem 0;
+        }
+
+        .word-results {
+            background: var(--sage-50);
+            border-radius: 1rem;
+            padding: 2rem;
+            text-align: left;
+        }
+
+        .result-section {
+            margin-bottom: 1.5rem;
+        }
+
+        .result-section h4 {
+            color: var(--gray-800);
+            margin-bottom: 0.75rem;
+            font-size: 1.1rem;
+        }
+
+        .result-word {
+            display: inline-block;
+            padding: 0.5rem 1rem;
+            margin: 0.25rem;
+            border-radius: 0.5rem;
+            font-size: 0.95rem;
+        }
+
+        .result-word.correct {
+            background: var(--sage-200);
+            color: var(--sage-800);
+            border: 2px solid var(--sage-400);
+        }
+
+        .result-word.incorrect {
+            background: #fee2e2;
+            color: #991b1b;
+            border: 2px solid #fca5a5;
+        }
+
+        .result-word.missed {
+            background: #fef3c7;
+            color: #92400e;
+            border: 2px solid #fcd34d;
+        }
+
+        /* Picture Memory Game Styles */
+        .picture-memory-game {
+            text-align: center;
+        }
+
+        .picture-display-container {
+            margin: 2rem 0;
+        }
+
+        .picture-grid-display {
+            min-height: 300px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 1rem;
+            align-items: center;
+            justify-content: center;
+            background: var(--sage-50);
+            border-radius: 1rem;
+            padding: 2rem;
+        }
+
+        .picture-item {
+            aspect-ratio: 1;
+            background: white;
+            border-radius: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            transition: all 0.3s ease;
+            animation: pictureFadeIn 0.5s ease;
+        }
+
+        @keyframes pictureFadeIn {
+            from {
+                opacity: 0;
+                transform: scale(0.8);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .picture-selection-container {
+            margin: 2rem 0;
+        }
+
+        .picture-selection-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+            gap: 1rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .picture-select-btn {
+            aspect-ratio: 1;
+            background: white;
+            border: 3px solid var(--sage-300);
+            border-radius: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .picture-select-btn:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+            border-color: var(--sage-400);
+        }
+
+        .picture-select-btn.selected {
+            background: var(--sage-100);
+            border-color: var(--sage-500);
+            box-shadow: 0 0 0 4px rgba(34, 197, 94, 0.2);
+            transform: scale(1.05);
+        }
+
+        .picture-select-btn.correct {
+            background: var(--sage-200);
+            border-color: var(--sage-500);
+        }
+
+        .picture-select-btn.incorrect {
+            background: #fee2e2;
+            border-color: #ef4444;
+        }
+
+        .picture-select-btn.missed {
+            background: #fef3c7;
+            border-color: #f59e0b;
+        }
+
+        .picture-results-container {
+            margin: 2rem 0;
+        }
+
+        .picture-results {
+            background: var(--sage-50);
+            border-radius: 1rem;
+            padding: 2rem;
+            text-align: left;
+        }
+
+        .result-picture {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            aspect-ratio: 1;
+            width: 80px;
+            background: white;
+            border-radius: 0.75rem;
+            font-size: 2.5rem;
+            margin: 0.5rem;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Confetti Effect */
+        .confetti-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 10001;
+            overflow: hidden;
+        }
+
+        .confetti {
+            position: absolute;
+            width: 12px;
+            height: 12px;
+            background: var(--sage-500);
+            animation: confettiFall linear forwards;
+            border-radius: 2px;
+            top: -30px;
+        }
+
+        @keyframes confettiFall {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(calc(100vh + 200px)) rotate(720deg);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="nav">
+        <div class="nav-container">
+            <div class="nav-content">
+                <div class="nav-logo">
+                    <img src="Images/CYLogo.png" alt="Ease & Breathe" class="nav-logo-image">
+                    <div class="nav-logo-text">
+                        <h1>Ease & Breathe</h1>
+                        <p>Gentle Chair Yoga</p>
+                    </div>
+                </div>
+                <div class="nav-actions">
+                    <!-- Logged In User Menu (hidden by default) -->
+                    <div class="user-menu" id="userMenu" style="display: none;">
+                        <div class="user-avatar" id="userAvatar">
+                            <span class="avatar-icon">👤</span>
+                        </div>
+                        <div class="user-info">
+                            <span class="user-name" id="userName">Welcome!</span>
+                            <button class="logout-btn" id="logoutBtn">Sign Out</button>
+                        </div>
+                    </div>
+                    
+                    <button class="main-menu-btn" id="mainMenuBtn">
+                        <span class="menu-text">Menu</span>
+                        <span class="menu-arrow">▼</span>
+                    </button>
+                    <a href="index.html" class="back-btn" title="Back to Home">
+                        <span class="back-icon">←</span>
+                        <span class="back-text">Back</span>
+                    </a>
+                </div>
+                <div class="nav-menu-container">
+                    <!-- Main Menu Button -->
+                    <div class="main-menu-wrapper">
+                        <!-- Dropdown Menu -->
+                        <div class="dropdown-menu" id="dropdownMenu">
+                            <div class="dropdown-content">
+                                <!-- Main Navigation -->
+                                <div class="menu-section">
+                                    <div class="menu-section-header">
+                                        <span class="section-icon">🏠</span>
+                                        <span class="section-title">Navigate</span>
+                                    </div>
+                                    <div class="menu-items menu-grid">
+                                        <a href="index.html" class="menu-item featured-item">
+                                            <span class="item-icon">🏠</span>
+                                            <div class="item-content">
+                                                <span class="item-text">Home</span>
+                                                <span class="item-desc">Main page</span>
+                                            </div>
+                                        </a>
+                                        <a href="locations.html" class="menu-item">
+                                            <span class="item-icon">📍</span>
+                                            <div class="item-content">
+                                                <span class="item-text">Locations</span>
+                                                <span class="item-desc">Find centers</span>
+                                            </div>
+                                        </a>
+                                    </div>
+                                </div>
+
+                                <!-- Chair Yoga & Exercises -->
+                                <div class="menu-section">
+                                    <div class="menu-section-header">
+                                        <span class="section-icon">🪑</span>
+                                        <span class="section-title">Chair Yoga & Exercises</span>
+                                    </div>
+                                    <div class="menu-items menu-grid">
+                                        <a href="index.html#benefits" class="menu-item">
+                                            <span class="item-icon">✨</span>
+                                            <div class="item-content">
+                                                <span class="item-text">Benefits</span>
+                                                <span class="item-desc">Why chair yoga?</span>
+                                            </div>
+                                        </a>
+                                        <a href="index.html#exercises" class="menu-item">
+                                            <span class="item-icon">🧘‍♀️</span>
+                                            <div class="item-content">
+                                                <span class="item-text">All Exercises</span>
+                                                <span class="item-desc">Full library</span>
+                                            </div>
+                                        </a>
+                                        <a href="#" onclick="showExercises('energy')" class="menu-item">
+                                            <span class="item-icon">⚡</span>
+                                            <div class="item-content">
+                                                <span class="item-text">Energy Boost</span>
+                                                <span class="item-desc">Morning sessions</span>
+                                            </div>
+                                        </a>
+                                        <a href="#" onclick="showExercises('sleep')" class="menu-item">
+                                            <span class="item-icon">😴</span>
+                                            <div class="item-content">
+                                                <span class="item-text">Better Sleep</span>
+                                                <span class="item-desc">Evening routines</span>
+                                            </div>
+                                        </a>
+                                        <a href="#" onclick="showExercises('pain')" class="menu-item">
+                                            <span class="item-icon">🌿</span>
+                                            <div class="item-content">
+                                                <span class="item-text">Pain Relief</span>
+                                                <span class="item-desc">Gentle healing</span>
+                                            </div>
+                                        </a>
+                                        <a href="#" onclick="showExercises('flexibility')" class="menu-item">
+                                            <span class="item-icon">🤸</span>
+                                            <div class="item-content">
+                                                <span class="item-text">Flexibility</span>
+                                                <span class="item-desc">Stretch & flow</span>
+                                            </div>
+                                        </a>
+                                        <a href="#" onclick="showExercises('balance')" class="menu-item">
+                                            <span class="item-icon">🧘‍♂️</span>
+                                            <div class="item-content">
+                                                <span class="item-text">Balance & Stability</span>
+                                                <span class="item-desc">Posture & coordination</span>
+                                            </div>
+                                        </a>
+                                        <a href="#" onclick="showExercises('core')" class="menu-item">
+                                            <span class="item-icon">🔄</span>
+                                            <div class="item-content">
+                                                <span class="item-text">Core Strength</span>
+                                                <span class="item-desc">Abdominal & back</span>
+                                            </div>
+                                        </a>
+                                    </div>
+                                </div>
+
+                                <!-- Wellness & Mental Health -->
+                                <div class="menu-section">
+                                    <div class="menu-section-header">
+                                        <span class="section-icon">🧠</span>
+                                        <span class="section-title">Wellness & Mental Health</span>
+                                    </div>
+                                    <div class="menu-items menu-grid">
+                                        <a href="index.html#wellness" class="menu-item">
+                                            <span class="item-icon">🌱</span>
+                                            <div class="item-content">
+                                                <span class="item-text">Wellness Hub</span>
+                                                <span class="item-desc">Mind-body activities</span>
+                                            </div>
+                                        </a>
+                                        <a href="memory-games.html" class="menu-item">
+                                            <span class="item-icon">🎯</span>
+                                            <div class="item-content">
+                                                <span class="item-text">Memory Games</span>
+                                                <span class="item-desc">Brain training</span>
+                                            </div>
+                                        </a>
+                                        <a href="#" onclick="startBreathing()" class="menu-item">
+                                            <span class="item-icon">🫁</span>
+                                            <div class="item-content">
+                                                <span class="item-text">Breathing Exercises</span>
+                                                <span class="item-desc">Calm & focus</span>
+                                            </div>
+                                        </a>
+                                        <a href="#" onclick="startMeditation()" class="menu-item">
+                                            <span class="item-icon">🧘</span>
+                                            <div class="item-content">
+                                                <span class="item-text">Meditation</span>
+                                                <span class="item-desc">Mindfulness</span>
+                                            </div>
+                                        </a>
+                                    </div>
+                                </div>
+
+                                <!-- Community -->
+                                <div class="menu-section">
+                                    <div class="menu-section-header">
+                                        <span class="section-icon">👥</span>
+                                        <span class="section-title">Community</span>
+                                    </div>
+                                    <div class="menu-items menu-grid">
+                                        <a href="index.html#community" class="menu-item">
+                                            <span class="item-icon">🤝</span>
+                                            <div class="item-content">
+                                                <span class="item-text">Community</span>
+                                                <span class="item-desc">Connect & share</span>
+                                            </div>
+                                        </a>
+                                    </div>
+                                </div>
+
+                                <!-- Support & Resources -->
+                                <div class="menu-section">
+                                    <div class="menu-section-header">
+                                        <span class="section-icon">🆘</span>
+                                        <span class="section-title">Support & Resources</span>
+                                    </div>
+                                    <div class="menu-items menu-grid">
+                                        <a href="#" onclick="showHelp()" class="menu-item">
+                                            <span class="item-icon">❓</span>
+                                            <div class="item-content">
+                                                <span class="item-text">Help Center</span>
+                                                <span class="item-desc">FAQs & guides</span>
+                                            </div>
+                                        </a>
+                                        <a href="#" onclick="showAccessibility()" class="menu-item">
+                                            <span class="item-icon">♿</span>
+                                            <div class="item-content">
+                                                <span class="item-text">Accessibility</span>
+                                                <span class="item-desc">Features & settings</span>
+                                            </div>
+                                        </a>
+                                        <a href="#" onclick="showPrivacy()" class="menu-item">
+                                            <span class="item-icon">🔒</span>
+                                            <div class="item-content">
+                                                <span class="item-text">Privacy</span>
+                                                <span class="item-desc">Your data safety</span>
+                                            </div>
+                                        </a>
+                                    </div>
+                                </div>
+
+                                <!-- Quick Actions -->
+                                <div class="menu-section menu-actions">
+                                    <div class="menu-section-header">
+                                        <span class="section-icon">⚡</span>
+                                        <span class="section-title">Quick Actions</span>
+                                    </div>
+                                    <div class="action-buttons-grid">
+                                        <button class="menu-action-btn breath-action" onclick="if(typeof startBreathingMode === 'function') startBreathingMode();">
+                                            <span class="action-icon">🫁</span>
+                                            <div class="action-content">
+                                                <span class="action-text">Take a Breath</span>
+                                                <span class="action-desc">Instant calm</span>
+                                            </div>
+                                        </button>
+                                        <button class="menu-action-btn emergency-btn" onclick="if(typeof emergencyContact === 'function') emergencyContact();">
+                                            <span class="action-icon">🚨</span>
+                                            <div class="action-content">
+                                                <span class="action-text">Emergency</span>
+                                                <span class="action-desc">Get help now</span>
+                                            </div>
+                                        </button>
+                                        <button class="menu-action-btn wellness-check" onclick="if(typeof quickWellnessCheck === 'function') quickWellnessCheck();">
+                                            <span class="action-icon">💚</span>
+                                            <div class="action-content">
+                                                <span class="action-text">Wellness Check</span>
+                                                <span class="action-desc">How are you?</span>
+                                            </div>
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <!-- Menu Footer -->
+                                <div class="menu-footer">
+                                    <div class="footer-quote">
+                                        <span class="quote-text">"Every breath is a new beginning"</span>
+                                        <span class="quote-icon">🌸</span>
+                                    </div>
+                                    <div class="footer-contact">
+                                        <span class="contact-item">📧 hello@easeandbreathe.com</span>
+                                        <span class="contact-item">📞 1-800-BREATHE</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="memory-games-hero">
+        <h1>Memory Games</h1>
+        <p>Fun exercises to keep your mind sharp and engaged</p>
+    </section>
+
+    <!-- Games Section -->
+    <section class="games-section">
+        <div class="games-grid">
+            <div class="game-card">
+                <div class="game-icon">🧩</div>
+                <h3>Match the Pairs</h3>
+                <p>Test your memory by matching pairs of cards. Flip cards to find matching pairs and improve your concentration.</p>
+                <button class="play-now-btn" onclick="playGame('match-pairs')">Play Now</button>
+            </div>
+
+            <div class="game-card">
+                <div class="game-icon">🔢</div>
+                <h3>Number Sequence</h3>
+                <p>Remember and repeat number sequences. Start simple and work your way up to longer sequences.</p>
+                <button class="play-now-btn" onclick="playGame('number-sequence')">Play Now</button>
+            </div>
+
+            <div class="game-card">
+                <div class="game-icon">🎨</div>
+                <h3>Color Memory</h3>
+                <p>Watch the sequence of colors and repeat it back. A fun way to exercise your visual memory.</p>
+                <button class="play-now-btn" onclick="playGame('color-memory')">Play Now</button>
+            </div>
+
+            <div class="game-card">
+                <div class="game-icon">📝</div>
+                <h3>Word Recall</h3>
+                <p>Read a list of words and try to remember as many as you can. Great for vocabulary and memory.</p>
+                <button class="play-now-btn" onclick="playGame('word-recall')">Play Now</button>
+            </div>
+
+            <div class="game-card">
+                <div class="game-icon">🖼️</div>
+                <h3>Picture Memory</h3>
+                <p>Study a set of pictures and then recall what you saw. Enhances visual memory skills.</p>
+                <button class="play-now-btn" onclick="playGame('picture-memory')">Play Now</button>
+            </div>
+
+            <div class="game-card">
+                <div class="game-icon">🔤</div>
+                <h3>Letter Sequence</h3>
+                <p>Remember sequences of letters in order. Challenge yourself with longer sequences as you improve.</p>
+                <button class="play-now-btn" onclick="playGame('letter-sequence')">Play Now</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-logo">
+                        <img src="Images/CYLogo.png" alt="Ease & Breathe Logo" class="footer-logo-image">
+                        <div class="footer-logo-text">
+                            <h3>Ease & Breathe</h3>
+                            <p>Gentle Chair Yoga</p>
+                        </div>
+                    </div>
+                    <p class="footer-description">
+                        Transform your wellness journey with gentle, accessible chair yoga designed for everyone.
+                    </p>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="locations.html">Locations</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <div class="footer-bottom-content">
+                    <p>&copy; 2026 Ease & Breathe. All rights reserved.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Match the Pairs Game Modal -->
+    <div class="game-modal" id="matchPairsModal">
+        <div class="game-modal-content">
+            <div class="game-modal-header">
+                <h2>🧩 Match the Pairs</h2>
+                <button class="game-close-btn" onclick="closeGameModal()" aria-label="Close">&times;</button>
+            </div>
+            <div class="match-pairs-game">
+                <div class="game-instructions">
+                    <h3>How to Play</h3>
+                    <p>Click on cards to flip them and find matching pairs. Match all pairs to win! Try to complete the game with as few moves as possible.</p>
+                </div>
+                <div class="game-stats">
+                    <div class="stat-item">
+                        <div class="stat-value" id="movesCount">0</div>
+                        <div class="stat-label">Moves</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value" id="matchesCount">0</div>
+                        <div class="stat-label">Matches</div>
+                    </div>
+                    <div class="stat-item">
+                        <button class="play-now-btn" onclick="resetGame()" style="max-width: 150px; margin-top: 0;">Reset</button>
+                    </div>
+                </div>
+                <div class="cards-grid" id="cardsGrid">
+                    <!-- Cards will be generated by JavaScript -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Number Sequence Game Modal -->
+    <div class="game-modal" id="numberSequenceModal">
+        <div class="game-modal-content">
+            <div class="game-modal-header">
+                <h2>🔢 Number Sequence</h2>
+                <button class="game-close-btn" onclick="closeNumberSequenceModal()" aria-label="Close">&times;</button>
+            </div>
+            <div class="number-sequence-game">
+                <div class="game-instructions">
+                    <h3>How to Play</h3>
+                    <p>Watch the sequence of numbers appear, then click the number buttons in the same order. The sequence gets longer as you progress!</p>
+                </div>
+                <div class="game-stats">
+                    <div class="stat-item">
+                        <div class="stat-value" id="levelCount">1</div>
+                        <div class="stat-label">Level</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value" id="scoreCount">0</div>
+                        <div class="stat-label">Score</div>
+                    </div>
+                    <div class="stat-item">
+                        <button class="play-now-btn" onclick="resetNumberSequenceGame()" style="max-width: 150px; margin-top: 0;">Reset</button>
+                    </div>
+                </div>
+                <div class="sequence-display" id="sequenceDisplay">
+                    <div class="sequence-message">Click "Start" to begin!</div>
+                </div>
+                <div class="number-buttons-container" id="numberButtonsContainer" style="display: none;">
+                    <div class="number-buttons-grid">
+                        <button class="number-btn" onclick="selectNumber(1, this)">1</button>
+                        <button class="number-btn" onclick="selectNumber(2, this)">2</button>
+                        <button class="number-btn" onclick="selectNumber(3, this)">3</button>
+                        <button class="number-btn" onclick="selectNumber(4, this)">4</button>
+                        <button class="number-btn" onclick="selectNumber(5, this)">5</button>
+                        <button class="number-btn" onclick="selectNumber(6, this)">6</button>
+                        <button class="number-btn" onclick="selectNumber(7, this)">7</button>
+                        <button class="number-btn" onclick="selectNumber(8, this)">8</button>
+                        <button class="number-btn" onclick="selectNumber(9, this)">9</button>
+                    </div>
+                </div>
+                <div class="game-controls" id="gameControls">
+                    <button class="play-now-btn" onclick="startNumberSequence()" style="max-width: 200px; margin: 2rem auto 0;">Start Game</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Color Memory Game Modal -->
+    <div class="game-modal" id="colorMemoryModal">
+        <div class="game-modal-content">
+            <div class="game-modal-header">
+                <h2>🎨 Color Memory</h2>
+                <button class="game-close-btn" onclick="closeColorMemoryModal()" aria-label="Close">&times;</button>
+            </div>
+            <div class="color-memory-game">
+                <div class="game-instructions">
+                    <h3>How to Play</h3>
+                    <p>Watch the sequence of colors light up, then click the color buttons in the same order. The sequence gets longer as you progress!</p>
+                </div>
+                <div class="game-stats">
+                    <div class="stat-item">
+                        <div class="stat-value" id="colorLevelCount">1</div>
+                        <div class="stat-label">Level</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value" id="colorScoreCount">0</div>
+                        <div class="stat-label">Score</div>
+                    </div>
+                    <div class="stat-item">
+                        <button class="play-now-btn" onclick="resetColorMemoryGame()" style="max-width: 150px; margin-top: 0;">Reset</button>
+                    </div>
+                </div>
+                <div class="color-sequence-display" id="colorSequenceDisplay">
+                    <div class="sequence-message">Click "Start" to begin!</div>
+                </div>
+                <div class="color-buttons-container" id="colorButtonsContainer" style="display: none;">
+                    <div class="color-buttons-grid">
+                        <button class="color-btn red" onclick="selectColor('red', this)" data-color="red"></button>
+                        <button class="color-btn blue" onclick="selectColor('blue', this)" data-color="blue"></button>
+                        <button class="color-btn green" onclick="selectColor('green', this)" data-color="green"></button>
+                        <button class="color-btn yellow" onclick="selectColor('yellow', this)" data-color="yellow"></button>
+                    </div>
+                </div>
+                <div class="game-controls" id="colorGameControls">
+                    <button class="play-now-btn" onclick="startColorMemory()" style="max-width: 200px; margin: 2rem auto 0;">Start Game</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Word Recall Game Modal -->
+    <div class="game-modal" id="wordRecallModal">
+        <div class="game-modal-content">
+            <div class="game-modal-header">
+                <h2>📝 Word Recall</h2>
+                <button class="game-close-btn" onclick="closeWordRecallModal()" aria-label="Close">&times;</button>
+            </div>
+            <div class="word-recall-game">
+                <div class="game-instructions">
+                    <h3>How to Play</h3>
+                    <p>Study the list of words carefully. After the words disappear, type as many as you can remember. You'll get points for each correct word!</p>
+                </div>
+                <div class="game-stats">
+                    <div class="stat-item">
+                        <div class="stat-value" id="wordRoundCount">1</div>
+                        <div class="stat-label">Round</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value" id="wordScoreCount">0</div>
+                        <div class="stat-label">Score</div>
+                    </div>
+                    <div class="stat-item">
+                        <button class="play-now-btn" onclick="resetWordRecallGame()" style="max-width: 150px; margin-top: 0;">Reset</button>
+                    </div>
+                </div>
+                <div class="word-display-container" id="wordDisplayContainer">
+                    <div class="word-list-display" id="wordListDisplay">
+                        <div class="sequence-message">Click "Start" to begin!</div>
+                    </div>
+                </div>
+                <div class="word-recall-container" id="wordRecallContainer" style="display: none;">
+                    <div class="recall-instructions">
+                        <p>Type the words you remember (one per line or separated by commas):</p>
+                    </div>
+                    <textarea 
+                        id="wordRecallInput" 
+                        class="word-recall-input" 
+                        placeholder="Type the words you remember here..."
+                        rows="6"
+                    ></textarea>
+                    <button class="play-now-btn" onclick="submitWordRecall()" style="max-width: 200px; margin: 1rem auto 0;">Submit</button>
+                </div>
+                <div class="word-results-container" id="wordResultsContainer" style="display: none;">
+                    <div class="word-results" id="wordResults"></div>
+                </div>
+                <div class="game-controls" id="wordGameControls">
+                    <button class="play-now-btn" onclick="startWordRecall()" style="max-width: 200px; margin: 2rem auto 0;">Start Game</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Picture Memory Game Modal -->
+    <div class="game-modal" id="pictureMemoryModal">
+        <div class="game-modal-content">
+            <div class="game-modal-header">
+                <h2>🖼️ Picture Memory</h2>
+                <button class="game-close-btn" onclick="closePictureMemoryModal()" aria-label="Close">&times;</button>
+            </div>
+            <div class="picture-memory-game">
+                <div class="game-instructions">
+                    <h3>How to Play</h3>
+                    <p>Study the pictures carefully. After they disappear, click on the pictures you remember seeing. You'll get points for each correct selection!</p>
+                </div>
+                <div class="game-stats">
+                    <div class="stat-item">
+                        <div class="stat-value" id="pictureRoundCount">1</div>
+                        <div class="stat-label">Round</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value" id="pictureScoreCount">0</div>
+                        <div class="stat-label">Score</div>
+                    </div>
+                    <div class="stat-item">
+                        <button class="play-now-btn" onclick="resetPictureMemoryGame()" style="max-width: 150px; margin-top: 0;">Reset</button>
+                    </div>
+                </div>
+                <div class="picture-display-container" id="pictureDisplayContainer">
+                    <div class="picture-grid-display" id="pictureGridDisplay">
+                        <div class="sequence-message">Click "Start" to begin!</div>
+                    </div>
+                </div>
+                <div class="picture-selection-container" id="pictureSelectionContainer" style="display: none;">
+                    <div class="recall-instructions">
+                        <p>Click on the pictures you remember seeing:</p>
+                    </div>
+                    <div class="picture-selection-grid" id="pictureSelectionGrid">
+                        <!-- Pictures will be generated by JavaScript -->
+                    </div>
+                    <button class="play-now-btn" onclick="submitPictureMemory()" style="max-width: 200px; margin: 1.5rem auto 0;">Submit</button>
+                </div>
+                <div class="picture-results-container" id="pictureResultsContainer" style="display: none;">
+                    <div class="picture-results" id="pictureResults"></div>
+                </div>
+                <div class="game-controls" id="pictureGameControls">
+                    <button class="play-now-btn" onclick="startPictureMemory()" style="max-width: 200px; margin: 2rem auto 0;">Start Game</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Letter Sequence Game Modal -->
+    <div class="game-modal" id="letterSequenceModal">
+        <div class="game-modal-content">
+            <div class="game-modal-header">
+                <h2>🔤 Letter Sequence</h2>
+                <button class="game-close-btn" onclick="closeLetterSequenceModal()" aria-label="Close">&times;</button>
+            </div>
+            <div class="letter-sequence-game">
+                <div class="game-instructions">
+                    <h3>How to Play</h3>
+                    <p>Watch the sequence of letters appear, then click the letter buttons in the same order. The sequence gets longer as you progress!</p>
+                </div>
+                <div class="game-stats">
+                    <div class="stat-item">
+                        <div class="stat-value" id="letterLevelCount">1</div>
+                        <div class="stat-label">Level</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value" id="letterScoreCount">0</div>
+                        <div class="stat-label">Score</div>
+                    </div>
+                    <div class="stat-item">
+                        <button class="play-now-btn" onclick="resetLetterSequenceGame()" style="max-width: 150px; margin-top: 0;">Reset</button>
+                    </div>
+                </div>
+                <div class="sequence-display" id="letterSequenceDisplay">
+                    <div class="sequence-message">Click "Start" to begin!</div>
+                </div>
+                <div class="letter-buttons-container" id="letterButtonsContainer" style="display: none;">
+                    <div class="letter-buttons-grid">
+                        <button class="letter-btn" onclick="selectLetter('A', this)">A</button>
+                        <button class="letter-btn" onclick="selectLetter('B', this)">B</button>
+                        <button class="letter-btn" onclick="selectLetter('C', this)">C</button>
+                        <button class="letter-btn" onclick="selectLetter('D', this)">D</button>
+                        <button class="letter-btn" onclick="selectLetter('E', this)">E</button>
+                        <button class="letter-btn" onclick="selectLetter('F', this)">F</button>
+                        <button class="letter-btn" onclick="selectLetter('G', this)">G</button>
+                        <button class="letter-btn" onclick="selectLetter('H', this)">H</button>
+                        <button class="letter-btn" onclick="selectLetter('I', this)">I</button>
+                        <button class="letter-btn" onclick="selectLetter('J', this)">J</button>
+                        <button class="letter-btn" onclick="selectLetter('K', this)">K</button>
+                        <button class="letter-btn" onclick="selectLetter('L', this)">L</button>
+                        <button class="letter-btn" onclick="selectLetter('M', this)">M</button>
+                        <button class="letter-btn" onclick="selectLetter('N', this)">N</button>
+                        <button class="letter-btn" onclick="selectLetter('O', this)">O</button>
+                        <button class="letter-btn" onclick="selectLetter('P', this)">P</button>
+                        <button class="letter-btn" onclick="selectLetter('Q', this)">Q</button>
+                        <button class="letter-btn" onclick="selectLetter('R', this)">R</button>
+                        <button class="letter-btn" onclick="selectLetter('S', this)">S</button>
+                        <button class="letter-btn" onclick="selectLetter('T', this)">T</button>
+                        <button class="letter-btn" onclick="selectLetter('U', this)">U</button>
+                        <button class="letter-btn" onclick="selectLetter('V', this)">V</button>
+                        <button class="letter-btn" onclick="selectLetter('W', this)">W</button>
+                        <button class="letter-btn" onclick="selectLetter('X', this)">X</button>
+                        <button class="letter-btn" onclick="selectLetter('Y', this)">Y</button>
+                        <button class="letter-btn" onclick="selectLetter('Z', this)">Z</button>
+                    </div>
+                </div>
+                <div class="game-controls" id="letterGameControls">
+                    <button class="play-now-btn" onclick="startLetterSequence()" style="max-width: 200px; margin: 2rem auto 0;">Start Game</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        let gameState = {
+            cards: [],
+            flippedCards: [],
+            matchedPairs: 0,
+            moves: 0,
+            gameStarted: false
+        };
+
+        const cardSymbols = ['🍎', '🍌', '🍊', '🍇', '🍓', '🥝', '🍑', '🍒'];
+        
+        function playGame(gameType) {
+            if (gameType === 'match-pairs') {
+                openMatchPairsGame();
+            } else if (gameType === 'number-sequence') {
+                openNumberSequenceGame();
+            } else if (gameType === 'color-memory') {
+                openColorMemoryGame();
+            } else if (gameType === 'word-recall') {
+                openWordRecallGame();
+            } else if (gameType === 'picture-memory') {
+                openPictureMemoryGame();
+            } else if (gameType === 'letter-sequence') {
+                openLetterSequenceGame();
+            } else {
+                // For other games, show a notification
+                if (typeof createNotification === 'function') {
+                    const notification = createNotification('🎮', 'Starting Game', `Loading ${gameType.replace('-', ' ')}...`);
+                    setTimeout(() => notification.remove(), 3000);
+                } else {
+                    alert(`Starting ${gameType.replace('-', ' ')} game!`);
+                }
+            }
+        }
+
+        function openMatchPairsGame() {
+            const modal = document.getElementById('matchPairsModal');
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+            resetGame();
+        }
+
+        function closeGameModal() {
+            const modal = document.getElementById('matchPairsModal');
+            modal.classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        // Number Sequence Game State
+        let numberSequenceState = {
+            sequence: [],
+            userSequence: [],
+            level: 1,
+            score: 0,
+            isShowingSequence: false,
+            isWaitingForInput: false,
+            currentIndex: 0
+        };
+
+        function openNumberSequenceGame() {
+            const modal = document.getElementById('numberSequenceModal');
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+            resetNumberSequenceGame();
+        }
+
+        function closeNumberSequenceModal() {
+            const modal = document.getElementById('numberSequenceModal');
+            modal.classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        function resetNumberSequenceGame() {
+            numberSequenceState = {
+                sequence: [],
+                userSequence: [],
+                level: 1,
+                score: 0,
+                isShowingSequence: false,
+                isWaitingForInput: false,
+                currentIndex: 0
+            };
+            
+            document.getElementById('levelCount').textContent = '1';
+            document.getElementById('scoreCount').textContent = '0';
+            document.getElementById('sequenceDisplay').innerHTML = '<div class="sequence-message">Click "Start" to begin!</div>';
+            document.getElementById('numberButtonsContainer').style.display = 'none';
+            document.getElementById('gameControls').innerHTML = '<button class="play-now-btn" onclick="startNumberSequence()" style="max-width: 200px; margin: 2rem auto 0;">Start Game</button>';
+        }
+
+        function startNumberSequence() {
+            numberSequenceState.level = 1;
+            numberSequenceState.score = 0;
+            generateNewSequence();
+            showSequence();
+        }
+
+        function generateNewSequence() {
+            const sequenceLength = 2 + numberSequenceState.level; // Start with 2, increase by 1 each level
+            numberSequenceState.sequence = [];
+            
+            for (let i = 0; i < sequenceLength; i++) {
+                numberSequenceState.sequence.push(Math.floor(Math.random() * 9) + 1);
+            }
+            
+            numberSequenceState.userSequence = [];
+            numberSequenceState.currentIndex = 0;
+        }
+
+        function showSequence() {
+            numberSequenceState.isShowingSequence = true;
+            numberSequenceState.isWaitingForInput = false;
+            document.getElementById('numberButtonsContainer').style.display = 'none';
+            
+            const display = document.getElementById('sequenceDisplay');
+            let index = 0;
+            
+            display.innerHTML = '<div class="sequence-message">Watch carefully...</div>';
+            
+            function showNextNumber() {
+                if (index < numberSequenceState.sequence.length) {
+                    display.innerHTML = `<div class="sequence-number">${numberSequenceState.sequence[index]}</div>`;
+                    index++;
+                    setTimeout(showNextNumber, 800);
+                } else {
+                    display.innerHTML = '<div class="sequence-message">Now repeat the sequence!</div>';
+                    setTimeout(() => {
+                        numberSequenceState.isShowingSequence = false;
+                        numberSequenceState.isWaitingForInput = true;
+                        document.getElementById('numberButtonsContainer').style.display = 'block';
+                        enableNumberButtons();
+                    }, 1000);
+                }
+            }
+            
+            setTimeout(showNextNumber, 1000);
+        }
+
+        function enableNumberButtons() {
+            const buttons = document.querySelectorAll('.number-btn');
+            buttons.forEach(btn => {
+                btn.disabled = false;
+                btn.classList.remove('correct', 'incorrect');
+            });
+        }
+
+        function disableNumberButtons() {
+            const buttons = document.querySelectorAll('.number-btn');
+            buttons.forEach(btn => {
+                btn.disabled = true;
+            });
+        }
+
+        function selectNumber(number, buttonElement) {
+            if (!numberSequenceState.isWaitingForInput || numberSequenceState.isShowingSequence) {
+                return;
+            }
+
+            const clickedBtn = buttonElement;
+            numberSequenceState.userSequence.push(number);
+            
+            // Check if correct
+            const expectedNumber = numberSequenceState.sequence[numberSequenceState.currentIndex];
+            
+            if (number === expectedNumber) {
+                // Correct!
+                clickedBtn.classList.add('correct');
+                clickedBtn.classList.remove('incorrect');
+                numberSequenceState.currentIndex++;
+                
+                // Check if sequence is complete
+                if (numberSequenceState.currentIndex >= numberSequenceState.sequence.length) {
+                    // Level complete!
+                    numberSequenceState.score += numberSequenceState.level * 10;
+                    numberSequenceState.level++;
+                    updateNumberSequenceStats();
+                    
+                    setTimeout(() => {
+                        clickedBtn.classList.remove('correct');
+                        disableNumberButtons();
+                        document.getElementById('sequenceDisplay').innerHTML = '<div class="sequence-message">Great job! Next level...</div>';
+                        
+                        setTimeout(() => {
+                            generateNewSequence();
+                            showSequence();
+                        }, 1500);
+                    }, 500);
+                } else {
+                    // Continue sequence
+                    setTimeout(() => {
+                        clickedBtn.classList.remove('correct');
+                    }, 300);
+                }
+            } else {
+                // Wrong!
+                clickedBtn.classList.add('incorrect');
+                clickedBtn.classList.remove('correct');
+                disableNumberButtons();
+                
+                setTimeout(() => {
+                    document.getElementById('sequenceDisplay').innerHTML = `
+                        <div class="sequence-message">
+                            <div style="font-size: 1.2rem; margin-bottom: 1rem;">Game Over!</div>
+                            <div style="font-size: 1rem; color: var(--gray-600);">You reached level ${numberSequenceState.level}</div>
+                            <div style="font-size: 1rem; color: var(--gray-600); margin-top: 0.5rem;">Final Score: ${numberSequenceState.score}</div>
+                        </div>
+                    `;
+                    document.getElementById('gameControls').innerHTML = '<button class="play-now-btn" onclick="startNumberSequence()" style="max-width: 200px; margin: 2rem auto 0;">Play Again</button>';
+                    
+                    // Show confetti on game over (even though they lost, it's still a celebration of their effort)
+                    createConfetti();
+                }, 1000);
+            }
+        }
+
+        function updateNumberSequenceStats() {
+            document.getElementById('levelCount').textContent = numberSequenceState.level;
+            document.getElementById('scoreCount').textContent = numberSequenceState.score;
+        }
+
+        // Color Memory Game State
+        let colorMemoryState = {
+            sequence: [],
+            userSequence: [],
+            level: 1,
+            score: 0,
+            isShowingSequence: false,
+            isWaitingForInput: false,
+            currentIndex: 0
+        };
+
+        const colorOptions = ['red', 'blue', 'green', 'yellow'];
+
+        function openColorMemoryGame() {
+            const modal = document.getElementById('colorMemoryModal');
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+            resetColorMemoryGame();
+        }
+
+        function closeColorMemoryModal() {
+            const modal = document.getElementById('colorMemoryModal');
+            modal.classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        function resetColorMemoryGame() {
+            colorMemoryState = {
+                sequence: [],
+                userSequence: [],
+                level: 1,
+                score: 0,
+                isShowingSequence: false,
+                isWaitingForInput: false,
+                currentIndex: 0
+            };
+            
+            document.getElementById('colorLevelCount').textContent = '1';
+            document.getElementById('colorScoreCount').textContent = '0';
+            document.getElementById('colorSequenceDisplay').innerHTML = '<div class="sequence-message">Click "Start" to begin!</div>';
+            document.getElementById('colorButtonsContainer').style.display = 'none';
+            document.getElementById('colorGameControls').innerHTML = '<button class="play-now-btn" onclick="startColorMemory()" style="max-width: 200px; margin: 2rem auto 0;">Start Game</button>';
+            
+            // Reset all color buttons
+            const buttons = document.querySelectorAll('.color-btn');
+            buttons.forEach(btn => {
+                btn.classList.remove('lit', 'correct', 'incorrect');
+                btn.disabled = false;
+            });
+        }
+
+        function startColorMemory() {
+            colorMemoryState.level = 1;
+            colorMemoryState.score = 0;
+            generateColorSequence();
+            showColorSequence();
+        }
+
+        function generateColorSequence() {
+            const sequenceLength = 2 + colorMemoryState.level; // Start with 2, increase by 1 each level
+            colorMemoryState.sequence = [];
+            
+            for (let i = 0; i < sequenceLength; i++) {
+                const randomColor = colorOptions[Math.floor(Math.random() * colorOptions.length)];
+                colorMemoryState.sequence.push(randomColor);
+            }
+            
+            colorMemoryState.userSequence = [];
+            colorMemoryState.currentIndex = 0;
+        }
+
+        function showColorSequence() {
+            colorMemoryState.isShowingSequence = true;
+            colorMemoryState.isWaitingForInput = false;
+            
+            // Show the buttons but disable them during sequence
+            document.getElementById('colorButtonsContainer').style.display = 'block';
+            disableColorButtons();
+            
+            const display = document.getElementById('colorSequenceDisplay');
+            let index = 0;
+            
+            display.innerHTML = '<div class="sequence-message">Watch carefully...</div>';
+            
+            function showNextColor() {
+                if (index < colorMemoryState.sequence.length) {
+                    const color = colorMemoryState.sequence[index];
+                    const colorButton = document.querySelector(`.color-btn[data-color="${color}"]`);
+                    
+                    // Light up the color button with brighter effect for sequence display
+                    colorButton.classList.add('sequence-lit');
+                    
+                    // Show in display
+                    display.innerHTML = `<div class="sequence-message">Watch the colors...</div>`;
+                    
+                    // Turn off after delay
+                    setTimeout(() => {
+                        colorButton.classList.remove('sequence-lit');
+                        index++;
+                        
+                        if (index < colorMemoryState.sequence.length) {
+                            // Brief pause before next color
+                            setTimeout(showNextColor, 300);
+                        } else {
+                            // Sequence complete
+                            display.innerHTML = '<div class="sequence-message">Now repeat the sequence!</div>';
+                            setTimeout(() => {
+                                colorMemoryState.isShowingSequence = false;
+                                colorMemoryState.isWaitingForInput = true;
+                                enableColorButtons();
+                            }, 1000);
+                        }
+                    }, 600);
+                }
+            }
+            
+            setTimeout(showNextColor, 1000);
+        }
+
+        function enableColorButtons() {
+            const buttons = document.querySelectorAll('.color-btn');
+            buttons.forEach(btn => {
+                btn.disabled = false;
+                btn.classList.remove('correct', 'incorrect', 'lit');
+            });
+        }
+
+        function disableColorButtons() {
+            const buttons = document.querySelectorAll('.color-btn');
+            buttons.forEach(btn => {
+                btn.disabled = true;
+            });
+        }
+
+        function selectColor(color, buttonElement) {
+            if (!colorMemoryState.isWaitingForInput || colorMemoryState.isShowingSequence) {
+                return;
+            }
+
+            const clickedBtn = buttonElement;
+            colorMemoryState.userSequence.push(color);
+            
+            // Light up the button briefly
+            clickedBtn.classList.add('lit');
+            setTimeout(() => {
+                clickedBtn.classList.remove('lit');
+            }, 200);
+            
+            // Check if correct
+            const expectedColor = colorMemoryState.sequence[colorMemoryState.currentIndex];
+            
+            if (color === expectedColor) {
+                // Correct!
+                clickedBtn.classList.add('correct');
+                clickedBtn.classList.remove('incorrect');
+                colorMemoryState.currentIndex++;
+                
+                // Check if sequence is complete
+                if (colorMemoryState.currentIndex >= colorMemoryState.sequence.length) {
+                    // Level complete!
+                    colorMemoryState.score += colorMemoryState.level * 10;
+                    colorMemoryState.level++;
+                    updateColorMemoryStats();
+                    
+                    setTimeout(() => {
+                        clickedBtn.classList.remove('correct');
+                        disableColorButtons();
+                        document.getElementById('colorSequenceDisplay').innerHTML = '<div class="sequence-message">Great job! Next level...</div>';
+                        
+                        setTimeout(() => {
+                            generateColorSequence();
+                            showColorSequence();
+                        }, 1500);
+                    }, 500);
+                } else {
+                    // Continue sequence
+                    setTimeout(() => {
+                        clickedBtn.classList.remove('correct');
+                    }, 300);
+                }
+            } else {
+                // Wrong!
+                clickedBtn.classList.add('incorrect');
+                clickedBtn.classList.remove('correct');
+                disableColorButtons();
+                
+                setTimeout(() => {
+                    document.getElementById('colorSequenceDisplay').innerHTML = `
+                        <div class="sequence-message">
+                            <div style="font-size: 1.2rem; margin-bottom: 1rem;">Game Over!</div>
+                            <div style="font-size: 1rem; color: var(--gray-600);">You reached level ${colorMemoryState.level}</div>
+                            <div style="font-size: 1rem; color: var(--gray-600); margin-top: 0.5rem;">Final Score: ${colorMemoryState.score}</div>
+                        </div>
+                    `;
+                    document.getElementById('colorGameControls').innerHTML = '<button class="play-now-btn" onclick="startColorMemory()" style="max-width: 200px; margin: 2rem auto 0;">Play Again</button>';
+                    
+                    // Show confetti on game over
+                    createConfetti();
+                }, 1000);
+            }
+        }
+
+        function updateColorMemoryStats() {
+            document.getElementById('colorLevelCount').textContent = colorMemoryState.level;
+            document.getElementById('colorScoreCount').textContent = colorMemoryState.score;
+        }
+
+        // Word Recall Game State
+        let wordRecallState = {
+            words: [],
+            round: 1,
+            score: 0,
+            isShowingWords: false,
+            isWaitingForInput: false
+        };
+
+        const wordLists = [
+            ['apple', 'banana', 'orange', 'grape', 'strawberry', 'kiwi', 'mango', 'pineapple'],
+            ['ocean', 'mountain', 'forest', 'river', 'desert', 'valley', 'island', 'beach'],
+            ['book', 'pencil', 'paper', 'desk', 'chair', 'lamp', 'window', 'door'],
+            ['happy', 'sad', 'angry', 'excited', 'calm', 'worried', 'proud', 'grateful'],
+            ['red', 'blue', 'green', 'yellow', 'purple', 'orange', 'pink', 'brown'],
+            ['dog', 'cat', 'bird', 'fish', 'rabbit', 'hamster', 'turtle', 'horse'],
+            ['sun', 'moon', 'star', 'cloud', 'rain', 'snow', 'wind', 'thunder'],
+            ['car', 'bike', 'bus', 'train', 'plane', 'boat', 'truck', 'motorcycle']
+        ];
+
+        function openWordRecallGame() {
+            const modal = document.getElementById('wordRecallModal');
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+            resetWordRecallGame();
+        }
+
+        function closeWordRecallModal() {
+            const modal = document.getElementById('wordRecallModal');
+            modal.classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        function resetWordRecallGame() {
+            wordRecallState = {
+                words: [],
+                round: 1,
+                score: 0,
+                isShowingWords: false,
+                isWaitingForInput: false
+            };
+            
+            document.getElementById('wordRoundCount').textContent = '1';
+            document.getElementById('wordScoreCount').textContent = '0';
+            document.getElementById('wordListDisplay').innerHTML = '<div class="sequence-message">Click "Start" to begin!</div>';
+            document.getElementById('wordRecallContainer').style.display = 'none';
+            document.getElementById('wordResultsContainer').style.display = 'none';
+            document.getElementById('wordRecallInput').value = '';
+            document.getElementById('wordGameControls').innerHTML = '<button class="play-now-btn" onclick="startWordRecall()" style="max-width: 200px; margin: 2rem auto 0;">Start Game</button>';
+        }
+
+        function startWordRecall() {
+            // Reset display containers
+            document.getElementById('wordRecallContainer').style.display = 'none';
+            document.getElementById('wordResultsContainer').style.display = 'none';
+            document.getElementById('wordRecallInput').value = '';
+            
+            // Select a random word list
+            const randomList = wordLists[Math.floor(Math.random() * wordLists.length)];
+            wordRecallState.words = [...randomList];
+            
+            showWordList();
+        }
+
+        function showWordList() {
+            wordRecallState.isShowingWords = true;
+            wordRecallState.isWaitingForInput = false;
+            
+            const display = document.getElementById('wordListDisplay');
+            display.innerHTML = '';
+            
+            // Show words with animation
+            wordRecallState.words.forEach((word, index) => {
+                setTimeout(() => {
+                    const wordElement = document.createElement('div');
+                    wordElement.className = 'word-item';
+                    wordElement.textContent = word;
+                    display.appendChild(wordElement);
+                }, index * 200);
+            });
+            
+            // Calculate display time (200ms per word + 2 seconds to read)
+            const displayTime = wordRecallState.words.length * 200 + 2000;
+            
+            setTimeout(() => {
+                // Hide words
+                display.innerHTML = '<div class="sequence-message">Now type the words you remember!</div>';
+                
+                setTimeout(() => {
+                    wordRecallState.isShowingWords = false;
+                    wordRecallState.isWaitingForInput = true;
+                    document.getElementById('wordRecallContainer').style.display = 'block';
+                    document.getElementById('wordRecallInput').focus();
+                }, 500);
+            }, displayTime);
+        }
+
+        function submitWordRecall() {
+            const input = document.getElementById('wordRecallInput').value.trim();
+            if (!input) {
+                return;
+            }
+            
+            // Parse user input (split by commas, newlines, or spaces)
+            const userWords = input
+                .toLowerCase()
+                .split(/[,\n\r]+/)
+                .map(w => w.trim())
+                .filter(w => w.length > 0);
+            
+            // Compare with original words
+            const originalWords = wordRecallState.words.map(w => w.toLowerCase());
+            const correctWords = [];
+            const incorrectWords = [];
+            const missedWords = [];
+            
+            // Check user words
+            userWords.forEach(userWord => {
+                const index = originalWords.indexOf(userWord);
+                if (index !== -1 && !correctWords.includes(userWord)) {
+                    correctWords.push(userWord);
+                } else if (index === -1) {
+                    incorrectWords.push(userWord);
+                }
+            });
+            
+            // Find missed words
+            originalWords.forEach(word => {
+                if (!correctWords.includes(word)) {
+                    missedWords.push(word);
+                }
+            });
+            
+            // Calculate score (10 points per correct word)
+            const roundScore = correctWords.length * 10;
+            wordRecallState.score += roundScore;
+            wordRecallState.round++;
+            
+            // Show results
+            showWordRecallResults(correctWords, incorrectWords, missedWords, roundScore);
+        }
+
+        function showWordRecallResults(correctWords, incorrectWords, missedWords, roundScore) {
+            document.getElementById('wordRecallContainer').style.display = 'none';
+            document.getElementById('wordResultsContainer').style.display = 'block';
+            
+            const resultsDiv = document.getElementById('wordResults');
+            resultsDiv.innerHTML = `
+                <div class="result-section">
+                    <h4>✅ Correct Words (${correctWords.length}/${wordRecallState.words.length})</h4>
+                    ${correctWords.length > 0 ? correctWords.map(word => `<span class="result-word correct">${word}</span>`).join('') : '<p style="color: var(--gray-600);">None</p>'}
+                </div>
+                ${incorrectWords.length > 0 ? `
+                <div class="result-section">
+                    <h4>❌ Incorrect Words</h4>
+                    ${incorrectWords.map(word => `<span class="result-word incorrect">${word}</span>`).join('')}
+                </div>
+                ` : ''}
+                ${missedWords.length > 0 ? `
+                <div class="result-section">
+                    <h4>⚠️ Missed Words</h4>
+                    ${missedWords.map(word => `<span class="result-word missed">${word}</span>`).join('')}
+                </div>
+                ` : ''}
+                <div style="text-align: center; margin-top: 2rem; padding-top: 1.5rem; border-top: 2px solid var(--sage-200);">
+                    <div style="font-size: 1.5rem; font-weight: 700; color: var(--sage-600); margin-bottom: 0.5rem;">
+                        Round Score: ${roundScore} points
+                    </div>
+                    <div style="font-size: 1.1rem; color: var(--gray-600);">
+                        Total Score: ${wordRecallState.score} points
+                    </div>
+                </div>
+            `;
+            
+            // Update stats
+            document.getElementById('wordRoundCount').textContent = wordRecallState.round;
+            document.getElementById('wordScoreCount').textContent = wordRecallState.score;
+            
+            // Show confetti if perfect score
+            if (correctWords.length === wordRecallState.words.length && incorrectWords.length === 0) {
+                setTimeout(() => {
+                    createConfetti();
+                }, 500);
+            }
+            
+            // Show next round button
+            setTimeout(() => {
+                document.getElementById('wordGameControls').innerHTML = `
+                    <button class="play-now-btn" onclick="startWordRecall()" style="max-width: 200px; margin: 2rem auto 0;">Next Round</button>
+                `;
+            }, 2000);
+        }
+
+        // Picture Memory Game State
+        let pictureMemoryState = {
+            pictures: [],
+            allPictures: [],
+            selectedPictures: [],
+            round: 1,
+            score: 0,
+            isShowingPictures: false,
+            isWaitingForInput: false
+        };
+
+        const pictureSets = [
+            ['🍎', '🍌', '🍊', '🍇', '🍓', '🥝'],
+            ['🐶', '🐱', '🐰', '🐹', '🐻', '🐼'],
+            ['🌞', '🌙', '⭐', '☁️', '🌈', '⚡'],
+            ['🚗', '🚲', '🚌', '✈️', '🚢', '🚂'],
+            ['🏠', '🏫', '🏖️', '🏔️', '🌲', '🌊'],
+            ['⚽', '🏀', '🎾', '🏐', '⚾', '🎯'],
+            ['🎨', '🎵', '🎭', '🎪', '🎬', '🎮'],
+            ['🌮', '🍕', '🍔', '🍟', '🍰', '🍦']
+        ];
+
+        function openPictureMemoryGame() {
+            const modal = document.getElementById('pictureMemoryModal');
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+            resetPictureMemoryGame();
+        }
+
+        function closePictureMemoryModal() {
+            const modal = document.getElementById('pictureMemoryModal');
+            modal.classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        function resetPictureMemoryGame() {
+            pictureMemoryState = {
+                pictures: [],
+                allPictures: [],
+                selectedPictures: [],
+                round: 1,
+                score: 0,
+                isShowingPictures: false,
+                isWaitingForInput: false
+            };
+            
+            document.getElementById('pictureRoundCount').textContent = '1';
+            document.getElementById('pictureScoreCount').textContent = '0';
+            document.getElementById('pictureGridDisplay').innerHTML = '<div class="sequence-message">Click "Start" to begin!</div>';
+            document.getElementById('pictureSelectionContainer').style.display = 'none';
+            document.getElementById('pictureResultsContainer').style.display = 'none';
+            document.getElementById('pictureGameControls').innerHTML = '<button class="play-now-btn" onclick="startPictureMemory()" style="max-width: 200px; margin: 2rem auto 0;">Start Game</button>';
+        }
+
+        function startPictureMemory() {
+            // Reset display containers
+            document.getElementById('pictureSelectionContainer').style.display = 'none';
+            document.getElementById('pictureResultsContainer').style.display = 'none';
+            pictureMemoryState.selectedPictures = [];
+            
+            // Select a random picture set
+            const randomSet = pictureSets[Math.floor(Math.random() * pictureSets.length)];
+            pictureMemoryState.pictures = [...randomSet];
+            
+            // Create all pictures (shown + distractors)
+            const allPics = [...randomSet];
+            // Add some distractors from other sets
+            const otherSets = pictureSets.filter(set => set !== randomSet);
+            const distractorSet = otherSets[Math.floor(Math.random() * otherSets.length)];
+            allPics.push(...distractorSet.slice(0, 2)); // Add 2 distractors
+            
+            // Shuffle all pictures
+            for (let i = allPics.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [allPics[i], allPics[j]] = [allPics[j], allPics[i]];
+            }
+            
+            pictureMemoryState.allPictures = allPics;
+            
+            showPictureList();
+        }
+
+        function showPictureList() {
+            pictureMemoryState.isShowingPictures = true;
+            pictureMemoryState.isWaitingForInput = false;
+            
+            const display = document.getElementById('pictureGridDisplay');
+            display.innerHTML = '';
+            
+            // Show pictures with animation
+            pictureMemoryState.pictures.forEach((picture, index) => {
+                setTimeout(() => {
+                    const pictureElement = document.createElement('div');
+                    pictureElement.className = 'picture-item';
+                    pictureElement.textContent = picture;
+                    display.appendChild(pictureElement);
+                }, index * 150);
+            });
+            
+            // Calculate display time (150ms per picture + 3 seconds to study)
+            const displayTime = pictureMemoryState.pictures.length * 150 + 3000;
+            
+            setTimeout(() => {
+                // Hide pictures
+                display.innerHTML = '<div class="sequence-message">Now select the pictures you remember!</div>';
+                
+                setTimeout(() => {
+                    pictureMemoryState.isShowingPictures = false;
+                    pictureMemoryState.isWaitingForInput = true;
+                    showPictureSelection();
+                }, 500);
+            }, displayTime);
+        }
+
+        function showPictureSelection() {
+            document.getElementById('pictureSelectionContainer').style.display = 'block';
+            const selectionGrid = document.getElementById('pictureSelectionGrid');
+            selectionGrid.innerHTML = '';
+            
+            pictureMemoryState.allPictures.forEach((picture, index) => {
+                const button = document.createElement('button');
+                button.className = 'picture-select-btn';
+                button.textContent = picture;
+                button.dataset.picture = picture;
+                button.onclick = () => togglePictureSelection(picture, button);
+                selectionGrid.appendChild(button);
+            });
+        }
+
+        function togglePictureSelection(picture, buttonElement) {
+            if (!pictureMemoryState.isWaitingForInput || pictureMemoryState.isShowingPictures) {
+                return;
+            }
+            
+            const index = pictureMemoryState.selectedPictures.indexOf(picture);
+            
+            if (index === -1) {
+                // Select picture
+                pictureMemoryState.selectedPictures.push(picture);
+                buttonElement.classList.add('selected');
+            } else {
+                // Deselect picture
+                pictureMemoryState.selectedPictures.splice(index, 1);
+                buttonElement.classList.remove('selected');
+            }
+        }
+
+        function submitPictureMemory() {
+            // Compare selected pictures with original pictures
+            const originalPictures = [...pictureMemoryState.pictures];
+            const selectedPictures = [...pictureMemoryState.selectedPictures];
+            
+            const correctPictures = [];
+            const incorrectPictures = [];
+            const missedPictures = [];
+            
+            // Check selected pictures
+            selectedPictures.forEach(pic => {
+                if (originalPictures.includes(pic)) {
+                    correctPictures.push(pic);
+                } else {
+                    incorrectPictures.push(pic);
+                }
+            });
+            
+            // Find missed pictures
+            originalPictures.forEach(pic => {
+                if (!correctPictures.includes(pic)) {
+                    missedPictures.push(pic);
+                }
+            });
+            
+            // Calculate score (10 points per correct picture, -5 for incorrect)
+            const roundScore = Math.max(0, (correctPictures.length * 10) - (incorrectPictures.length * 5));
+            pictureMemoryState.score += roundScore;
+            pictureMemoryState.round++;
+            
+            // Show results
+            showPictureMemoryResults(correctPictures, incorrectPictures, missedPictures, roundScore);
+        }
+
+        function showPictureMemoryResults(correctPictures, incorrectPictures, missedPictures, roundScore) {
+            document.getElementById('pictureSelectionContainer').style.display = 'none';
+            document.getElementById('pictureResultsContainer').style.display = 'block';
+            
+            const resultsDiv = document.getElementById('pictureResults');
+            resultsDiv.innerHTML = `
+                <div class="result-section">
+                    <h4>✅ Correct Pictures (${correctPictures.length}/${pictureMemoryState.pictures.length})</h4>
+                    ${correctPictures.length > 0 ? correctPictures.map(pic => `<div class="result-picture correct">${pic}</div>`).join('') : '<p style="color: var(--gray-600);">None</p>'}
+                </div>
+                ${incorrectPictures.length > 0 ? `
+                <div class="result-section">
+                    <h4>❌ Incorrect Selections</h4>
+                    ${incorrectPictures.map(pic => `<div class="result-picture incorrect">${pic}</div>`).join('')}
+                </div>
+                ` : ''}
+                ${missedPictures.length > 0 ? `
+                <div class="result-section">
+                    <h4>⚠️ Missed Pictures</h4>
+                    ${missedPictures.map(pic => `<div class="result-picture missed">${pic}</div>`).join('')}
+                </div>
+                ` : ''}
+                <div style="text-align: center; margin-top: 2rem; padding-top: 1.5rem; border-top: 2px solid var(--sage-200);">
+                    <div style="font-size: 1.5rem; font-weight: 700; color: var(--sage-600); margin-bottom: 0.5rem;">
+                        Round Score: ${roundScore} points
+                    </div>
+                    <div style="font-size: 1.1rem; color: var(--gray-600);">
+                        Total Score: ${pictureMemoryState.score} points
+                    </div>
+                </div>
+            `;
+            
+            // Update stats
+            document.getElementById('pictureRoundCount').textContent = pictureMemoryState.round;
+            document.getElementById('pictureScoreCount').textContent = pictureMemoryState.score;
+            
+            // Show confetti if perfect score
+            if (correctPictures.length === pictureMemoryState.pictures.length && incorrectPictures.length === 0) {
+                setTimeout(() => {
+                    createConfetti();
+                }, 500);
+            }
+            
+            // Show next round button
+            setTimeout(() => {
+                document.getElementById('pictureGameControls').innerHTML = `
+                    <button class="play-now-btn" onclick="startPictureMemory()" style="max-width: 200px; margin: 2rem auto 0;">Next Round</button>
+                `;
+            }, 2000);
+        }
+
+        // Letter Sequence Game State
+        let letterSequenceState = {
+            sequence: [],
+            userSequence: [],
+            level: 1,
+            score: 0,
+            isShowingSequence: false,
+            isWaitingForInput: false,
+            currentIndex: 0
+        };
+
+        const letterOptions = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J', 'K', 'L', 'M', 'N', 'O', 'P', 'Q', 'R', 'S', 'T', 'U', 'V', 'W', 'X', 'Y', 'Z'];
+
+        function openLetterSequenceGame() {
+            const modal = document.getElementById('letterSequenceModal');
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+            resetLetterSequenceGame();
+        }
+
+        function closeLetterSequenceModal() {
+            const modal = document.getElementById('letterSequenceModal');
+            modal.classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        function resetLetterSequenceGame() {
+            letterSequenceState = {
+                sequence: [],
+                userSequence: [],
+                level: 1,
+                score: 0,
+                isShowingSequence: false,
+                isWaitingForInput: false,
+                currentIndex: 0
+            };
+            
+            document.getElementById('letterLevelCount').textContent = '1';
+            document.getElementById('letterScoreCount').textContent = '0';
+            document.getElementById('letterSequenceDisplay').innerHTML = '<div class="sequence-message">Click "Start" to begin!</div>';
+            document.getElementById('letterButtonsContainer').style.display = 'none';
+            document.getElementById('letterGameControls').innerHTML = '<button class="play-now-btn" onclick="startLetterSequence()" style="max-width: 200px; margin: 2rem auto 0;">Start Game</button>';
+        }
+
+        function startLetterSequence() {
+            letterSequenceState.level = 1;
+            letterSequenceState.score = 0;
+            generateLetterSequence();
+            showLetterSequence();
+        }
+
+        function generateLetterSequence() {
+            const sequenceLength = 2 + letterSequenceState.level; // Start with 2, increase by 1 each level
+            letterSequenceState.sequence = [];
+            
+            for (let i = 0; i < sequenceLength; i++) {
+                const randomLetter = letterOptions[Math.floor(Math.random() * letterOptions.length)];
+                letterSequenceState.sequence.push(randomLetter);
+            }
+            
+            letterSequenceState.userSequence = [];
+            letterSequenceState.currentIndex = 0;
+        }
+
+        function showLetterSequence() {
+            letterSequenceState.isShowingSequence = true;
+            letterSequenceState.isWaitingForInput = false;
+            document.getElementById('letterButtonsContainer').style.display = 'none';
+            
+            const display = document.getElementById('letterSequenceDisplay');
+            let index = 0;
+            
+            display.innerHTML = '<div class="sequence-message">Watch carefully...</div>';
+            
+            function showNextLetter() {
+                if (index < letterSequenceState.sequence.length) {
+                    display.innerHTML = `<div class="sequence-number">${letterSequenceState.sequence[index]}</div>`;
+                    index++;
+                    setTimeout(showNextLetter, 800);
+                } else {
+                    display.innerHTML = '<div class="sequence-message">Now repeat the sequence!</div>';
+                    setTimeout(() => {
+                        letterSequenceState.isShowingSequence = false;
+                        letterSequenceState.isWaitingForInput = true;
+                        document.getElementById('letterButtonsContainer').style.display = 'block';
+                        enableLetterButtons();
+                    }, 1000);
+                }
+            }
+            
+            setTimeout(showNextLetter, 1000);
+        }
+
+        function enableLetterButtons() {
+            const buttons = document.querySelectorAll('.letter-btn');
+            buttons.forEach(btn => {
+                btn.disabled = false;
+                btn.classList.remove('correct', 'incorrect');
+            });
+        }
+
+        function disableLetterButtons() {
+            const buttons = document.querySelectorAll('.letter-btn');
+            buttons.forEach(btn => {
+                btn.disabled = true;
+            });
+        }
+
+        function selectLetter(letter, buttonElement) {
+            if (!letterSequenceState.isWaitingForInput || letterSequenceState.isShowingSequence) {
+                return;
+            }
+
+            const clickedBtn = buttonElement;
+            letterSequenceState.userSequence.push(letter);
+            
+            // Check if correct
+            const expectedLetter = letterSequenceState.sequence[letterSequenceState.currentIndex];
+            
+            if (letter === expectedLetter) {
+                // Correct!
+                clickedBtn.classList.add('correct');
+                clickedBtn.classList.remove('incorrect');
+                letterSequenceState.currentIndex++;
+                
+                // Check if sequence is complete
+                if (letterSequenceState.currentIndex >= letterSequenceState.sequence.length) {
+                    // Level complete!
+                    letterSequenceState.score += letterSequenceState.level * 10;
+                    letterSequenceState.level++;
+                    updateLetterSequenceStats();
+                    
+                    setTimeout(() => {
+                        clickedBtn.classList.remove('correct');
+                        disableLetterButtons();
+                        document.getElementById('letterSequenceDisplay').innerHTML = '<div class="sequence-message">Great job! Next level...</div>';
+                        
+                        setTimeout(() => {
+                            generateLetterSequence();
+                            showLetterSequence();
+                        }, 1500);
+                    }, 500);
+                } else {
+                    // Continue sequence
+                    setTimeout(() => {
+                        clickedBtn.classList.remove('correct');
+                    }, 300);
+                }
+            } else {
+                // Wrong!
+                clickedBtn.classList.add('incorrect');
+                clickedBtn.classList.remove('correct');
+                disableLetterButtons();
+                
+                setTimeout(() => {
+                    document.getElementById('letterSequenceDisplay').innerHTML = `
+                        <div class="sequence-message">
+                            <div style="font-size: 1.2rem; margin-bottom: 1rem;">Game Over!</div>
+                            <div style="font-size: 1rem; color: var(--gray-600);">You reached level ${letterSequenceState.level}</div>
+                            <div style="font-size: 1rem; color: var(--gray-600); margin-top: 0.5rem;">Final Score: ${letterSequenceState.score}</div>
+                        </div>
+                    `;
+                    document.getElementById('letterGameControls').innerHTML = '<button class="play-now-btn" onclick="startLetterSequence()" style="max-width: 200px; margin: 2rem auto 0;">Play Again</button>';
+                    
+                    // Show confetti on game over
+                    createConfetti();
+                }, 1000);
+            }
+        }
+
+        function updateLetterSequenceStats() {
+            document.getElementById('letterLevelCount').textContent = letterSequenceState.level;
+            document.getElementById('letterScoreCount').textContent = letterSequenceState.score;
+        }
+
+        function resetGame() {
+            gameState = {
+                cards: [],
+                flippedCards: [],
+                matchedPairs: 0,
+                moves: 0,
+                gameStarted: false
+            };
+            
+            // Create pairs of cards
+            const symbols = [...cardSymbols, ...cardSymbols];
+            // Shuffle
+            for (let i = symbols.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [symbols[i], symbols[j]] = [symbols[j], symbols[i]];
+            }
+            
+            gameState.cards = symbols.map((symbol, index) => ({
+                id: index,
+                symbol: symbol,
+                flipped: false,
+                matched: false
+            }));
+
+            renderCards();
+            updateStats();
+        }
+
+        function renderCards() {
+            const grid = document.getElementById('cardsGrid');
+            grid.innerHTML = '';
+            
+            gameState.cards.forEach(card => {
+                const cardElement = document.createElement('div');
+                cardElement.className = 'memory-card';
+                if (card.matched) {
+                    cardElement.classList.add('matched');
+                }
+                if (card.flipped) {
+                    cardElement.classList.add('flipped');
+                    cardElement.textContent = card.symbol;
+                } else {
+                    cardElement.textContent = '?';
+                }
+                cardElement.onclick = () => flipCard(card.id);
+                grid.appendChild(cardElement);
+            });
+        }
+
+        function flipCard(cardId) {
+            const card = gameState.cards[cardId];
+            
+            if (card.flipped || card.matched || gameState.flippedCards.length >= 2) {
+                return;
+            }
+
+            card.flipped = true;
+            gameState.flippedCards.push(card);
+            renderCards();
+
+            if (gameState.flippedCards.length === 2) {
+                gameState.moves++;
+                setTimeout(() => {
+                    checkMatch();
+                }, 1000);
+            }
+            
+            updateStats();
+        }
+
+        function checkMatch() {
+            const [card1, card2] = gameState.flippedCards;
+            
+            if (card1.symbol === card2.symbol) {
+                card1.matched = true;
+                card2.matched = true;
+                gameState.matchedPairs++;
+                
+                if (gameState.matchedPairs === cardSymbols.length) {
+                    setTimeout(() => {
+                        createConfetti();
+                    }, 500);
+                }
+            } else {
+                card1.flipped = false;
+                card2.flipped = false;
+            }
+            
+            gameState.flippedCards = [];
+            renderCards();
+            updateStats();
+        }
+
+        function createConfetti() {
+            const confettiContainer = document.createElement('div');
+            confettiContainer.className = 'confetti-container';
+            
+            const colors = [
+                'var(--sage-500)', 'var(--sage-400)', 'var(--sage-600)',
+                'var(--lavender-500)', 'var(--lavender-400)', 'var(--lavender-600)'
+            ];
+            
+            // Create 60 confetti pieces
+            for (let i = 0; i < 60; i++) {
+                const confetti = document.createElement('div');
+                confetti.className = 'confetti';
+                
+                // Random horizontal position
+                const left = Math.random() * 100;
+                confetti.style.left = left + '%';
+                
+                // Random color
+                const color = colors[Math.floor(Math.random() * colors.length)];
+                confetti.style.background = color;
+                
+                // Random animation duration (3-5 seconds)
+                const duration = 3 + Math.random() * 2;
+                confetti.style.animationDuration = duration + 's';
+                
+                // Random delay
+                const delay = Math.random() * 0.5;
+                confetti.style.animationDelay = delay + 's';
+                
+                confettiContainer.appendChild(confetti);
+            }
+            
+            document.body.appendChild(confettiContainer);
+            
+            // Remove confetti after animation (longest duration + delay + buffer)
+            setTimeout(() => {
+                confettiContainer.remove();
+            }, 6000);
+        }
+
+        function updateStats() {
+            document.getElementById('movesCount').textContent = gameState.moves;
+            document.getElementById('matchesCount').textContent = gameState.matchedPairs;
+        }
+
+        // Close modal when clicking outside
+        document.getElementById('matchPairsModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeGameModal();
+            }
+        });
+
+        document.getElementById('numberSequenceModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeNumberSequenceModal();
+            }
+        });
+
+        document.getElementById('colorMemoryModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeColorMemoryModal();
+            }
+        });
+
+        document.getElementById('wordRecallModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeWordRecallModal();
+            }
+        });
+
+        document.getElementById('pictureMemoryModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closePictureMemoryModal();
+            }
+        });
+
+        document.getElementById('letterSequenceModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeLetterSequenceModal();
+            }
+        });
+
+        // Close modal with Escape key
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                const matchPairsModal = document.getElementById('matchPairsModal');
+                const numberSequenceModal = document.getElementById('numberSequenceModal');
+                const colorMemoryModal = document.getElementById('colorMemoryModal');
+                const wordRecallModal = document.getElementById('wordRecallModal');
+                const pictureMemoryModal = document.getElementById('pictureMemoryModal');
+                const letterSequenceModal = document.getElementById('letterSequenceModal');
+                
+                if (matchPairsModal.classList.contains('active')) {
+                    closeGameModal();
+                } else if (numberSequenceModal.classList.contains('active')) {
+                    closeNumberSequenceModal();
+                } else if (colorMemoryModal.classList.contains('active')) {
+                    closeColorMemoryModal();
+                } else if (wordRecallModal.classList.contains('active')) {
+                    closeWordRecallModal();
+                } else if (pictureMemoryModal.classList.contains('active')) {
+                    closePictureMemoryModal();
+                } else if (letterSequenceModal.classList.contains('active')) {
+                    closeLetterSequenceModal();
+                }
+            }
+        });
+    </script>
+</body>
+</html>
+

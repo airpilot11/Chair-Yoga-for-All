@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Balance & Stability Exercises | Ease & Breathe</title>
+    
+    <style>
+        /* CSS Custom Properties */
+        :root {
+            --indigo-50: #eef2ff;
+            --indigo-100: #e0e7ff;
+            --indigo-200: #c7d2fe;
+            --indigo-300: #a5b4fc;
+            --indigo-400: #818cf8;
+            --indigo-500: #6366f1;
+            --indigo-600: #4f46e5;
+            --indigo-700: #4338ca;
+            --indigo-800: #3730a3;
+            --indigo-900: #312e81;
+
+            --blue-50: #eff6ff;
+            --blue-100: #dbeafe;
+            --blue-200: #bfdbfe;
+            --blue-300: #93c5fd;
+            --blue-400: #60a5fa;
+            --blue-500: #3b82f6;
+            --blue-600: #2563eb;
+            --blue-700: #1d4ed8;
+            --blue-800: #1e40af;
+            --blue-900: #1e3a8a;
+
+            --gray-50: #fafafa;
+            --gray-100: #f5f5f5;
+            --gray-200: #e5e5e5;
+            --gray-300: #d4d4d4;
+            --gray-400: #a3a3a3;
+            --gray-500: #737373;
+            --gray-600: #525252;
+            --gray-700: #404040;
+            --gray-800: #262626;
+            --gray-900: #171717;
+
+            --font-primary: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            --font-secondary: 'Poppins', sans-serif;
+            --container-max-width: 1200px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-primary);
+            line-height: 1.6;
+            color: var(--gray-700);
+            background: linear-gradient(135deg, 
+                var(--indigo-50) 0%, 
+                var(--blue-50) 25%, 
+                var(--indigo-50) 50%, 
+                var(--blue-50) 75%, 
+                var(--indigo-50) 100%);
+            min-height: 100vh;
+        }
+
+        /* Navigation */
+        .nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--indigo-200);
+            z-index: 1000;
+            padding: 1rem 0;
+        }
+
+        .nav-container {
+            max-width: var(--container-max-width);
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .nav-logo {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .nav-logo h1 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--indigo-700);
+            font-family: var(--font-secondary);
+        }
+
+        .nav-logo p {
+            font-size: 0.9rem;
+            color: var(--gray-500);
+        }
+
+        .nav-actions {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .nav-btn {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.75rem 1.5rem;
+            background: var(--indigo-600);
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            font-family: inherit;
+        }
+
+        .nav-btn:hover {
+            background: var(--indigo-700);
+            transform: translateY(-2px);
+        }
+
+        .nav-btn.secondary {
+            background: var(--gray-200);
+            color: var(--gray-700);
+        }
+
+        .nav-btn.secondary:hover {
+            background: var(--gray-300);
+        }
+
+        /* Hero Section */
+        .balance-hero {
+            background: linear-gradient(135deg, 
+                rgba(99, 102, 241, 0.1) 0%,
+                rgba(59, 130, 246, 0.1) 25%,
+                rgba(79, 70, 229, 0.1) 50%,
+                rgba(99, 102, 241, 0.1) 75%,
+                rgba(59, 130, 246, 0.1) 100%);
+            padding: 8rem 2rem 4rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            margin-top: 70px;
+        }
+        
+        .balance-hero::before {
+            content: '⚖️ 🧘‍♀️ ⚖️ 🧘‍♂️ ⚖️';
+            position: absolute;
+            top: 20%;
+            left: -10%;
+            font-size: 2rem;
+            opacity: 0.3;
+            animation: balanceFloat 8s ease-in-out infinite;
+        }
+
+        .balance-hero::after {
+            content: '🌟 ✨ 🌟 ✨ 🌟';
+            position: absolute;
+            bottom: 20%;
+            right: -10%;
+            font-size: 2rem;
+            opacity: 0.3;
+            animation: balanceFloat 8s ease-in-out infinite reverse;
+        }
+        
+        @keyframes balanceFloat {
+            0%, 100% { transform: translateY(0px) scale(1); opacity: 0.3; }
+            50% { transform: translateY(-25px) scale(1.1); opacity: 0.6; }
+        }
+        
+        .balance-title {
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            font-weight: 800;
+            background: linear-gradient(135deg, #6366f1, #3b82f6, #4f46e5, #818cf8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 1rem;
+            position: relative;
+            z-index: 2;
+            font-family: var(--font-secondary);
+        }
+        
+        .balance-subtitle {
+            font-size: 1.25rem;
+            color: var(--gray-600);
+            max-width: 600px;
+            margin: 0 auto 2rem;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .balance-stats {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-top: 2rem;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .balance-stat {
+            text-align: center;
+            padding: 1.5rem;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 1rem;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(99, 102, 241, 0.2);
+            min-width: 120px;
+        }
+        
+        .balance-stat-number {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--indigo-600);
+            font-family: var(--font-secondary);
+        }
+        
+        .balance-stat-label {
+            font-size: 0.9rem;
+            color: var(--gray-600);
+            margin-top: 0.5rem;
+        }
+
+        /* Main Content */
+        .main-content {
+            max-width: var(--container-max-width);
+            margin: 0 auto;
+            padding: 4rem 2rem;
+        }
+
+        .intro-section {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .intro-title {
+            font-size: 2.5rem;
+            color: var(--gray-800);
+            margin-bottom: 1rem;
+            font-family: var(--font-secondary);
+            font-weight: 700;
+        }
+
+        .intro-description {
+            max-width: 700px;
+            margin: 0 auto;
+            color: var(--gray-600);
+            line-height: 1.8;
+            font-size: 1.1rem;
+        }
+        
+        .exercise-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+            gap: 2rem;
+            margin: 4rem 0;
+        }
+        
+        .exercise-card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 1.5rem;
+            padding: 2rem;
+            border: 2px solid rgba(99, 102, 241, 0.3);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+        }
+        
+        .exercise-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(99, 102, 241, 0.1), transparent);
+            transition: left 0.6s ease;
+        }
+        
+        .exercise-card:hover {
+            transform: translateY(-8px);
+            border-color: rgba(79, 70, 229, 0.5);
+            box-shadow: 0 12px 40px rgba(99, 102, 241, 0.15);
+        }
+        
+        .exercise-card:hover::before {
+            left: 100%;
+        }
+        
+        .exercise-type {
+            display: inline-block;
+            background: linear-gradient(135deg, #6366f1, #4f46e5);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 2rem;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .exercise-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--gray-800);
+            margin-bottom: 1rem;
+            font-family: var(--font-secondary);
+        }
+        
+        .exercise-description {
+            color: var(--gray-600);
+            line-height: 1.7;
+            margin-bottom: 1.5rem;
+            font-size: 1rem;
+        }
+        
+        .exercise-details {
+            display: flex;
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .exercise-detail {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.9rem;
+            color: var(--gray-500);
+            background: var(--gray-50);
+            padding: 0.5rem 1rem;
+            border-radius: 1rem;
+        }
+        
+        .start-exercise-btn {
+            width: 100%;
+            background: linear-gradient(135deg, #6366f1, #3b82f6);
+            color: white;
+            border: none;
+            padding: 1rem;
+            border-radius: 1rem;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: inherit;
+        }
+        
+        .start-exercise-btn:hover {
+            background: linear-gradient(135deg, #4f46e5, #2563eb);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 25px rgba(99, 102, 241, 0.4);
+        }
+        
+        .tips-section {
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.05), rgba(59, 130, 246, 0.05));
+            padding: 4rem 2rem;
+            border-radius: 2rem;
+            margin: 4rem 0;
+            border: 1px solid rgba(99, 102, 241, 0.15);
+        }
+        
+        .tips-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--indigo-700);
+            text-align: center;
+            margin-bottom: 3rem;
+            font-family: var(--font-secondary);
+        }
+        
+        .tips-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        
+        .tip-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 1rem;
+            border-left: 4px solid var(--indigo-500);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease;
+        }
+
+        .tip-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .tip-icon {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            display: block;
+        }
+        
+        .tip-title {
+            font-weight: 700;
+            color: var(--gray-800);
+            margin-bottom: 0.75rem;
+            font-size: 1.1rem;
+            font-family: var(--font-secondary);
+        }
+        
+        .tip-text {
+            color: var(--gray-600);
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .balance-title {
+                font-size: 2.5rem;
+            }
+            
+            .balance-stats {
+                flex-direction: column;
+                align-items: center;
+                gap: 1rem;
+            }
+            
+            .exercise-grid {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+            
+            .exercise-details {
+                flex-direction: column;
+                gap: 0.75rem;
+            }
+
+            .nav-container {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .tips-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Animation for page load */
+        .animate-in {
+            opacity: 0;
+            transform: translateY(20px);
+            animation: slideInUp 0.8s ease forwards;
+        }
+
+        @keyframes slideInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="nav">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <div>
+                    <h1>⚖️ Balance & Stability</h1>
+                    <p>Posture & Coordination Exercises</p>
+                </div>
+            </div>
+            <div class="nav-actions">
+                <button onclick="history.back()" class="nav-btn secondary">← Back</button>
+                <a href="index.html" class="nav-btn">🏠 Home</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Balance Hero Section -->
+    <section class="balance-hero">
+        <h1 class="balance-title">⚖️ Balance & Stability</h1>
+        <p class="balance-subtitle">
+            Improve your posture, coordination, and stability with gentle seated exercises. 
+            Build core strength and confidence in your movements.
+        </p>
+        
+        <div class="balance-stats">
+            <div class="balance-stat">
+                <div class="balance-stat-number">6</div>
+                <div class="balance-stat-label">Balance Routines</div>
+            </div>
+            <div class="balance-stat">
+                <div class="balance-stat-number">5-15</div>
+                <div class="balance-stat-label">Minutes Each</div>
+            </div>
+            <div class="balance-stat">
+                <div class="balance-stat-number">Better</div>
+                <div class="balance-stat-label">Posture</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Introduction -->
+        <div class="intro-section animate-in">
+            <h2 class="intro-title">Why Balance Matters</h2>
+            <p class="intro-description">
+                Good balance and stability help prevent falls, improve posture, and build confidence in daily movements. 
+                These gentle seated exercises strengthen your core, improve coordination, and enhance proprioception 
+                (your sense of body position) without requiring standing balance.
+            </p>
+        </div>
+
+        <!-- Exercise Grid -->
+        <div class="exercise-grid">
+            <!-- Foundation -->
+            <div class="exercise-card animate-in" style="animation-delay: 0.1s;">
+                <span class="exercise-type">Foundation</span>
+                <h3 class="exercise-title">Seated Mountain Pose</h3>
+                <p class="exercise-description">
+                    Find your center and improve posture with this foundational balance pose. Build awareness of your body alignment and core engagement.
+                </p>
+                <div class="exercise-details">
+                    <div class="exercise-detail">
+                        <span>⏱️</span>
+                        <span>5-8 minutes</span>
+                    </div>
+                    <div class="exercise-detail">
+                        <span>🧘</span>
+                        <span>Posture awareness</span>
+                    </div>
+                </div>
+                <button class="start-exercise-btn" onclick="startExercise('Seated Mountain Pose')">Start Exercise</button>
+            </div>
+
+            <!-- Core Stability -->
+            <div class="exercise-card animate-in" style="animation-delay: 0.2s;">
+                <span class="exercise-type">Core Stability</span>
+                <h3 class="exercise-title">Single Leg Extensions</h3>
+                <p class="exercise-description">
+                    Build core strength and stability by extending one leg at a time while maintaining balance. Improves coordination and lower body control.
+                </p>
+                <div class="exercise-details">
+                    <div class="exercise-detail">
+                        <span>⏱️</span>
+                        <span>8-12 minutes</span>
+                    </div>
+                    <div class="exercise-detail">
+                        <span>💪</span>
+                        <span>Core strength</span>
+                    </div>
+                </div>
+                <button class="start-exercise-btn" onclick="startExercise('Single Leg Extensions')">Start Exercise</button>
+            </div>
+
+            <!-- Lower Body Balance -->
+            <div class="exercise-card animate-in" style="animation-delay: 0.3s;">
+                <span class="exercise-type">Lower Body Balance</span>
+                <h3 class="exercise-title">Seated Marching</h3>
+                <p class="exercise-description">
+                    Gentle marching movements from your chair improve balance, coordination, and lower body strength. Perfect for daily mobility practice.
+                </p>
+                <div class="exercise-details">
+                    <div class="exercise-detail">
+                        <span>⏱️</span>
+                        <span>6-10 minutes</span>
+                    </div>
+                    <div class="exercise-detail">
+                        <span>🚶</span>
+                        <span>Coordination</span>
+                    </div>
+                </div>
+                <button class="start-exercise-btn" onclick="startExercise('Seated Marching')">Start Exercise</button>
+            </div>
+
+            <!-- Advanced Balance -->
+            <div class="exercise-card animate-in" style="animation-delay: 0.4s;">
+                <span class="exercise-type">Advanced Balance</span>
+                <h3 class="exercise-title">Chair Warrior III</h3>
+                <p class="exercise-description">
+                    A modified warrior pose that challenges balance and builds strength. Strengthens core, legs, and improves proprioception safely from your chair.
+                </p>
+                <div class="exercise-details">
+                    <div class="exercise-detail">
+                        <span>⏱️</span>
+                        <span>10-15 minutes</span>
+                    </div>
+                    <div class="exercise-detail">
+                        <span>⚔️</span>
+                        <span>Full body strength</span>
+                    </div>
+                </div>
+                <button class="start-exercise-btn" onclick="startExercise('Chair Warrior III')">Start Exercise</button>
+            </div>
+
+            <!-- Coordination -->
+            <div class="exercise-card animate-in" style="animation-delay: 0.5s;">
+                <span class="exercise-type">Coordination</span>
+                <h3 class="exercise-title">Stability Circles</h3>
+                <p class="exercise-description">
+                    Improve coordination and body awareness with gentle circular movements. Enhances proprioception and helps prevent falls.
+                </p>
+                <div class="exercise-details">
+                    <div class="exercise-detail">
+                        <span>⏱️</span>
+                        <span>7-12 minutes</span>
+                    </div>
+                    <div class="exercise-detail">
+                        <span>🔄</span>
+                        <span>Body awareness</span>
+                    </div>
+                </div>
+                <button class="start-exercise-btn" onclick="startExercise('Stability Circles')">Start Exercise</button>
+            </div>
+
+            <!-- Complete Routine -->
+            <div class="exercise-card animate-in" style="animation-delay: 0.6s;">
+                <span class="exercise-type">Complete Routine</span>
+                <h3 class="exercise-title">Core Balance Flow</h3>
+                <p class="exercise-description">
+                    A comprehensive routine combining all balance exercises into one flowing sequence. Perfect for maintaining overall stability and coordination.
+                </p>
+                <div class="exercise-details">
+                    <div class="exercise-detail">
+                        <span>⏱️</span>
+                        <span>15 minutes</span>
+                    </div>
+                    <div class="exercise-detail">
+                        <span>🌟</span>
+                        <span>Complete routine</span>
+                    </div>
+                </div>
+                <button class="start-exercise-btn" onclick="startExercise('Core Balance Flow')">Start Exercise</button>
+            </div>
+        </div>
+
+        <!-- Tips Section -->
+        <div class="tips-section animate-in" style="animation-delay: 0.7s;">
+            <h2 class="tips-title">⚖️ Balance Tips</h2>
+            <div class="tips-grid">
+                <div class="tip-card">
+                    <div class="tip-icon">🪑</div>
+                    <div class="tip-title">Start Seated</div>
+                    <div class="tip-text">All exercises are performed safely from a chair. You can always hold onto the chair for extra support if needed.</div>
+                </div>
+                <div class="tip-card">
+                    <div class="tip-icon">👀</div>
+                    <div class="tip-title">Focus Your Gaze</div>
+                    <div class="tip-text">Pick a fixed point in front of you to focus on during balance exercises. This helps maintain stability.</div>
+                </div>
+                <div class="tip-card">
+                    <div class="tip-icon">🫁</div>
+                    <div class="tip-title">Breathe Steadily</div>
+                    <div class="tip-text">Don't hold your breath during balance work. Steady breathing helps maintain focus and stability.</div>
+                </div>
+                <div class="tip-card">
+                    <div class="tip-icon">📈</div>
+                    <div class="tip-title">Progress Slowly</div>
+                    <div class="tip-text">Balance improves gradually. Start with simple movements and build complexity as you feel more stable.</div>
+                </div>
+                <div class="tip-card">
+                    <div class="tip-icon">🔄</div>
+                    <div class="tip-title">Practice Regularly</div>
+                    <div class="tip-text">Consistency is key for balance. Even 5-10 minutes daily is more effective than longer sessions once a week.</div>
+                </div>
+                <div class="tip-card">
+                    <div class="tip-icon">🎯</div>
+                    <div class="tip-title">Engage Your Core</div>
+                    <div class="tip-text">Activate your abdominal muscles during balance exercises. A strong core is the foundation of good balance.</div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // Exercise interaction - Navigate to individual exercise pages in same tab
+        function startExercise(exerciseName) {
+            // Create URL-friendly exercise name
+            const exerciseUrl = exerciseName.toLowerCase()
+                .replace(/&/g, 'and')
+                .replace(/[^a-z0-9]+/g, '-')
+                .replace(/-+/g, '-')
+                .replace(/^-|-$/g, '');
+            
+            // Navigate to exercise page in same tab
+            window.location.href = `balance-exercise-${exerciseUrl}.html`;
+        }
+        
+        // Smooth animations on load
+        document.addEventListener('DOMContentLoaded', function() {
+            // Add staggered animation classes
+            const animateElements = document.querySelectorAll('.animate-in');
+            animateElements.forEach((element, index) => {
+                element.style.animationDelay = `${index * 0.1}s`;
+            });
+        });
+    </script>
+</body>
+</html>
+

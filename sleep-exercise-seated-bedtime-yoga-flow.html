@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Seated Bedtime Yoga Flow | Ease & Breathe Sleep & Relaxation</title>
+    <style>
+        :root {
+            --night-blue: #0f172a;
+            --deep-indigo: #312e81;
+            --lavender: #a5b4fc;
+            --moon-silver: #e0e7ef;
+            --star-gold: #fbbf24;
+            --dream-pink: #ec4899;
+            --gray-700: #404040;
+            --font-primary: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            --font-secondary: 'Poppins', sans-serif;
+            --container-max-width: 1000px;
+        }
+        body {
+            font-family: var(--font-primary);
+            line-height: 1.6;
+            color: var(--gray-700);
+            background: linear-gradient(135deg, #0f172a 0%, #312e81 50%, #a5b4fc 100%);
+            min-height: 100vh;
+            animation: nightBreathing 12s ease-in-out infinite;
+        }
+        @keyframes nightBreathing {
+            0%, 100% { filter: brightness(1); }
+            50% { filter: brightness(1.08); }
+        }
+        .nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(15, 23, 42, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--lavender);
+            z-index: 1000;
+            padding: 1rem 0;
+        }
+        .nav-container {
+            max-width: var(--container-max-width);
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .nav-logo h1 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--moon-silver);
+            font-family: var(--font-secondary);
+        }
+        .nav-logo p {
+            font-size: 0.9rem;
+            color: var(--lavender);
+        }
+        .nav-actions {
+            display: flex;
+            gap: 1rem;
+        }
+        .nav-btn {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.75rem 1.5rem;
+            background: var(--lavender);
+            color: var(--night-blue);
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            font-family: inherit;
+        }
+        .nav-btn:hover {
+            background: var(--deep-indigo);
+            color: var(--moon-silver);
+            transform: translateY(-2px);
+        }
+        .nav-btn.secondary {
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--moon-silver);
+        }
+        .main-content {
+            max-width: var(--container-max-width);
+            margin: 0 auto;
+            padding: 6rem 2rem 4rem;
+        }
+        .exercise-header {
+            text-align: center;
+            margin-bottom: 3rem;
+            padding: 3rem 2rem;
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 2rem;
+            border: 2px solid var(--lavender);
+            position: relative;
+            overflow: hidden;
+            backdrop-filter: blur(10px);
+        }
+        .moon-animation {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            width: 60px;
+            height: 60px;
+            background: var(--moon-silver);
+            border-radius: 50%;
+            animation: moonGlow 6s ease-in-out infinite;
+            box-shadow: 0 0 20px rgba(226, 232, 240, 0.6);
+        }
+        .moon-animation::before {
+            content: '';
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            width: 8px;
+            height: 8px;
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 50%;
+        }
+        @keyframes moonGlow {
+            0%, 100% { transform: scale(1); box-shadow: 0 0 20px rgba(226, 232, 240, 0.6); }
+            50% { transform: scale(1.1); box-shadow: 0 0 40px rgba(226, 232, 240, 0.8); }
+        }
+        .exercise-title {
+            font-size: clamp(2.5rem, 5vw, 3.5rem);
+            font-weight: 800;
+            color: var(--moon-silver);
+            margin-bottom: 1rem;
+            font-family: var(--font-secondary);
+            position: relative;
+            z-index: 2;
+        }
+        .exercise-subtitle {
+            font-size: 1.25rem;
+            color: var(--lavender);
+            max-width: 600px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+        .flow-visualization {
+            background: rgba(255, 255, 255, 0.08);
+            padding: 3rem 2rem;
+            border-radius: 2rem;
+            margin: 3rem 0;
+            text-align: center;
+            box-shadow: 0 8px 30px rgba(49, 46, 129, 0.18);
+            border: 2px solid var(--lavender);
+            backdrop-filter: blur(10px);
+        }
+        .flow-figure {
+            width: 120px;
+            height: 120px;
+            margin: 1rem auto;
+            border: 4px solid var(--lavender);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            transition: all 1s ease;
+            background: rgba(165, 180, 252, 0.1);
+        }
+        .flow-phases {
+            display: flex;
+            justify-content: space-around;
+            margin: 2rem 0;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+        .flow-phase {
+            text-align: center;
+            padding: 1rem;
+            background: rgba(165, 180, 252, 0.08);
+            border-radius: 1rem;
+            min-width: 120px;
+            border: 2px solid transparent;
+            transition: all 0.3s ease;
+        }
+        .flow-phase.active {
+            border-color: var(--star-gold);
+            background: rgba(251, 191, 36, 0.08);
+            transform: scale(1.05);
+        }
+        .flow-phase-icon {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+        .flow-phase-name {
+            font-weight: 600;
+            color: var(--moon-silver);
+            font-size: 0.9rem;
+        }
+        .exercise-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+        .exercise-instructions {
+            background: rgba(255, 255, 255, 0.08);
+            padding: 2.5rem;
+            border-radius: 1.5rem;
+            box-shadow: 0 4px 20px rgba(49, 46, 129, 0.08);
+            border: 2px solid var(--lavender);
+            backdrop-filter: blur(10px);
+        }
+        .exercise-timer {
+            background: linear-gradient(135deg, var(--deep-indigo), var(--night-blue));
+            color: white;
+            padding: 2.5rem;
+            border-radius: 1.5rem;
+            text-align: center;
+            box-shadow: 0 4px 20px rgba(49, 46, 129, 0.18);
+        }
+        .section-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--moon-silver);
+            margin-bottom: 1.5rem;
+            font-family: var(--font-secondary);
+        }
+        .timer-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            font-family: var(--font-secondary);
+        }
+        .instruction-list {
+            list-style: none;
+            counter-reset: step-counter;
+            margin-bottom: 2rem;
+        }
+        .instruction-list li {
+            margin-bottom: 1rem;
+            padding: 1rem;
+            background: rgba(165, 180, 252, 0.15);
+            border-radius: 0.75rem;
+            border-left: 4px solid var(--lavender);
+            position: relative;
+            counter-increment: step-counter;
+            color: white;
+            font-weight: 500;
+        }
+        .instruction-list li::before {
+            content: counter(step-counter);
+            position: absolute;
+            left: -15px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: var(--lavender);
+            color: var(--night-blue);
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+        .timer-display {
+            font-size: 4rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            font-family: var(--font-secondary);
+        }
+        .timer-controls {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            margin-bottom: 2rem;
+        }
+        .timer-btn {
+            padding: 1rem 2rem;
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            border: none;
+            border-radius: 0.75rem;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: inherit;
+        }
+        .timer-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateY(-2px);
+        }
+        .timer-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+        .timer-status {
+            font-size: 1.1rem;
+            margin-bottom: 1rem;
+        }
+        @media (max-width: 768px) {
+            .exercise-content {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+            .timer-controls {
+                flex-direction: column;
+                align-items: center;
+            }
+            .timer-display {
+                font-size: 3rem;
+            }
+            .flow-phases {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 4px;
+            overflow: hidden;
+            margin-bottom: 1rem;
+        }
+        .progress-fill {
+            height: 100%;
+            background: var(--star-gold);
+            width: 0%;
+            transition: width 1s linear;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="nav">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <h1>🌙 Seated Bedtime Yoga Flow</h1>
+                <p>Sleep & Relaxation Exercise</p>
+            </div>
+            <div class="nav-actions">
+                <button onclick="history.back()" class="nav-btn secondary">← Back</button>
+                <a href="index.html" class="nav-btn">🏠 Return Home</a>
+            </div>
+        </div>
+    </nav>
+    <main class="main-content">
+        <section class="exercise-header">
+            <div class="moon-animation"></div>
+            <h1 class="exercise-title">🌙 Seated Bedtime Yoga Flow</h1>
+            <p class="exercise-subtitle">
+                A slow, flowing sequence of gentle seated poses designed to quiet your mind and prepare your body for sleep.
+            </p>
+        </section>
+        <section class="flow-visualization">
+            <h2 class="section-title">🧘‍♀️ Bedtime Flow Sequence</h2>
+            <div class="flow-figure" id="flowFigure">
+                <span id="figureEmoji">🧘‍♀️</span>
+            </div>
+            <div class="flow-phases">
+                <div class="flow-phase" id="phase1">
+                    <div class="flow-phase-icon">🪑</div>
+                    <div class="flow-phase-name">Seated Mountain</div>
+                </div>
+                <div class="flow-phase" id="phase2">
+                    <div class="flow-phase-icon">🌙</div>
+                    <div class="flow-phase-name">Side Stretch (Left)</div>
+                </div>
+                <div class="flow-phase" id="phase3">
+                    <div class="flow-phase-icon">🌙</div>
+                    <div class="flow-phase-name">Side Stretch (Right)</div>
+                </div>
+                <div class="flow-phase" id="phase4">
+                    <div class="flow-phase-icon">🤲</div>
+                    <div class="flow-phase-name">Forward Fold</div>
+                </div>
+                <div class="flow-phase" id="phase5">
+                    <div class="flow-phase-icon">🔄</div>
+                    <div class="flow-phase-name">Gentle Twist (Left)</div>
+                </div>
+                <div class="flow-phase" id="phase6">
+                    <div class="flow-phase-icon">🔄</div>
+                    <div class="flow-phase-name">Gentle Twist (Right)</div>
+                </div>
+                <div class="flow-phase" id="phase7">
+                    <div class="flow-phase-icon">😴</div>
+                    <div class="flow-phase-name">Final Relaxation</div>
+                </div>
+            </div>
+        </section>
+        <div class="exercise-content">
+            <div class="exercise-instructions">
+                <h2 class="section-title">🌙 Bedtime Flow Steps</h2>
+                <ol class="instruction-list">
+                    <li>Sit tall at the edge of your bed or chair, feet flat, hands on thighs (Seated Mountain).</li>
+                    <li>Inhale, reach left arm up and over for a gentle side stretch. Hold and breathe.</li>
+                    <li>Inhale, reach right arm up and over for a gentle side stretch. Hold and breathe.</li>
+                    <li>Exhale, hinge forward from hips, letting arms and head relax (Forward Fold).</li>
+                    <li>Inhale, sit tall, twist gently to the left, holding the chair or bed for support.</li>
+                    <li>Inhale, twist gently to the right, holding the chair or bed for support.</li>
+                    <li>Return to center, close your eyes, and take several slow, deep breaths (Final Relaxation).</li>
+                </ol>
+                <div style="background: rgba(255,255,255,0.15); padding: 1.5rem; border-radius: 1rem; border-left: 4px solid var(--lavender); color: white; font-weight: 500;">
+                    <strong style="color: var(--star-gold);">🌙 Sleep Tip:</strong> Move slowly and mindfully. Let your breath guide each movement, and focus on the gentle release of tension.
+                </div>
+            </div>
+            <div class="exercise-timer">
+                <h2 class="timer-title">⏱️ Flow Timer</h2>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+                <div class="timer-display" id="timerDisplay">10:00</div>
+                <div class="timer-status" id="timerStatus">Ready for a calming bedtime flow...</div>
+                <div class="timer-controls">
+                    <button class="timer-btn" id="startBtn" onclick="startFlow()">🌙 Begin Flow</button>
+                    <button class="timer-btn" id="pauseBtn" onclick="pauseTimer()" disabled>⏸️ Pause</button>
+                    <button class="timer-btn" id="resetBtn" onclick="resetTimer()">🔄 Reset</button>
+                </div>
+                <p style="font-size: 0.9rem; opacity: 0.9;">Recommended: 10 minutes for a complete bedtime flow</p>
+            </div>
+        </div>
+    </main>
+    <script>
+        let timerInterval;
+        let flowInterval;
+        let timeRemaining = 600; // 10 minutes
+        let totalTime = 600;
+        let isPaused = false;
+        let isFlowing = false;
+        let currentPhase = 0;
+        const phases = [
+            { name: "Seated Mountain", emoji: "🪑", duration: 90000 },
+            { name: "Side Stretch (Left)", emoji: "🌙", duration: 90000 },
+            { name: "Side Stretch (Right)", emoji: "🌙", duration: 90000 },
+            { name: "Forward Fold", emoji: "🤲", duration: 90000 },
+            { name: "Gentle Twist (Left)", emoji: "🔄", duration: 90000 },
+            { name: "Gentle Twist (Right)", emoji: "🔄", duration: 90000 },
+            { name: "Final Relaxation", emoji: "😴", duration: 150000 }
+        ];
+        const timerDisplay = document.getElementById('timerDisplay');
+        const timerStatus = document.getElementById('timerStatus');
+        const startBtn = document.getElementById('startBtn');
+        const pauseBtn = document.getElementById('pauseBtn');
+        const resetBtn = document.getElementById('resetBtn');
+        const progressFill = document.getElementById('progressFill');
+        const flowFigure = document.getElementById('flowFigure');
+        const figureEmoji = document.getElementById('figureEmoji');
+        function formatTime(seconds) {
+            const mins = Math.floor(seconds / 60);
+            const secs = seconds % 60;
+            return `${mins}:${secs.toString().padStart(2, '0')}`;
+        }
+        function updateDisplay() {
+            timerDisplay.textContent = formatTime(timeRemaining);
+            const progress = ((totalTime - timeRemaining) / totalTime) * 100;
+            progressFill.style.width = `${progress}%`;
+        }
+        function updatePhase(phaseIndex) {
+            document.querySelectorAll('.flow-phase').forEach(phase => {
+                phase.classList.remove('active');
+            });
+            const currentPhaseElement = document.getElementById(`phase${phaseIndex + 1}`);
+            if (currentPhaseElement) {
+                currentPhaseElement.classList.add('active');
+            }
+            const phase = phases[phaseIndex];
+            figureEmoji.textContent = phase.emoji;
+            timerStatus.textContent = `Flowing: ${phase.name} 🌙`;
+        }
+        function startFlow() {
+            if (!isPaused) {
+                timerStatus.textContent = "Bedtime yoga flow started! 🌙";
+                isFlowing = true;
+                currentPhase = 0;
+                startFlowSequence();
+            } else {
+                timerStatus.textContent = "Flow resumed!";
+                isPaused = false;
+                isFlowing = true;
+            }
+            startBtn.disabled = true;
+            pauseBtn.disabled = false;
+            timerInterval = setInterval(() => {
+                timeRemaining--;
+                updateDisplay();
+                if (timeRemaining <= 0) {
+                    completeExercise();
+                }
+            }, 1000);
+        }
+        function startFlowSequence() {
+            if (!isFlowing) return;
+            updatePhase(currentPhase);
+            setTimeout(() => {
+                if (isFlowing) {
+                    currentPhase = (currentPhase + 1) % phases.length;
+                    startFlowSequence();
+                }
+            }, phases[currentPhase].duration);
+        }
+        function pauseTimer() {
+            clearInterval(timerInterval);
+            isPaused = true;
+            isFlowing = false;
+            timerStatus.textContent = "Paused - Resume when ready 😌";
+            startBtn.disabled = false;
+            pauseBtn.disabled = true;
+        }
+        function resetTimer() {
+            clearInterval(timerInterval);
+            timeRemaining = totalTime;
+            isPaused = false;
+            isFlowing = false;
+            currentPhase = 0;
+            timerStatus.textContent = "Ready for a calming bedtime flow...";
+            figureEmoji.textContent = "🧘‍♀️";
+            document.querySelectorAll('.flow-phase').forEach(phase => {
+                phase.classList.remove('active');
+            });
+            startBtn.disabled = false;
+            pauseBtn.disabled = true;
+            updateDisplay();
+        }
+        function completeExercise() {
+            clearInterval(timerInterval);
+            isFlowing = false;
+            timerStatus.textContent = "🌙 Flow complete! Sweet dreams!";
+            figureEmoji.textContent = "😴";
+            startBtn.disabled = true;
+            pauseBtn.disabled = true;
+            document.body.style.background = "linear-gradient(135deg, #312e81, #a5b4fc)";
+            setTimeout(() => {
+                document.body.style.background = "linear-gradient(135deg, #0f172a 0%, #312e81 50%, #a5b4fc 100%)";
+            }, 3000);
+        }
+        updateDisplay();
+    </script>
+</body>
+</html> 

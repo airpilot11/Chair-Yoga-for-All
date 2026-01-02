@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mindfulness Meditation - Complete Guide | Ease & Breathe</title>
+    <link rel="stylesheet" href="app/globals.css">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        body {
+            background: var(--sage-50);
+        }
+
+        /* Hero Section */
+        .mindfulness-hero {
+            background: linear-gradient(
+                135deg,
+                var(--sage-500) 0%,
+                var(--sage-400) 20%,
+                var(--lavender-500) 40%,
+                var(--lavender-400) 60%,
+                var(--sage-300) 80%,
+                var(--sage-200) 90%,
+                var(--sage-50) 100%
+            );
+            color: white;
+            padding: 10rem 2rem 6rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            min-height: 50vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .mindfulness-hero h1 {
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            margin-top: 2rem;
+            font-family: var(--font-secondary);
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .mindfulness-hero p {
+            font-size: 1.25rem;
+            max-width: 700px;
+            margin: 0 auto;
+            opacity: 0.95;
+            line-height: 1.6;
+        }
+
+        /* Content Sections */
+        .content-section {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-header h2 {
+            font-size: clamp(2rem, 4vw, 2.5rem);
+            font-weight: 700;
+            color: var(--gray-800);
+            margin-bottom: 1rem;
+            font-family: var(--font-secondary);
+        }
+
+        .section-header p {
+            font-size: 1.1rem;
+            color: var(--gray-600);
+            max-width: 700px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+
+        /* Info Cards */
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+
+        .info-card {
+            background: white;
+            border-radius: 1.5rem;
+            padding: 2rem;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .info-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+            border-color: var(--sage-300);
+        }
+
+        .info-card-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .info-card h3 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--gray-800);
+            margin-bottom: 1rem;
+            font-family: var(--font-secondary);
+        }
+
+        .info-card p {
+            color: var(--gray-600);
+            line-height: 1.6;
+            margin-bottom: 1rem;
+        }
+
+        .info-card ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .info-card ul li {
+            padding: 0.5rem 0;
+            color: var(--gray-700);
+            padding-left: 1.5rem;
+            position: relative;
+        }
+
+        .info-card ul li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--sage-500);
+            font-weight: bold;
+        }
+
+        /* Step-by-Step Guide */
+        .steps-container {
+            background: white;
+            border-radius: 1.5rem;
+            padding: 3rem;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            margin: 3rem 0;
+        }
+
+        .step-item {
+            display: flex;
+            gap: 2rem;
+            margin-bottom: 2.5rem;
+            padding-bottom: 2.5rem;
+            border-bottom: 2px solid var(--sage-100);
+        }
+
+        .step-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .step-number {
+            flex-shrink: 0;
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--sage-500), var(--lavender-500));
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: 700;
+            font-family: var(--font-secondary);
+        }
+
+        .step-content h3 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--gray-800);
+            margin-bottom: 0.75rem;
+            font-family: var(--font-secondary);
+        }
+
+        .step-content p {
+            color: var(--gray-600);
+            line-height: 1.7;
+            font-size: 1.05rem;
+        }
+
+        /* Techniques Section */
+        .techniques-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin: 3rem 0;
+        }
+
+        .technique-card {
+            background: white;
+            border-radius: 1rem;
+            padding: 2rem;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            border-left: 4px solid var(--sage-500);
+        }
+
+        .technique-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+            border-left-color: var(--lavender-500);
+        }
+
+        .technique-card h4 {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--gray-800);
+            margin-bottom: 0.75rem;
+            font-family: var(--font-secondary);
+        }
+
+        .technique-card p {
+            color: var(--gray-600);
+            line-height: 1.6;
+            font-size: 0.95rem;
+        }
+
+        /* Tips Section */
+        .tips-container {
+            background: linear-gradient(135deg, var(--sage-50), var(--lavender-50));
+            border-radius: 1.5rem;
+            padding: 3rem;
+            margin: 3rem 0;
+        }
+
+        .tips-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .tip-item {
+            background: white;
+            border-radius: 1rem;
+            padding: 1.5rem;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+        }
+
+        .tip-item h4 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--sage-700);
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .tip-item p {
+            color: var(--gray-600);
+            font-size: 0.95rem;
+            line-height: 1.5;
+            margin: 0;
+        }
+
+        /* Challenges Section */
+        .challenges-container {
+            background: white;
+            border-radius: 1.5rem;
+            padding: 3rem;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            margin: 3rem 0;
+        }
+
+        .challenge-item {
+            margin-bottom: 2rem;
+            padding-bottom: 2rem;
+            border-bottom: 1px solid var(--sage-100);
+        }
+
+        .challenge-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .challenge-item h4 {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--gray-800);
+            margin-bottom: 0.75rem;
+            font-family: var(--font-secondary);
+        }
+
+        .challenge-item p {
+            color: var(--gray-600);
+            line-height: 1.6;
+        }
+
+        /* Practice Timer Section */
+        .practice-section {
+            background: linear-gradient(135deg, var(--sage-500), var(--lavender-500));
+            border-radius: 1.5rem;
+            padding: 3rem;
+            color: white;
+            text-align: center;
+            margin: 3rem 0;
+        }
+
+        .practice-section h3 {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            font-family: var(--font-secondary);
+        }
+
+        .practice-section p {
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+            opacity: 0.95;
+        }
+
+        .practice-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 1rem 2rem;
+            background: white;
+            color: var(--sage-600);
+            text-decoration: none;
+            border-radius: 1rem;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .practice-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+            background: var(--sage-50);
+        }
+
+        /* Back Button */
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.75rem 1.5rem;
+            background: white;
+            color: var(--sage-700);
+            text-decoration: none;
+            border-radius: 1rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: 2px solid var(--sage-300);
+            margin-bottom: 2rem;
+        }
+
+        .back-btn:hover {
+            background: var(--sage-50);
+            border-color: var(--sage-500);
+            transform: translateY(-2px);
+        }
+
+        @media (max-width: 768px) {
+            .step-item {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .step-number {
+                width: 50px;
+                height: 50px;
+                font-size: 1.25rem;
+            }
+
+            .content-section {
+                padding: 2rem 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="nav">
+        <div class="nav-container">
+            <div class="nav-content">
+                <div class="nav-logo">
+                    <img src="Images/CYLogo.png" alt="Ease & Breathe" class="nav-logo-image">
+                    <div class="nav-logo-text">
+                        <h1>Ease & Breathe</h1>
+                        <p>Gentle Chair Yoga</p>
+                    </div>
+                </div>
+                <div class="nav-actions">
+                    <a href="meditation-breathing-hub.html" class="back-btn">
+                        <span>←</span>
+                        <span>Back</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="mindfulness-hero">
+        <h1>🧘‍♀️ Mindfulness Meditation</h1>
+        <p>The foundation of all meditation practices. Learn to be present, observe your thoughts without judgment, and cultivate awareness of the present moment.</p>
+    </section>
+
+    <!-- What is Mindfulness Section -->
+    <section class="content-section">
+        <div class="section-header">
+            <h2>What is Mindfulness Meditation?</h2>
+            <p>Mindfulness meditation is the practice of intentionally focusing your attention on the present moment, accepting it without judgment. It's about being fully aware of what's happening right now, both inside and outside of yourself.</p>
+        </div>
+
+        <div class="info-grid">
+            <div class="info-card">
+                <span class="info-card-icon">🎯</span>
+                <h3>Present Moment Awareness</h3>
+                <p>Mindfulness teaches you to anchor your attention in the here and now, rather than dwelling on the past or worrying about the future.</p>
+            </div>
+
+            <div class="info-card">
+                <span class="info-card-icon">👁️</span>
+                <h3>Non-Judgmental Observation</h3>
+                <p>Learn to observe your thoughts, feelings, and sensations without labeling them as good or bad, right or wrong.</p>
+            </div>
+
+            <div class="info-card">
+                <span class="info-card-icon">💚</span>
+                <h3>Compassionate Acceptance</h3>
+                <p>Cultivate a kind, accepting attitude toward yourself and your experiences, even when they're difficult.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Benefits Section -->
+    <section class="content-section" style="background: var(--sage-50); border-radius: 2rem; margin: 2rem auto; max-width: 1200px;">
+        <div class="section-header">
+            <h2>✨ Benefits of Mindfulness Meditation</h2>
+            <p>Regular practice of mindfulness meditation offers numerous physical, mental, and emotional benefits</p>
+        </div>
+
+        <div class="info-grid">
+            <div class="info-card">
+                <span class="info-card-icon">🧠</span>
+                <h3>Mental Health</h3>
+                <ul>
+                    <li>Reduces anxiety and depression</li>
+                    <li>Improves emotional regulation</li>
+                    <li>Enhances self-awareness</li>
+                    <li>Increases mental clarity</li>
+                    <li>Boosts cognitive function</li>
+                </ul>
+            </div>
+
+            <div class="info-card">
+                <span class="info-card-icon">💪</span>
+                <h3>Physical Health</h3>
+                <ul>
+                    <li>Lowers blood pressure</li>
+                    <li>Reduces chronic pain</li>
+                    <li>Improves sleep quality</li>
+                    <li>Strengthens immune system</li>
+                    <li>Enhances energy levels</li>
+                </ul>
+            </div>
+
+            <div class="info-card">
+                <span class="info-card-icon">🤝</span>
+                <h3>Relationships</h3>
+                <ul>
+                    <li>Improves communication skills</li>
+                    <li>Increases empathy and compassion</li>
+                    <li>Reduces reactivity in conflicts</li>
+                    <li>Enhances emotional intelligence</li>
+                    <li>Deepens connection with others</li>
+                </ul>
+            </div>
+
+            <div class="info-card">
+                <span class="info-card-icon">⚡</span>
+                <h3>Daily Life</h3>
+                <ul>
+                    <li>Better stress management</li>
+                    <li>Increased focus and concentration</li>
+                    <li>Enhanced creativity</li>
+                    <li>Greater life satisfaction</li>
+                    <li>Improved decision-making</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Step-by-Step Guide -->
+    <section class="content-section">
+        <div class="section-header">
+            <h2>📖 Step-by-Step Guide</h2>
+            <p>Follow these simple steps to begin your mindfulness meditation practice</p>
+        </div>
+
+        <div class="steps-container">
+            <div class="step-item">
+                <div class="step-number">1</div>
+                <div class="step-content">
+                    <h3>Find Your Space</h3>
+                    <p>Choose a quiet, comfortable place where you won't be disturbed. You can sit on a chair, cushion, or the floor. The key is to find a position where you can be alert yet relaxed. Keep your back straight but not rigid, allowing your spine to be naturally aligned.</p>
+                </div>
+            </div>
+
+            <div class="step-item">
+                <div class="step-number">2</div>
+                <div class="step-content">
+                    <h3>Set Your Intention</h3>
+                    <p>Before you begin, take a moment to set your intention for this practice. Remind yourself why you're meditating - perhaps to find peace, reduce stress, or simply to be present. This intention will help guide your practice and keep you motivated.</p>
+                </div>
+            </div>
+
+            <div class="step-item">
+                <div class="step-number">3</div>
+                <div class="step-content">
+                    <h3>Close Your Eyes Gently</h3>
+                    <p>Softly close your eyes or maintain a soft, downward gaze. This helps reduce visual distractions and allows you to turn your attention inward. If closing your eyes feels uncomfortable, you can keep them slightly open with a soft focus.</p>
+                </div>
+            </div>
+
+            <div class="step-item">
+                <div class="step-number">4</div>
+                <div class="step-content">
+                    <h3>Focus on Your Breath</h3>
+                    <p>Bring your attention to your natural breathing. Notice the sensation of the breath as it enters and leaves your body. You might feel it at your nostrils, in your chest, or in your abdomen. Don't try to control your breath - simply observe it as it is.</p>
+                </div>
+            </div>
+
+            <div class="step-item">
+                <div class="step-number">5</div>
+                <div class="step-content">
+                    <h3>Notice When Your Mind Wanders</h3>
+                    <p>It's completely natural for your mind to wander. When you notice that your attention has drifted to thoughts, plans, or worries, simply acknowledge this without judgment. You might say to yourself, "thinking" or "wandering," and then gently return your focus to your breath.</p>
+                </div>
+            </div>
+
+            <div class="step-item">
+                <div class="step-number">6</div>
+                <div class="step-content">
+                    <h3>Return to the Breath</h3>
+                    <p>Each time you notice your mind has wandered, gently guide your attention back to your breath. This act of noticing and returning is the heart of mindfulness practice. Don't be discouraged by how often your mind wanders - this is the practice itself.</p>
+                </div>
+            </div>
+
+            <div class="step-item">
+                <div class="step-number">7</div>
+                <div class="step-content">
+                    <h3>Practice Regularly</h3>
+                    <p>Start with just 5-10 minutes daily and gradually increase to 20-30 minutes as you become more comfortable. Consistency is more important than duration. Even a few minutes of daily practice can bring significant benefits over time.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Techniques Section -->
+    <section class="content-section" style="background: var(--sage-50); border-radius: 2rem; margin: 2rem auto; max-width: 1200px;">
+        <div class="section-header">
+            <h2>🎯 Core Mindfulness Techniques</h2>
+            <p>Explore different approaches to mindfulness meditation</p>
+        </div>
+
+        <div class="techniques-grid">
+            <div class="technique-card">
+                <h4>🫁 Breath Awareness</h4>
+                <p>Focus your attention on the natural rhythm of your breath. Notice the inhale, the exhale, and the brief pause between them. This is the most fundamental mindfulness practice.</p>
+            </div>
+
+            <div class="technique-card">
+                <h4>👁️ Body Scan</h4>
+                <p>Systematically bring awareness to each part of your body, from your toes to the top of your head. Notice sensations, tension, or areas of relaxation without trying to change anything.</p>
+            </div>
+
+            <div class="technique-card">
+                <h4>🧠 Thought Observation</h4>
+                <p>Watch your thoughts come and go like clouds in the sky. Notice them without getting caught up in their content. See them as mental events rather than absolute truths.</p>
+            </div>
+
+            <div class="technique-card">
+                <h4>👂 Sound Meditation</h4>
+                <p>Focus your attention on sounds around you - both near and far. Notice each sound as it arises and passes away, without labeling or judging them.</p>
+            </div>
+
+            <div class="technique-card">
+                <h4>💝 Loving-Kindness</h4>
+                <p>Cultivate feelings of love and compassion by silently repeating phrases like "May I be happy, may I be peaceful, may I be free from suffering" and extending these wishes to others.</p>
+            </div>
+
+            <div class="technique-card">
+                <h4>🚶 Walking Meditation</h4>
+                <p>Practice mindfulness while walking slowly and deliberately. Pay attention to the sensation of your feet touching the ground, the movement of your body, and your surroundings.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tips for Success -->
+    <section class="content-section">
+        <div class="section-header">
+            <h2>💡 Tips for a Successful Practice</h2>
+            <p>Helpful guidance to enhance your mindfulness meditation journey</p>
+        </div>
+
+        <div class="tips-container">
+            <div class="tips-grid">
+                <div class="tip-item">
+                    <h4>⏰ Consistency Over Duration</h4>
+                    <p>It's better to practice 5 minutes daily than 30 minutes once a week. Regular practice builds the habit and deepens your experience.</p>
+                </div>
+
+                <div class="tip-item">
+                    <h4>🌅 Best Time to Practice</h4>
+                    <p>Morning meditation can set a positive tone for your day, while evening practice helps you unwind. Find what works best for your schedule.</p>
+                </div>
+
+                <div class="tip-item">
+                    <h4>🪑 Comfort is Key</h4>
+                    <p>Use cushions, blankets, or a meditation chair to support your posture. Comfort helps you maintain focus without physical distractions.</p>
+                </div>
+
+                <div class="tip-item">
+                    <h4>📱 Minimize Distractions</h4>
+                    <p>Turn off notifications, put your phone away, and let others know you're meditating. Create a dedicated space for your practice.</p>
+                </div>
+
+                <div class="tip-item">
+                    <h4>🎯 Start Small</h4>
+                    <p>Begin with just 5 minutes and gradually increase. Don't push yourself too hard - meditation should feel supportive, not stressful.</p>
+                </div>
+
+                <div class="tip-item">
+                    <h4>💚 Be Kind to Yourself</h4>
+                    <p>There's no such thing as a "bad" meditation. Every session is valuable, even when your mind is busy. Treat yourself with compassion.</p>
+                </div>
+
+                <div class="tip-item">
+                    <h4>📝 Track Your Progress</h4>
+                    <p>Keep a simple journal noting how you feel before and after practice. This helps you notice the benefits over time.</p>
+                </div>
+
+                <div class="tip-item">
+                    <h4>🌱 Be Patient</h4>
+                    <p>Mindfulness is a skill that develops gradually. Trust the process and be patient with yourself as you learn and grow.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Common Challenges -->
+    <section class="content-section">
+        <div class="section-header">
+            <h2>🤔 Common Challenges & Solutions</h2>
+            <p>Every meditator faces challenges - here's how to work with them</p>
+        </div>
+
+        <div class="challenges-container">
+            <div class="challenge-item">
+                <h4>💭 "My mind won't stop thinking"</h4>
+                <p><strong>Solution:</strong> This is completely normal! The goal isn't to stop thinking, but to notice when you're thinking and gently return to your breath. Each time you notice and return, you're strengthening your mindfulness muscle. The mind is like a puppy - it wanders, and your job is to gently bring it back.</p>
+            </div>
+
+            <div class="challenge-item">
+                <h4>😴 "I keep falling asleep"</h4>
+                <p><strong>Solution:</strong> If you're falling asleep, you might be too relaxed or practicing when you're tired. Try meditating when you're more alert, sit up straighter, or open your eyes slightly. You can also try walking meditation or practice in a cooler room.</p>
+            </div>
+
+            <div class="challenge-item">
+                <h4>🦵 "I can't sit still"</h4>
+                <p><strong>Solution:</strong> Physical discomfort is common, especially when starting. Make small adjustments to find comfort. You can also try shorter sessions, use better cushions, or practice walking meditation. Remember, you can meditate in any position - even lying down if needed.</p>
+            </div>
+
+            <div class="challenge-item">
+                <h4>⏰ "I don't have time"</h4>
+                <p><strong>Solution:</strong> Even 2-3 minutes counts! You can practice mindfulness during daily activities - while brushing your teeth, walking, or eating. Formal sitting meditation can be as short as 5 minutes. Start small and build gradually.</p>
+            </div>
+
+            <div class="challenge-item">
+                <h4>😟 "I'm not doing it right"</h4>
+                <p><strong>Solution:</strong> There's no "right" way to meditate. If you're noticing your breath and returning when your mind wanders, you're doing it correctly. Let go of perfectionism and trust the process. Every meditation session is valuable.</p>
+            </div>
+
+            <div class="challenge-item">
+                <h4>😰 "Uncomfortable emotions arise"</h4>
+                <p><strong>Solution:</strong> Meditation can bring up difficult feelings. This is actually a sign of progress - you're becoming more aware. Treat these emotions with kindness and curiosity. If they feel overwhelming, consider working with a meditation teacher or therapist.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Practice Now Section -->
+    <section class="content-section">
+        <div class="practice-section">
+            <h3>Ready to Begin?</h3>
+            <p>Start your mindfulness meditation practice today. Even just 5 minutes can make a difference in your day.</p>
+            <a href="guided-meditation.html" class="practice-btn">
+                <span>🧘 Start Guided Practice</span>
+            </a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Ease & Breathe</h3>
+                <p>Making wellness accessible to everyone through gentle chair yoga and mindful practices.</p>
+            </div>
+            <div class="footer-section">
+                <h4>Quick Links</h4>
+                <a href="index.html">Home</a>
+                <a href="wellness-hub.html">Wellness Hub</a>
+                <a href="meditation-breathing-hub.html">Meditation Hub</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Ease & Breathe. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
+

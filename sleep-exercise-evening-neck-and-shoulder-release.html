@@ -1,0 +1,801 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Evening Neck & Shoulder Release | Ease & Breathe Sleep & Relaxation</title>
+    
+    <style>
+        /* CSS Custom Properties */
+        :root {
+            --night-blue: #1e3a8a;
+            --deep-purple: #581c87;
+            --soft-indigo: #6366f1;
+            --gentle-lavender: #a78bfa;
+            --moon-silver: #e2e8f0;
+            --star-gold: #fbbf24;
+            --dream-pink: #ec4899;
+            --gray-50: #fafafa;
+            --gray-600: #525252;
+            --gray-700: #404040;
+            --gray-800: #262626;
+            --font-primary: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            --font-secondary: 'Poppins', sans-serif;
+            --container-max-width: 1000px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-primary);
+            line-height: 1.6;
+            color: var(--gray-700);
+            background: linear-gradient(135deg, 
+                #0f172a 0%, 
+                #1e293b 25%, 
+                #334155 50%, 
+                #475569 75%, 
+                #64748b 100%);
+            min-height: 100vh;
+            animation: nightBreathing 12s ease-in-out infinite;
+        }
+
+        @keyframes nightBreathing {
+            0%, 100% { filter: brightness(1); }
+            50% { filter: brightness(1.1); }
+        }
+
+        /* Navigation */
+        .nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(15, 23, 42, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--gentle-lavender);
+            z-index: 1000;
+            padding: 1rem 0;
+        }
+
+        .nav-container {
+            max-width: var(--container-max-width);
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .nav-logo h1 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--moon-silver);
+            font-family: var(--font-secondary);
+        }
+
+        .nav-logo p {
+            font-size: 0.9rem;
+            color: var(--gentle-lavender);
+        }
+
+        .nav-actions {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .nav-btn {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.75rem 1.5rem;
+            background: var(--soft-indigo);
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            font-family: inherit;
+        }
+
+        .nav-btn:hover {
+            background: var(--deep-purple);
+            transform: translateY(-2px);
+        }
+
+        .nav-btn.secondary {
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--moon-silver);
+        }
+
+        /* Main Content */
+        .main-content {
+            max-width: var(--container-max-width);
+            margin: 0 auto;
+            padding: 6rem 2rem 4rem;
+        }
+
+        /* Exercise Header */
+        .exercise-header {
+            text-align: center;
+            margin-bottom: 3rem;
+            padding: 3rem 2rem;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 2rem;
+            border: 2px solid var(--gentle-lavender);
+            position: relative;
+            overflow: hidden;
+            backdrop-filter: blur(10px);
+        }
+
+        .moon-animation {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            width: 60px;
+            height: 60px;
+            background: var(--moon-silver);
+            border-radius: 50%;
+            animation: moonGlow 6s ease-in-out infinite;
+            box-shadow: 0 0 20px rgba(226, 232, 240, 0.6);
+        }
+
+        .moon-animation::before {
+            content: '';
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            width: 8px;
+            height: 8px;
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 50%;
+        }
+
+        @keyframes moonGlow {
+            0%, 100% { 
+                transform: scale(1); 
+                box-shadow: 0 0 20px rgba(226, 232, 240, 0.6);
+            }
+            50% { 
+                transform: scale(1.1); 
+                box-shadow: 0 0 40px rgba(226, 232, 240, 0.8);
+            }
+        }
+
+        .exercise-title {
+            font-size: clamp(2.5rem, 5vw, 3.5rem);
+            font-weight: 800;
+            color: var(--moon-silver);
+            margin-bottom: 1rem;
+            font-family: var(--font-secondary);
+            position: relative;
+            z-index: 2;
+        }
+
+        .exercise-subtitle {
+            font-size: 1.25rem;
+            color: var(--gentle-lavender);
+            max-width: 600px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Neck & Shoulder Visualization */
+        .neck-shoulder-visual {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 3rem 2rem;
+            border-radius: 2rem;
+            margin: 3rem 0;
+            text-align: center;
+            box-shadow: 0 8px 30px rgba(30, 58, 138, 0.3);
+            border: 2px solid var(--gentle-lavender);
+            backdrop-filter: blur(10px);
+        }
+
+        .body-figure {
+            width: 200px;
+            height: 300px;
+            margin: 2rem auto;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .body-outline {
+            width: 80px;
+            height: 250px;
+            border: 3px solid var(--moon-silver);
+            border-radius: 40px;
+            position: relative;
+            transition: all 2s ease;
+        }
+
+        .neck-area {
+            position: absolute;
+            top: 25px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 40px;
+            border: 2px solid var(--gentle-lavender);
+            border-radius: 20px;
+            transition: all 1s ease;
+        }
+
+        .shoulder-area {
+            position: absolute;
+            top: 65px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 30px;
+            border: 2px solid var(--gentle-lavender);
+            border-radius: 15px;
+            transition: all 1s ease;
+        }
+
+        .neck-area.active {
+            border-color: var(--star-gold);
+            background: rgba(251, 191, 36, 0.2);
+            box-shadow: 0 0 15px rgba(251, 191, 36, 0.6);
+            animation: areaGlow 2s ease-in-out infinite;
+        }
+
+        .shoulder-area.active {
+            border-color: var(--dream-pink);
+            background: rgba(236, 72, 153, 0.2);
+            box-shadow: 0 0 15px rgba(236, 72, 153, 0.6);
+            animation: areaGlow 2s ease-in-out infinite;
+        }
+
+        @keyframes areaGlow {
+            0%, 100% { transform: translateX(-50%) scale(1); }
+            50% { transform: translateX(-50%) scale(1.1); }
+        }
+
+        .breathing-circle {
+            width: 180px;
+            height: 180px;
+            border: 3px solid var(--gentle-lavender);
+            border-radius: 50%;
+            margin: 2rem auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: var(--moon-silver);
+            transition: all 4s ease;
+            position: relative;
+            font-weight: 700;
+            text-align: center;
+            line-height: 1.2;
+        }
+
+        .breathing-circle.inhale {
+            transform: scale(1.3);
+            border-color: var(--star-gold);
+            background: rgba(251, 191, 36, 0.1);
+        }
+
+        .breathing-circle.exhale {
+            transform: scale(0.8);
+            border-color: var(--dream-pink);
+            background: rgba(236, 72, 153, 0.1);
+        }
+
+        /* Stretch Phases */
+        .stretch-phases {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .stretch-phase {
+            padding: 1.5rem;
+            background: rgba(255, 255, 255, 0.05);
+            border: 2px solid transparent;
+            border-radius: 1rem;
+            text-align: center;
+            transition: all 0.5s ease;
+            cursor: pointer;
+        }
+
+        .stretch-phase:hover {
+            background: rgba(255, 255, 255, 0.1);
+            transform: translateY(-3px);
+        }
+
+        .stretch-phase.active {
+            border-color: var(--star-gold);
+            background: rgba(251, 191, 36, 0.1);
+            transform: scale(1.05);
+            box-shadow: 0 4px 20px rgba(251, 191, 36, 0.3);
+        }
+
+        .phase-icon {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .phase-name {
+            font-weight: 600;
+            color: var(--moon-silver);
+            font-size: 1rem;
+        }
+
+        /* Exercise Content */
+        .exercise-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .exercise-instructions {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 2.5rem;
+            border-radius: 1.5rem;
+            box-shadow: 0 4px 20px rgba(30, 58, 138, 0.2);
+            border: 2px solid var(--gentle-lavender);
+            backdrop-filter: blur(10px);
+        }
+
+        .exercise-timer {
+            background: linear-gradient(135deg, var(--deep-purple), var(--night-blue));
+            color: white;
+            padding: 2.5rem;
+            border-radius: 1.5rem;
+            text-align: center;
+            box-shadow: 0 4px 20px rgba(88, 28, 135, 0.3);
+        }
+
+        .section-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--moon-silver);
+            margin-bottom: 1.5rem;
+            font-family: var(--font-secondary);
+        }
+
+        .timer-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            font-family: var(--font-secondary);
+        }
+
+        .instruction-list {
+            list-style: none;
+            counter-reset: step-counter;
+            margin-bottom: 2rem;
+        }
+
+        .instruction-list li {
+            margin-bottom: 1rem;
+            padding: 1rem;
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 0.75rem;
+            border-left: 4px solid var(--gentle-lavender);
+            position: relative;
+            counter-increment: step-counter;
+            color: white;
+            font-weight: 500;
+        }
+
+        .instruction-list li::before {
+            content: counter(step-counter);
+            position: absolute;
+            left: -15px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: var(--gentle-lavender);
+            color: var(--night-blue);
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        /* Timer Display */
+        .timer-display {
+            font-size: 4rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            font-family: var(--font-secondary);
+        }
+
+        .timer-controls {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            margin-bottom: 2rem;
+        }
+
+        .timer-btn {
+            padding: 1rem 2rem;
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            border: none;
+            border-radius: 0.75rem;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: inherit;
+        }
+
+        .timer-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateY(-2px);
+        }
+
+        .timer-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .timer-status {
+            font-size: 1.1rem;
+            margin-bottom: 1rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .exercise-content {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .timer-controls {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .timer-display {
+                font-size: 3rem;
+            }
+
+            .stretch-phases {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 4px;
+            overflow: hidden;
+            margin-bottom: 1rem;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: var(--star-gold);
+            width: 0%;
+            transition: width 1s linear;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="nav">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <h1>🌙 Evening Neck & Shoulder Release</h1>
+                <p>Sleep & Relaxation Exercise</p>
+            </div>
+            <div class="nav-actions">
+                <button onclick="history.back()" class="nav-btn secondary">← Back</button>
+                <a href="index.html" class="nav-btn">🏠 Return Home</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Exercise Header -->
+        <section class="exercise-header">
+            <div class="moon-animation"></div>
+            <h1 class="exercise-title">🌙 Evening Neck & Shoulder Release</h1>
+            <p class="exercise-subtitle">
+                Gentle stretches and mindful movements to release tension from your neck and shoulders, preparing your body for deep, restful sleep.
+            </p>
+        </section>
+
+        <!-- Neck & Shoulder Visualization -->
+        <section class="neck-shoulder-visual">
+            <h2 class="section-title">🧘‍♀️ Neck & Shoulder Focus Areas</h2>
+            <div class="body-figure" id="bodyFigure">
+                <div class="body-outline">
+                    <div class="neck-area" id="neckArea"></div>
+                    <div class="shoulder-area" id="shoulderArea"></div>
+                </div>
+            </div>
+            
+            <div class="breathing-circle" id="breathingCircle">
+                <span id="breathText">Ready to Stretch<br>🌙</span>
+            </div>
+            
+            <div class="stretch-phases">
+                <div class="stretch-phase" id="phase1">
+                    <div class="phase-icon">🔄</div>
+                    <div class="phase-name">Neck Rolls</div>
+                </div>
+                <div class="stretch-phase" id="phase2">
+                    <div class="phase-icon">🔄</div>
+                    <div class="phase-name">Shoulder Rolls</div>
+                </div>
+                <div class="stretch-phase" id="phase3">
+                    <div class="phase-icon">🔄</div>
+                    <div class="phase-name">Combined Rolls</div>
+                </div>
+                <div class="stretch-phase" id="phase4">
+                    <div class="phase-icon">🔄</div>
+                    <div class="phase-name">Deep Rolls</div>
+                </div>
+                <div class="stretch-phase" id="phase5">
+                    <div class="phase-icon">🔄</div>
+                    <div class="phase-name">Slow Rolls</div>
+                </div>
+                <div class="stretch-phase" id="phase6">
+                    <div class="phase-icon">😴</div>
+                    <div class="phase-name">Relaxation</div>
+                </div>
+            </div>
+            
+            <p style="color: white; margin-top: 1.5rem; font-size: 1.2rem; font-weight: 700; text-align: center; background: rgba(255, 255, 255, 0.1); padding: 1rem; border-radius: 1rem; border: 2px solid var(--star-gold);">
+                <strong style="color: var(--star-gold);">Current Focus:</strong> <span id="currentFocus" style="color: white;">Preparing for gentle stretches...</span>
+            </p>
+        </section>
+
+        <!-- Exercise Content -->
+        <div class="exercise-content">
+            <!-- Instructions -->
+            <div class="exercise-instructions">
+                <h2 class="section-title">🌙 Stretch Technique</h2>
+                <ol class="instruction-list">
+                    <li>Sit comfortably with your back straight and shoulders relaxed.</li>
+                    <li>Gently roll your head in slow circles - 3 times clockwise, then counterclockwise.</li>
+                    <li>Roll your shoulders forward in circles - 5 times, then backward 5 times.</li>
+                    <li>Combine neck and shoulder rolls together in a flowing motion.</li>
+                    <li>Take deeper, slower rolls feeling the tension release with each movement.</li>
+                    <li>Slow down the rolls even more, focusing on the gentle release.</li>
+                    <li>Finish with a final relaxation breath and feel the tension melt away.</li>
+                </ol>
+
+                <div style="background: rgba(255, 255, 255, 0.15); padding: 1.5rem; border-radius: 1rem; border-left: 4px solid var(--gentle-lavender); color: white; font-weight: 500;">
+                    <strong style="color: var(--star-gold);">🌙 Sleep Tip:</strong> Move slowly and mindfully. Never force a stretch - gentle movement is more effective for relaxation.
+                </div>
+            </div>
+
+            <!-- Timer -->
+            <div class="exercise-timer">
+                <h2 class="timer-title">⏱️ Stretch Timer</h2>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+                <div class="timer-display" id="timerDisplay">06:00</div>
+                <div class="timer-status" id="timerStatus">Ready for gentle neck and shoulder release...</div>
+                <div class="timer-controls">
+                    <button class="timer-btn" id="startBtn" onclick="startStretching()">🌙 Begin Stretching</button>
+                    <button class="timer-btn" id="pauseBtn" onclick="pauseTimer()" disabled>⏸️ Pause</button>
+                    <button class="timer-btn" id="resetBtn" onclick="resetTimer()">🔄 Reset</button>
+                </div>
+                <p style="font-size: 0.9rem; opacity: 0.9;">Recommended: 6 minutes for complete release</p>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        let timerInterval;
+        let breathingInterval;
+        let stretchInterval;
+        let timeRemaining = 360; // 6 minutes
+        let totalTime = 360;
+        let isPaused = false;
+        let isStretching = false;
+        let currentPhase = 0;
+        let isInhaling = true;
+
+        const stretchPhases = [
+            { id: 'phase1', name: 'Neck Rolls', duration: 60000, area: 'neck' },
+            { id: 'phase2', name: 'Shoulder Rolls', duration: 60000, area: 'shoulder' },
+            { id: 'phase3', name: 'Combined Rolls', duration: 60000, area: 'both' },
+            { id: 'phase4', name: 'Deep Rolls', duration: 60000, area: 'both' },
+            { id: 'phase5', name: 'Slow Rolls', duration: 60000, area: 'both' },
+            { id: 'phase6', name: 'Relaxation', duration: 60000, area: 'both' }
+        ];
+
+        const timerDisplay = document.getElementById('timerDisplay');
+        const timerStatus = document.getElementById('timerStatus');
+        const startBtn = document.getElementById('startBtn');
+        const pauseBtn = document.getElementById('pauseBtn');
+        const resetBtn = document.getElementById('resetBtn');
+        const progressFill = document.getElementById('progressFill');
+        const breathingCircle = document.getElementById('breathingCircle');
+        const breathText = document.getElementById('breathText');
+        const currentFocus = document.getElementById('currentFocus');
+        const neckArea = document.getElementById('neckArea');
+        const shoulderArea = document.getElementById('shoulderArea');
+
+        function formatTime(seconds) {
+            const mins = Math.floor(seconds / 60);
+            const secs = seconds % 60;
+            return `${mins}:${secs.toString().padStart(2, '0')}`;
+        }
+
+        function updateDisplay() {
+            timerDisplay.textContent = formatTime(timeRemaining);
+            const progress = ((totalTime - timeRemaining) / totalTime) * 100;
+            progressFill.style.width = `${progress}%`;
+        }
+
+        function updateStretchPhase(phaseIndex) {
+            // Clear all active phases
+            document.querySelectorAll('.stretch-phase').forEach(phase => {
+                phase.classList.remove('active');
+            });
+            
+            neckArea.classList.remove('active');
+            shoulderArea.classList.remove('active');
+            
+            // Activate current phase
+            const currentPhaseElement = document.getElementById(`phase${phaseIndex + 1}`);
+            if (currentPhaseElement) {
+                currentPhaseElement.classList.add('active');
+            }
+            
+            const stretchPhase = stretchPhases[phaseIndex];
+            if (stretchPhase) {
+                currentFocus.textContent = `Stretching: ${stretchPhase.name}`;
+                timerStatus.textContent = `Focus on ${stretchPhase.name.toLowerCase()}...`;
+                
+                // Highlight the appropriate body area
+                if (stretchPhase.area === 'neck') {
+                    neckArea.classList.add('active');
+                } else if (stretchPhase.area === 'shoulder') {
+                    shoulderArea.classList.add('active');
+                } else if (stretchPhase.area === 'both') {
+                    neckArea.classList.add('active');
+                    shoulderArea.classList.add('active');
+                }
+            }
+        }
+
+        function startBreathing() {
+            breathingInterval = setInterval(() => {
+                if (isStretching) {
+                    if (isInhaling) {
+                        breathingCircle.classList.add('inhale');
+                        breathingCircle.classList.remove('exhale');
+                        breathText.textContent = 'INHALE 🌬️';
+                        breathingCircle.style.color = '#fbbf24';
+                    } else {
+                        breathingCircle.classList.add('exhale');
+                        breathingCircle.classList.remove('inhale');
+                        breathText.textContent = 'EXHALE 😌';
+                        breathingCircle.style.color = '#ec4899';
+                    }
+                    isInhaling = !isInhaling;
+                }
+            }, 4000); // 4 second breathing cycle
+        }
+
+        function startStretching() {
+            if (!isPaused) {
+                timerStatus.textContent = "Beginning your neck and shoulder release... 🌙";
+                isStretching = true;
+                currentPhase = 0;
+                startStretchSequence();
+                startBreathing();
+            } else {
+                timerStatus.textContent = "Stretching resumed... 😌";
+                isPaused = false;
+                isStretching = true;
+            }
+
+            startBtn.disabled = true;
+            pauseBtn.disabled = false;
+
+            timerInterval = setInterval(() => {
+                timeRemaining--;
+                updateDisplay();
+
+                if (timeRemaining <= 0) {
+                    completeExercise();
+                }
+            }, 1000);
+        }
+
+        function startStretchSequence() {
+            if (!isStretching) return;
+            
+            updateStretchPhase(currentPhase);
+            
+            setTimeout(() => {
+                if (isStretching) {
+                    currentPhase = (currentPhase + 1) % stretchPhases.length;
+                    if (currentPhase === 0) {
+                        timerStatus.textContent = "Complete stretch cycle - feeling deeply relaxed... 🌙";
+                    }
+                    startStretchSequence();
+                }
+            }, stretchPhases[currentPhase].duration);
+        }
+
+        function pauseTimer() {
+            clearInterval(timerInterval);
+            clearInterval(breathingInterval);
+            isPaused = true;
+            isStretching = false;
+            timerStatus.textContent = "Paused - Stay in this relaxed state... 😌";
+            breathText.textContent = "Paused\n🌙";
+            breathingCircle.classList.remove('inhale', 'exhale');
+            breathingCircle.style.color = 'var(--moon-silver)';
+            startBtn.disabled = false;
+            pauseBtn.disabled = true;
+        }
+
+        function resetTimer() {
+            clearInterval(timerInterval);
+            clearInterval(breathingInterval);
+            timeRemaining = totalTime;
+            isPaused = false;
+            isStretching = false;
+            currentPhase = 0;
+            timerStatus.textContent = "Ready for gentle neck and shoulder release...";
+            currentFocus.textContent = "Preparing for gentle stretches...";
+            breathText.textContent = "Ready to Stretch\n🌙";
+            breathingCircle.classList.remove('inhale', 'exhale');
+            breathingCircle.style.color = 'var(--moon-silver)';
+            
+            // Clear all active phases
+            document.querySelectorAll('.stretch-phase').forEach(phase => {
+                phase.classList.remove('active');
+            });
+            
+            neckArea.classList.remove('active');
+            shoulderArea.classList.remove('active');
+            
+            startBtn.disabled = false;
+            pauseBtn.disabled = true;
+            updateDisplay();
+        }
+
+        function completeExercise() {
+            clearInterval(timerInterval);
+            clearInterval(breathingInterval);
+            isStretching = false;
+            timerStatus.textContent = "🌙 Perfect... Your neck and shoulders are now relaxed and ready for peaceful sleep...";
+            currentFocus.textContent = "Complete release achieved";
+            breathText.textContent = "Deep Sleep\n😴";
+            breathingCircle.style.color = 'var(--star-gold)';
+            startBtn.disabled = true;
+            pauseBtn.disabled = true;
+            
+            // Gentle completion effect
+            document.body.style.background = "linear-gradient(135deg, #0f172a, #1e293b)";
+            setTimeout(() => {
+                document.body.style.background = "linear-gradient(135deg, #0f172a 0%, #1e293b 25%, #334155 50%, #475569 75%, #64748b 100%)";
+            }, 3000);
+        }
+
+        // Initialize display
+        updateDisplay();
+    </script>
+</body>
+</html> 

@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Progressive Relaxation Breathing - Deep Relaxation Technique | Ease & Breathe</title>
+    <link rel="stylesheet" href="app/globals.css">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        body {
+            background: linear-gradient(135deg, var(--sage-50) 0%, var(--lavender-50) 100%);
+            min-height: 100vh;
+        }
+
+        /* Main Content */
+        .main-content {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 6rem 2rem 4rem;
+        }
+
+        /* Header */
+        .exercise-header {
+            text-align: center;
+            margin-bottom: 3rem;
+            padding: 3rem 2rem;
+            background: linear-gradient(135deg, 
+                rgba(168, 85, 247, 0.1) 0%,
+                rgba(147, 51, 234, 0.1) 50%,
+                rgba(126, 34, 206, 0.1) 100%);
+            border-radius: 2rem;
+        }
+
+        .exercise-type-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #a855f7, #9333ea);
+            color: white;
+            padding: 0.5rem 1.5rem;
+            border-radius: 2rem;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .exercise-title {
+            font-size: clamp(2.5rem, 5vw, 3.5rem);
+            font-weight: 800;
+            color: var(--gray-800);
+            margin-bottom: 1rem;
+            font-family: var(--font-secondary);
+        }
+
+        .exercise-subtitle {
+            font-size: 1.25rem;
+            color: var(--gray-600);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Breathing Guide Section */
+        .breathing-guide {
+            background: white;
+            border-radius: 1.5rem;
+            padding: 3rem;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        .breathing-circle-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 3rem 0;
+            min-height: 350px;
+        }
+
+        .breathing-circle {
+            width: 250px;
+            height: 250px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #a855f7, #9333ea);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            box-shadow: 0 15px 50px rgba(168, 85, 247, 0.3);
+            transition: all 1s ease-in-out;
+            position: relative;
+        }
+
+        .breathing-circle.inhale {
+            transform: scale(1.3);
+            background: linear-gradient(135deg, #c084fc, #a855f7);
+            box-shadow: 0 20px 60px rgba(168, 85, 247, 0.4);
+        }
+
+        .breathing-circle.exhale {
+            transform: scale(1);
+            background: linear-gradient(135deg, #9333ea, #7e22ce);
+            box-shadow: 0 10px 40px rgba(168, 85, 247, 0.25);
+        }
+
+        .breathing-text {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            font-family: var(--font-secondary);
+        }
+
+        .breathing-count {
+            font-size: 3rem;
+            font-weight: 800;
+            font-family: var(--font-secondary);
+        }
+
+        .breathing-phase {
+            font-size: 0.75rem;
+            opacity: 0.9;
+            margin-top: 0.5rem;
+            padding: 0 1rem;
+            text-align: center;
+        }
+
+        /* Current Focus */
+        .current-focus {
+            background: linear-gradient(135deg, rgba(168, 85, 247, 0.1), rgba(147, 51, 234, 0.1));
+            border-radius: 1rem;
+            padding: 2rem;
+            margin: 2rem 0;
+            text-align: center;
+            display: none;
+        }
+
+        .current-focus.active {
+            display: block;
+        }
+
+        .current-focus h3 {
+            font-size: 1.5rem;
+            color: #a855f7;
+            margin-bottom: 1rem;
+            font-family: var(--font-secondary);
+        }
+
+        .current-focus p {
+            font-size: 1.1rem;
+            color: var(--gray-700);
+            line-height: 1.8;
+            margin: 0;
+        }
+
+        /* Controls */
+        .controls-section {
+            background: white;
+            border-radius: 1.5rem;
+            padding: 2.5rem;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        .control-btn {
+            padding: 1rem 2.5rem;
+            border: none;
+            border-radius: 1rem;
+            font-weight: 600;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: inherit;
+            background: linear-gradient(135deg, #a855f7, #9333ea);
+            color: white;
+            box-shadow: 0 4px 15px rgba(168, 85, 247, 0.3);
+            margin: 0.5rem;
+        }
+
+        .control-btn:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(168, 85, 247, 0.4);
+        }
+
+        .control-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .control-btn.secondary {
+            background: var(--gray-100);
+            color: var(--gray-700);
+            box-shadow: none;
+        }
+
+        .control-btn.secondary:hover:not(:disabled) {
+            background: var(--gray-200);
+        }
+
+        /* Instructions */
+        .instructions-section {
+            background: white;
+            border-radius: 1.5rem;
+            padding: 2.5rem;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            margin-bottom: 2rem;
+        }
+
+        .instructions-section h2 {
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: var(--gray-800);
+            margin-bottom: 1.5rem;
+            font-family: var(--font-secondary);
+        }
+
+        .instruction-item {
+            margin-bottom: 1.5rem;
+            padding: 1.5rem;
+            background: linear-gradient(135deg, rgba(168, 85, 247, 0.05), rgba(147, 51, 234, 0.05));
+            border-radius: 1rem;
+            border-left: 4px solid #a855f7;
+        }
+
+        .instruction-item h3 {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--gray-800);
+            margin-bottom: 0.75rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .instruction-item p {
+            color: var(--gray-700);
+            line-height: 1.8;
+            margin: 0;
+        }
+
+        .instruction-icon {
+            font-size: 1.5rem;
+        }
+
+        /* Muscle Groups */
+        .muscle-groups-section {
+            background: white;
+            border-radius: 1.5rem;
+            padding: 2.5rem;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            margin-bottom: 2rem;
+        }
+
+        .muscle-groups-section h2 {
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: var(--gray-800);
+            margin-bottom: 1.5rem;
+            font-family: var(--font-secondary);
+            text-align: center;
+        }
+
+        .muscle-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .muscle-card {
+            padding: 1.25rem;
+            background: linear-gradient(135deg, rgba(168, 85, 247, 0.05), rgba(147, 51, 234, 0.05));
+            border-radius: 1rem;
+            border-left: 3px solid #a855f7;
+            transition: all 0.3s ease;
+        }
+
+        .muscle-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(168, 85, 247, 0.2);
+        }
+
+        .muscle-card h4 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--gray-800);
+            margin-bottom: 0.5rem;
+        }
+
+        .muscle-card p {
+            font-size: 0.9rem;
+            color: var(--gray-600);
+            line-height: 1.6;
+            margin: 0;
+        }
+
+        /* Benefits */
+        .benefits-section {
+            background: white;
+            border-radius: 1.5rem;
+            padding: 2.5rem;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .benefits-section h2 {
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: var(--gray-800);
+            margin-bottom: 1.5rem;
+            font-family: var(--font-secondary);
+        }
+
+        .benefits-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .benefits-list li {
+            padding: 1rem;
+            margin-bottom: 0.75rem;
+            background: linear-gradient(135deg, rgba(168, 85, 247, 0.05), rgba(147, 51, 234, 0.05));
+            border-radius: 0.75rem;
+            border-left: 4px solid #a855f7;
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+        }
+
+        .benefits-list li::before {
+            content: '✓';
+            font-size: 1.5rem;
+            color: #a855f7;
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+
+        /* Back Button */
+        .back-home-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.75rem 1.5rem;
+            background: linear-gradient(135deg, var(--sage-500), var(--sage-600));
+            color: white;
+            text-decoration: none;
+            border-radius: 1.25rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(34, 197, 94, 0.3);
+            font-size: 1rem;
+            border: 2px solid transparent;
+        }
+
+        .back-home-btn:hover {
+            background: linear-gradient(135deg, var(--sage-600), var(--sage-700));
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(34, 197, 94, 0.4);
+            border-color: var(--sage-400);
+        }
+
+        @media (max-width: 768px) {
+            .breathing-circle {
+                width: 200px;
+                height: 200px;
+            }
+
+            .breathing-count {
+                font-size: 2.5rem;
+            }
+
+            .main-content {
+                padding: 5rem 1rem 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="nav">
+        <div class="nav-container">
+            <div class="nav-content">
+                <div class="nav-logo">
+                    <img src="Images/CYLogo.png" alt="Ease & Breathe" class="nav-logo-image">
+                    <div class="nav-logo-text">
+                        <h1>Ease & Breathe</h1>
+                        <p>Gentle Chair Yoga</p>
+                    </div>
+                </div>
+                <div class="nav-actions">
+                    <a href="meditation-breathing-hub.html" class="back-home-btn">
+                        <span>←</span>
+                        <span>Back</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Header -->
+        <div class="exercise-header">
+            <div class="exercise-type-badge">😌 Progressive Relaxation</div>
+            <h1 class="exercise-title">Deep Muscle Relaxation</h1>
+            <p class="exercise-subtitle">Combine deep breathing with progressive muscle tension and release for complete physical and mental relaxation.</p>
+        </div>
+
+        <!-- Breathing Guide -->
+        <section class="breathing-guide">
+            <h2 style="font-size: 1.75rem; font-weight: 700; color: var(--gray-800); margin-bottom: 2rem; font-family: var(--font-secondary);">🫁 Follow the Breathing</h2>
+            
+            <div class="breathing-circle-container">
+                <div class="breathing-circle" id="breathingCircle">
+                    <div class="breathing-text" id="breathingText">Breathe</div>
+                    <div class="breathing-count" id="breathingCount">4</div>
+                    <div class="breathing-phase" id="breathingPhase">Ready</div>
+                </div>
+            </div>
+
+            <!-- Current Focus -->
+            <div class="current-focus" id="currentFocus">
+                <h3 id="focusTitle">Current Focus</h3>
+                <p id="focusText">Beginning practice...</p>
+            </div>
+
+            <div class="controls-section">
+                <button class="control-btn" id="startBtn" onclick="startProgressiveRelaxation()">😌 Start Practice</button>
+                <button class="control-btn secondary" id="pauseBtn" onclick="pausePractice()" disabled>⏸️ Pause</button>
+                <button class="control-btn secondary" id="stopBtn" onclick="stopPractice()">🔄 Stop</button>
+            </div>
+            <p style="font-size: 0.9rem; color: var(--gray-600); margin-top: 1rem;">Recommended: 15-20 minutes for complete relaxation</p>
+        </section>
+
+        <!-- Instructions -->
+        <section class="instructions-section">
+            <h2>📖 How to Practice Progressive Relaxation</h2>
+            
+            <div class="instruction-item">
+                <h3>
+                    <span class="instruction-icon">🛋️</span>
+                    Get Comfortable
+                </h3>
+                <p>Lie down or sit comfortably in a quiet space. Close your eyes and take a few deep breaths to settle in. Make sure you won't be disturbed for the next 15-20 minutes.</p>
+            </div>
+
+            <div class="instruction-item">
+                <h3>
+                    <span class="instruction-icon">💪</span>
+                    Tense and Hold
+                </h3>
+                <p>Starting with your toes, tense the muscle group as tightly as you can for 5-7 seconds. Focus all your attention on the tension. Notice how it feels.</p>
+            </div>
+
+            <div class="instruction-item">
+                <h3>
+                    <span class="instruction-icon">🌊</span>
+                    Release and Relax
+                </h3>
+                <p>Quickly release the tension and breathe out. Feel the muscle group relax completely. Notice the contrast between tension and relaxation. Stay with this relaxed feeling for 15-20 seconds.</p>
+            </div>
+
+            <div class="instruction-item">
+                <h3>
+                    <span class="instruction-icon">⬆️</span>
+                    Move Upward
+                </h3>
+                <p>Progressively move up through your body: feet → calves → thighs → glutes → abdomen → hands → arms → shoulders → face → entire body. Work through each muscle group systematically.</p>
+            </div>
+
+            <div class="instruction-item">
+                <h3>
+                    <span class="instruction-icon">🫁</span>
+                    Breathe Deeply
+                </h3>
+                <p>Throughout the practice, maintain deep, slow breathing. Inhale as you tense, exhale as you release. The breathing enhances the relaxation response.</p>
+            </div>
+
+            <div class="instruction-item">
+                <h3>
+                    <span class="instruction-icon">✨</span>
+                    Complete Relaxation
+                </h3>
+                <p>After working through all muscle groups, take a few moments to feel your entire body in a state of deep relaxation. When ready, slowly open your eyes and return to awareness.</p>
+            </div>
+        </section>
+
+        <!-- Muscle Groups -->
+        <section class="muscle-groups-section">
+            <h2>💪 Muscle Groups Sequence</h2>
+            <p style="text-align: center; color: var(--gray-600); margin-bottom: 2rem;">Work through these areas systematically</p>
+            
+            <div class="muscle-grid">
+                <div class="muscle-card">
+                    <h4>👣 Feet & Toes</h4>
+                    <p>Curl your toes tightly, then release and feel the relaxation spread.</p>
+                </div>
+                <div class="muscle-card">
+                    <h4>🦵 Calves & Shins</h4>
+                    <p>Point your toes and flex your calf muscles, then release.</p>
+                </div>
+                <div class="muscle-card">
+                    <h4>🦵 Thighs</h4>
+                    <p>Tighten your thigh muscles, hold, then let go completely.</p>
+                </div>
+                <div class="muscle-card">
+                    <h4>🫀 Glutes & Hips</h4>
+                    <p>Squeeze your buttocks and hip muscles, then release.</p>
+                </div>
+                <div class="muscle-card">
+                    <h4>🫁 Abdomen</h4>
+                    <p>Tighten your stomach muscles, hold, then relax deeply.</p>
+                </div>
+                <div class="muscle-card">
+                    <h4>✋ Hands & Fists</h4>
+                    <p>Clench your fists tightly, then release and feel the warmth.</p>
+                </div>
+                <div class="muscle-card">
+                    <h4>💪 Arms</h4>
+                    <p>Flex your biceps and triceps, then let your arms go limp.</p>
+                </div>
+                <div class="muscle-card">
+                    <h4>🤷 Shoulders</h4>
+                    <p>Raise your shoulders to your ears, hold, then drop them.</p>
+                </div>
+                <div class="muscle-card">
+                    <h4>😌 Face & Jaw</h4>
+                    <p>Scrunch your face, clench your jaw, then soften completely.</p>
+                </div>
+                <div class="muscle-card">
+                    <h4>🌟 Entire Body</h4>
+                    <p>Tense your whole body at once, then release into complete relaxation.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Benefits -->
+        <section class="benefits-section">
+            <h2>✨ Benefits of Progressive Relaxation</h2>
+            <ul class="benefits-list">
+                <li>Reduces muscle tension and physical stress throughout the body</li>
+                <li>Improves sleep quality when practiced before bedtime</li>
+                <li>Helps manage chronic pain and discomfort</li>
+                <li>Reduces anxiety and promotes calm</li>
+                <li>Increases body awareness and mindfulness</li>
+                <li>Enhances the mind-body connection</li>
+                <li>Can help with headaches and migraines</li>
+                <li>Promotes overall physical and mental well-being</li>
+            </ul>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Ease & Breathe</h3>
+                <p>Making wellness accessible to everyone through gentle chair yoga and mindful practices.</p>
+            </div>
+            <div class="footer-section">
+                <h4>Quick Links</h4>
+                <a href="index.html">Home</a>
+                <a href="meditation-breathing-hub.html">Meditation Hub</a>
+                <a href="wellness-hub.html">Wellness Hub</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Ease & Breathe. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        let breathingInterval = null;
+        let muscleInterval = null;
+        let isPaused = false;
+        let isRunning = false;
+        let currentPhase = 'inhale';
+        let currentCount = 4;
+        let currentMuscleIndex = 0;
+
+        // Muscle groups sequence
+        const muscleGroups = [
+            { name: "Feet & Toes", instruction: "Curl your toes tightly for 5-7 seconds, then release completely. Feel the relaxation spread through your feet." },
+            { name: "Calves & Shins", instruction: "Point your toes and flex your calf muscles. Hold the tension, then release and feel your legs relax." },
+            { name: "Thighs", instruction: "Tighten your thigh muscles as much as you can. Hold, then let go and notice the deep relaxation." },
+            { name: "Glutes & Hips", instruction: "Squeeze your buttocks and hip muscles tightly. Hold, then release and feel the warmth spread." },
+            { name: "Abdomen", instruction: "Tighten your stomach muscles. Hold the tension, then relax and feel your core soften." },
+            { name: "Hands & Fists", instruction: "Clench your fists as tightly as possible. Hold, then release and feel the warmth in your hands." },
+            { name: "Arms", instruction: "Flex your biceps and triceps. Hold the tension, then let your arms go completely limp." },
+            { name: "Shoulders", instruction: "Raise your shoulders up to your ears. Hold, then drop them and feel the release." },
+            { name: "Face & Jaw", instruction: "Scrunch your face and clench your jaw tightly. Hold, then soften completely." },
+            { name: "Entire Body", instruction: "Tense your whole body at once - every muscle. Hold, then release into complete relaxation." }
+        ];
+
+        // DOM elements
+        const breathingCircle = document.getElementById('breathingCircle');
+        const breathingText = document.getElementById('breathingText');
+        const breathingCount = document.getElementById('breathingCount');
+        const breathingPhase = document.getElementById('breathingPhase');
+        const currentFocus = document.getElementById('currentFocus');
+        const focusTitle = document.getElementById('focusTitle');
+        const focusText = document.getElementById('focusText');
+        const startBtn = document.getElementById('startBtn');
+        const pauseBtn = document.getElementById('pauseBtn');
+        const stopBtn = document.getElementById('stopBtn');
+
+        function startProgressiveRelaxation() {
+            if (isRunning && !isPaused) return;
+            
+            isRunning = true;
+            isPaused = false;
+            startBtn.disabled = true;
+            pauseBtn.disabled = false;
+            
+            currentPhase = 'inhale';
+            currentCount = 4;
+            currentMuscleIndex = 0;
+            
+            currentFocus.classList.add('active');
+            updateMuscleFocus();
+            updateBreathingDisplay();
+            startBreathingCycle();
+            startMuscleProgression();
+        }
+
+        function pausePractice() {
+            isPaused = !isPaused;
+            pauseBtn.textContent = isPaused ? '▶️ Resume' : '⏸️ Pause';
+            
+            if (!isPaused) {
+                startBreathingCycle();
+                startMuscleProgression();
+            } else {
+                clearInterval(breathingInterval);
+                clearInterval(muscleInterval);
+            }
+        }
+
+        function stopPractice() {
+            isRunning = false;
+            isPaused = false;
+            clearInterval(breathingInterval);
+            clearInterval(muscleInterval);
+            
+            startBtn.disabled = false;
+            pauseBtn.disabled = true;
+            pauseBtn.textContent = '⏸️ Pause';
+            
+            breathingCircle.className = 'breathing-circle';
+            breathingText.textContent = 'Breathe';
+            breathingCount.textContent = '4';
+            breathingPhase.textContent = 'Ready';
+            currentFocus.classList.remove('active');
+            currentMuscleIndex = 0;
+        }
+
+        function startBreathingCycle() {
+            if (breathingInterval) {
+                clearInterval(breathingInterval);
+            }
+            
+            breathingInterval = setInterval(() => {
+                if (isPaused) return;
+                
+                currentCount--;
+                
+                if (currentCount <= 0) {
+                    if (currentPhase === 'inhale') {
+                        currentPhase = 'exhale';
+                        currentCount = 4;
+                    } else {
+                        currentPhase = 'inhale';
+                        currentCount = 4;
+                    }
+                }
+                
+                updateBreathingDisplay();
+            }, 1000);
+        }
+
+        function startMuscleProgression() {
+            if (muscleInterval) {
+                clearInterval(muscleInterval);
+            }
+            
+            // Each muscle group gets about 30 seconds (tension + relaxation)
+            const timePerMuscle = 30000;
+            
+            muscleInterval = setInterval(() => {
+                if (isPaused) return;
+                
+                currentMuscleIndex++;
+                if (currentMuscleIndex < muscleGroups.length) {
+                    updateMuscleFocus();
+                } else {
+                    clearInterval(muscleInterval);
+                    focusTitle.textContent = "Complete Relaxation";
+                    focusText.textContent = "Feel your entire body in a state of deep relaxation. Take a few moments to enjoy this peaceful state.";
+                }
+            }, timePerMuscle);
+        }
+
+        function updateMuscleFocus() {
+            const muscle = muscleGroups[currentMuscleIndex];
+            focusTitle.textContent = muscle.name;
+            focusText.textContent = muscle.instruction;
+        }
+
+        function updateBreathingDisplay() {
+            breathingCount.textContent = currentCount;
+            
+            breathingCircle.className = 'breathing-circle ' + currentPhase;
+            
+            if (currentPhase === 'inhale') {
+                breathingText.textContent = 'Inhale';
+                breathingPhase.textContent = 'Breathe in deeply';
+            } else {
+                breathingText.textContent = 'Exhale';
+                breathingPhase.textContent = 'Breathe out slowly';
+            }
+        }
+    </script>
+</body>
+</html>
+

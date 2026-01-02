@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Box Breathing Exercise - Focus & Calm Technique | Ease & Breathe</title>
+    <link rel="stylesheet" href="app/globals.css">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        body {
+            background: linear-gradient(135deg, var(--sage-50) 0%, var(--lavender-50) 100%);
+            min-height: 100vh;
+        }
+
+        /* Main Content */
+        .main-content {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 6rem 2rem 4rem;
+        }
+
+        /* Header */
+        .exercise-header {
+            text-align: center;
+            margin-bottom: 3rem;
+            padding: 3rem 2rem;
+            background: linear-gradient(135deg, 
+                rgba(99, 102, 241, 0.1) 0%,
+                rgba(79, 70, 229, 0.1) 50%,
+                rgba(67, 56, 202, 0.1) 100%);
+            border-radius: 2rem;
+        }
+
+        .exercise-type-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #6366f1, #4f46e5);
+            color: white;
+            padding: 0.5rem 1.5rem;
+            border-radius: 2rem;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .exercise-title {
+            font-size: clamp(2.5rem, 5vw, 3.5rem);
+            font-weight: 800;
+            color: var(--gray-800);
+            margin-bottom: 1rem;
+            font-family: var(--font-secondary);
+        }
+
+        .exercise-subtitle {
+            font-size: 1.25rem;
+            color: var(--gray-600);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Breathing Guide Section */
+        .breathing-guide {
+            background: white;
+            border-radius: 1.5rem;
+            padding: 3rem;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        .breathing-circle-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 3rem 0;
+            min-height: 350px;
+        }
+
+        .breathing-circle {
+            width: 250px;
+            height: 250px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #6366f1, #4f46e5);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            box-shadow: 0 15px 50px rgba(99, 102, 241, 0.3);
+            transition: all 1s ease-in-out;
+            position: relative;
+        }
+
+        .breathing-circle.inhale {
+            transform: scale(1.3);
+            background: linear-gradient(135deg, #818cf8, #6366f1);
+            box-shadow: 0 20px 60px rgba(99, 102, 241, 0.4);
+        }
+
+        .breathing-circle.hold-in {
+            transform: scale(1.2);
+            background: linear-gradient(135deg, #6366f1, #4f46e5);
+            box-shadow: 0 18px 55px rgba(99, 102, 241, 0.35);
+        }
+
+        .breathing-circle.exhale {
+            transform: scale(1);
+            background: linear-gradient(135deg, #4f46e5, #4338ca);
+            box-shadow: 0 10px 40px rgba(99, 102, 241, 0.25);
+        }
+
+        .breathing-circle.hold-out {
+            transform: scale(0.95);
+            background: linear-gradient(135deg, #4338ca, #3730a3);
+            box-shadow: 0 8px 35px rgba(99, 102, 241, 0.2);
+        }
+
+        .breathing-text {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            font-family: var(--font-secondary);
+        }
+
+        .breathing-count {
+            font-size: 3rem;
+            font-weight: 800;
+            font-family: var(--font-secondary);
+        }
+
+        .breathing-phase {
+            font-size: 0.75rem;
+            opacity: 0.9;
+            margin-top: 0.5rem;
+            padding: 0 1rem;
+            text-align: center;
+        }
+
+        /* Controls */
+        .controls-section {
+            background: white;
+            border-radius: 1.5rem;
+            padding: 2.5rem;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        .control-btn {
+            padding: 1rem 2.5rem;
+            border: none;
+            border-radius: 1rem;
+            font-weight: 600;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: inherit;
+            background: linear-gradient(135deg, #6366f1, #4f46e5);
+            color: white;
+            box-shadow: 0 4px 15px rgba(99, 102, 241, 0.3);
+            margin: 0.5rem;
+        }
+
+        .control-btn:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(99, 102, 241, 0.4);
+        }
+
+        .control-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .control-btn.secondary {
+            background: var(--gray-100);
+            color: var(--gray-700);
+            box-shadow: none;
+        }
+
+        .control-btn.secondary:hover:not(:disabled) {
+            background: var(--gray-200);
+        }
+
+        /* Instructions */
+        .instructions-section {
+            background: white;
+            border-radius: 1.5rem;
+            padding: 2.5rem;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            margin-bottom: 2rem;
+        }
+
+        .instructions-section h2 {
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: var(--gray-800);
+            margin-bottom: 1.5rem;
+            font-family: var(--font-secondary);
+        }
+
+        .instruction-item {
+            margin-bottom: 1.5rem;
+            padding: 1.5rem;
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.05), rgba(79, 70, 229, 0.05));
+            border-radius: 1rem;
+            border-left: 4px solid #6366f1;
+        }
+
+        .instruction-item h3 {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--gray-800);
+            margin-bottom: 0.75rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .instruction-item p {
+            color: var(--gray-700);
+            line-height: 1.8;
+            margin: 0;
+        }
+
+        .instruction-icon {
+            font-size: 1.5rem;
+        }
+
+        /* Benefits */
+        .benefits-section {
+            background: white;
+            border-radius: 1.5rem;
+            padding: 2.5rem;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .benefits-section h2 {
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: var(--gray-800);
+            margin-bottom: 1.5rem;
+            font-family: var(--font-secondary);
+        }
+
+        .benefits-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .benefits-list li {
+            padding: 1rem;
+            margin-bottom: 0.75rem;
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.05), rgba(79, 70, 229, 0.05));
+            border-radius: 0.75rem;
+            border-left: 4px solid #6366f1;
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+        }
+
+        .benefits-list li::before {
+            content: '✓';
+            font-size: 1.5rem;
+            color: #6366f1;
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+
+        /* Back Button */
+        .back-home-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.75rem 1.5rem;
+            background: linear-gradient(135deg, var(--sage-500), var(--sage-600));
+            color: white;
+            text-decoration: none;
+            border-radius: 1.25rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(34, 197, 94, 0.3);
+            font-size: 1rem;
+            border: 2px solid transparent;
+        }
+
+        .back-home-btn:hover {
+            background: linear-gradient(135deg, var(--sage-600), var(--sage-700));
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(34, 197, 94, 0.4);
+            border-color: var(--sage-400);
+        }
+
+        @media (max-width: 768px) {
+            .breathing-circle {
+                width: 200px;
+                height: 200px;
+            }
+
+            .breathing-count {
+                font-size: 2.5rem;
+            }
+
+            .main-content {
+                padding: 5rem 1rem 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="nav">
+        <div class="nav-container">
+            <div class="nav-content">
+                <div class="nav-logo">
+                    <img src="Images/CYLogo.png" alt="Ease & Breathe" class="nav-logo-image">
+                    <div class="nav-logo-text">
+                        <h1>Ease & Breathe</h1>
+                        <p>Gentle Chair Yoga</p>
+                    </div>
+                </div>
+                <div class="nav-actions">
+                    <a href="meditation-breathing-hub.html" class="back-home-btn">
+                        <span>←</span>
+                        <span>Back</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Header -->
+        <div class="exercise-header">
+            <div class="exercise-type-badge">⚡ Box Breathing</div>
+            <h1 class="exercise-title">Square Breathing</h1>
+            <p class="exercise-subtitle">A simple, powerful technique for stress management, focus, and emotional regulation using equal 4-count intervals.</p>
+        </div>
+
+        <!-- Breathing Guide -->
+        <section class="breathing-guide">
+            <h2 style="font-size: 1.75rem; font-weight: 700; color: var(--gray-800); margin-bottom: 2rem; font-family: var(--font-secondary);">🫁 Follow the Circle</h2>
+            
+            <div class="breathing-circle-container">
+                <div class="breathing-circle" id="breathingCircle">
+                    <div class="breathing-text" id="breathingText">Breathe</div>
+                    <div class="breathing-count" id="breathingCount">4</div>
+                    <div class="breathing-phase" id="breathingPhase">Ready</div>
+                </div>
+            </div>
+
+            <div class="controls-section">
+                <button class="control-btn" id="startBtn" onclick="startBreathing()">▶️ Start Breathing</button>
+                <button class="control-btn secondary" id="pauseBtn" onclick="pauseBreathing()" disabled>⏸️ Pause</button>
+                <button class="control-btn secondary" id="stopBtn" onclick="stopBreathing()">🔄 Stop</button>
+            </div>
+            <p style="font-size: 0.9rem; color: var(--gray-600); margin-top: 1rem;">Recommended: Practice 5-10 minutes for optimal benefits</p>
+        </section>
+
+        <!-- Instructions -->
+        <section class="instructions-section">
+            <h2>📖 How to Practice Box Breathing</h2>
+            
+            <div class="instruction-item">
+                <h3>
+                    <span class="instruction-icon">1️⃣</span>
+                    Inhale (4 counts)
+                </h3>
+                <p>Breathe in slowly and deeply through your nose for a count of 4. Fill your lungs completely, feeling your chest and abdomen expand. Keep the breath smooth and steady.</p>
+            </div>
+
+            <div class="instruction-item">
+                <h3>
+                    <span class="instruction-icon">2️⃣</span>
+                    Hold In (4 counts)
+                </h3>
+                <p>Hold your breath for a count of 4. Keep your body relaxed and still. This pause allows your body to absorb the oxygen and creates a sense of control.</p>
+            </div>
+
+            <div class="instruction-item">
+                <h3>
+                    <span class="instruction-icon">3️⃣</span>
+                    Exhale (4 counts)
+                </h3>
+                <p>Exhale slowly and completely through your nose or mouth for a count of 4. Empty your lungs fully, feeling your chest and abdomen contract. Release any tension as you breathe out.</p>
+            </div>
+
+            <div class="instruction-item">
+                <h3>
+                    <span class="instruction-icon">4️⃣</span>
+                    Hold Out (4 counts)
+                </h3>
+                <p>Hold your breath out for a count of 4. Keep your body relaxed. This completes the "box" pattern. Then begin the cycle again with an inhale.</p>
+            </div>
+
+            <div class="instruction-item">
+                <h3>
+                    <span class="instruction-icon">🔄</span>
+                    Repeat
+                </h3>
+                <p>Continue this 4-4-4-4 pattern for 5-10 minutes. The equal intervals create a balanced, rhythmic pattern that calms the nervous system and enhances focus.</p>
+            </div>
+        </section>
+
+        <!-- Benefits -->
+        <section class="benefits-section">
+            <h2>✨ Benefits of Box Breathing</h2>
+            <ul class="benefits-list">
+                <li>Reduces stress and anxiety by activating the parasympathetic nervous system</li>
+                <li>Improves focus and concentration - used by athletes and professionals</li>
+                <li>Helps manage panic attacks and acute stress responses</li>
+                <li>Enhances emotional regulation and self-control</li>
+                <li>Improves sleep quality when practiced before bedtime</li>
+                <li>Increases oxygen efficiency and lung capacity</li>
+                <li>Promotes mental clarity and decision-making</li>
+                <li>Can be practiced anywhere, anytime - perfect for on-the-go stress relief</li>
+            </ul>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Ease & Breathe</h3>
+                <p>Making wellness accessible to everyone through gentle chair yoga and mindful practices.</p>
+            </div>
+            <div class="footer-section">
+                <h4>Quick Links</h4>
+                <a href="index.html">Home</a>
+                <a href="meditation-breathing-hub.html">Meditation Hub</a>
+                <a href="wellness-hub.html">Wellness Hub</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Ease & Breathe. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        let breathingInterval = null;
+        let isPaused = false;
+        let isRunning = false;
+        let currentPhase = 'inhale'; // inhale, hold-in, exhale, hold-out
+        let currentCount = 4;
+        let cycleCount = 0;
+
+        // DOM elements
+        const breathingCircle = document.getElementById('breathingCircle');
+        const breathingText = document.getElementById('breathingText');
+        const breathingCount = document.getElementById('breathingCount');
+        const breathingPhase = document.getElementById('breathingPhase');
+        const startBtn = document.getElementById('startBtn');
+        const pauseBtn = document.getElementById('pauseBtn');
+        const stopBtn = document.getElementById('stopBtn');
+
+        function startBreathing() {
+            if (isRunning && !isPaused) return;
+            
+            isRunning = true;
+            isPaused = false;
+            startBtn.disabled = true;
+            pauseBtn.disabled = false;
+            
+            currentPhase = 'inhale';
+            currentCount = 4;
+            cycleCount = 0;
+            
+            updateBreathingDisplay();
+            startBreathingCycle();
+        }
+
+        function pauseBreathing() {
+            isPaused = !isPaused;
+            pauseBtn.textContent = isPaused ? '▶️ Resume' : '⏸️ Pause';
+            
+            if (!isPaused) {
+                startBreathingCycle();
+            } else {
+                clearInterval(breathingInterval);
+            }
+        }
+
+        function stopBreathing() {
+            isRunning = false;
+            isPaused = false;
+            clearInterval(breathingInterval);
+            
+            startBtn.disabled = false;
+            pauseBtn.disabled = true;
+            pauseBtn.textContent = '⏸️ Pause';
+            
+            breathingCircle.className = 'breathing-circle';
+            breathingText.textContent = 'Breathe';
+            breathingCount.textContent = '4';
+            breathingPhase.textContent = 'Ready';
+        }
+
+        function startBreathingCycle() {
+            if (breathingInterval) {
+                clearInterval(breathingInterval);
+            }
+            
+            breathingInterval = setInterval(() => {
+                if (isPaused) return;
+                
+                currentCount--;
+                
+                if (currentCount <= 0) {
+                    // Move to next phase
+                    if (currentPhase === 'inhale') {
+                        currentPhase = 'hold-in';
+                        currentCount = 4;
+                    } else if (currentPhase === 'hold-in') {
+                        currentPhase = 'exhale';
+                        currentCount = 4;
+                    } else if (currentPhase === 'exhale') {
+                        currentPhase = 'hold-out';
+                        currentCount = 4;
+                    } else if (currentPhase === 'hold-out') {
+                        cycleCount++;
+                        currentPhase = 'inhale';
+                        currentCount = 4;
+                    }
+                }
+                
+                updateBreathingDisplay();
+            }, 1000); // Update every second
+        }
+
+        function updateBreathingDisplay() {
+            breathingCount.textContent = currentCount;
+            
+            // Update circle class for animation
+            breathingCircle.className = 'breathing-circle ' + currentPhase;
+            
+            // Update text
+            if (currentPhase === 'inhale') {
+                breathingText.textContent = 'Inhale';
+                breathingPhase.textContent = 'Breathe in through your nose';
+            } else if (currentPhase === 'hold-in') {
+                breathingText.textContent = 'Hold';
+                breathingPhase.textContent = 'Hold your breath in';
+            } else if (currentPhase === 'exhale') {
+                breathingText.textContent = 'Exhale';
+                breathingPhase.textContent = 'Breathe out slowly';
+            } else if (currentPhase === 'hold-out') {
+                breathingText.textContent = 'Hold';
+                breathingPhase.textContent = 'Hold your breath out';
+            }
+        }
+    </script>
+</body>
+</html>
+
